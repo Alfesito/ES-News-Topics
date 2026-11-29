@@ -1,715 +1,109 @@
 {
-  "timestamp": "2026-11-29T02:27:26.227129",
+  "timestamp": "2026-11-29T10:46:55.398159",
   "summary": {
     "google_total": 30,
-    "xtrends_total": 10,
+    "xtrends_total": 15,
     "tags_total": 50,
-    "unique_total": 81,
+    "unique_total": 86,
     "unified_count": 3,
-    "with_news": 65,
+    "with_news": 70,
     "without_news": 16
   },
   "trends": [
     {
       "id": 200,
-      "title": "Que",
+      "title": "Era",
       "source": "news_tags",
-      "volume": "337 artículos",
+      "volume": "366 artículos",
       "timeframe": "24h noticias",
-      "news_count": 337
+      "news_count": 366
     },
     {
       "id": 201,
-      "title": "Era",
-      "source": "news_tags",
-      "volume": "290 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 290
-    },
-    {
-      "id": 202,
       "title": "Nido",
       "source": "news_tags",
-      "volume": "206 artículos",
+      "volume": "150 artículos",
       "timeframe": "24h noticias",
-      "news_count": 206
-    },
-    {
-      "id": 204,
-      "title": "Dos",
-      "source": "news_tags",
-      "volume": "161 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 200
+      "news_count": 150
     },
     {
       "id": 203,
+      "title": "Dos",
+      "source": "news_tags",
+      "volume": "115 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 141
+    },
+    {
+      "id": 202,
       "title": "Porfolio",
       "source": "news_tags",
-      "volume": "172 artículos",
+      "volume": "128 artículos",
       "timeframe": "24h noticias",
-      "news_count": 172
+      "news_count": 128
+    },
+    {
+      "id": 204,
+      "title": "Lesiones",
+      "source": "news_tags",
+      "volume": "86 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 100
     },
     {
       "id": 205,
-      "title": "Lesiones",
-      "source": "news_tags",
-      "volume": "146 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 170
-    },
-    {
-      "id": 29,
-      "title": "Psoe",
-      "source": "google",
-      "volume": "500+ búsquedas",
-      "timeframe": "hace 3 h (4h)",
-      "news_count": 168,
-      "matched_articles": [
-        {
-          "title": "Donde vota manana cada candidato: Pedro Sanchez, Alberto Nunez Feijoo, Irene Montero, Ada Colau y Santiago Abascal",
-          "url": "https://www.20minutos.es/nacional/donde-vota-manana-cada-candidato-pedro-sanchez-alberto-nunez-feijoo-irene-montero-ada-colau-santiago-abascal_7064610_0.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-28T21:12:56.849Z"
-        },
-        {
-          "title": "Pedro Sanchez practica ciclismo de montana junto a su mujer, Begona Gomez, en la jornada de reflexion",
-          "url": "https://www.20minutos.es/nacional/pedro-sanchez-practica-ciclismo-montana-junto-su-mujer-begona-gomez-jornada-reflexion_7067059_0.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-28T21:12:55.991Z"
-        },
-        {
-          "title": "Jornada de reflexion | Feijoo viaja a Ceuta, Sanchez y Rufian hacen deporte, Montero pasa el dia con 'Rumba' y Colau con la familia",
-          "url": "https://www.20minutos.es/nacional/jornada-reflexion-directo-ultima-hora-agenda-hoy-los-candidatos-29n-descanso-familia-deporte_7066959_6.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-28T21:12:53.119Z"
-        },
-        {
-          "title": "El nuevo Congreso, que se constituira el 23 de diciembre, hereda cinco leyes autonomicas, una reforma estatutaria y siete ILP",
-          "url": "https://www.20minutos.es/nacional/nuevo-congreso-que-se-constituira-23-diciembre-hereda-cinco-leyes-autonomicas-una-reforma-estatutaria-siete-ilp_7067092_0.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-28T21:12:49.627Z"
-        },
-        {
-          "title": "El Senado: clave e historico por primera vez gracias a la union de fuerzas politicas del mismo espacio en busca de su control",
-          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/28/6b09a3fe21efa07e3e8b4588.html",
-          "newspaper": "El Mundo",
-          "date": "2026-11-28T21:10:33.143Z"
-        },
-        {
-          "title": "La decision definitiva de Plasencia, la ciudad que siempre 'acierta' el resultado de las elecciones generales",
-          "url": "https://www.elmundo.es/cronica/2026/11/28/6b09c656e85ece1c7b8b459c.html",
-          "newspaper": "El Mundo",
-          "date": "2026-11-28T21:09:24.685Z"
-        },
-        {
-          "title": "El dia de reflexion: del boxeo de Nogueras, a las bodas civiles de Albiol en Badalona y la ruta en bici de Sanchez con Begona",
-          "url": "https://www.elespanol.com/espana/politica/20261128/dia-reflexion-boxeo-nogueras-bodas-civiles-albiol-badalona-paseo-montero-perra-rumba/1003744476082_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-28T21:07:11.096Z"
-        },
-        {
-          "title": "Elecciones generales 29-N en Espana, jornada de reflexion en directo | Resultados, encuestas y ultima hora de los candidatos",
-          "url": "https://www.elespanol.com/espana/20261128/elecciones-generales-directo-resultados-encuestas-ultima-hora-pedro-sanchez-psoe-pp-vox-espana-sondeos-partidos-2026-29n/1003744475855_10.html",
-          "newspaper": "El Español",
-          "date": "2026-11-28T21:07:10.059Z"
-        },
-        {
-          "title": "El dia de reflexion: del boxeo de Nogueras, a las bodas civiles de Albiol en Badalona y la ruta en bici de Sanchez con Begona",
-          "url": "https://www.elespanol.com/espana/politica/20261128/dia-reflexion-boxeo-nogueras-bodas-civiles-albiol-badalona-paseo-montero-perra-rumba/1003744476082_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-28T21:06:27.922Z"
-        },
-        {
-          "title": "El 'dos' del PSOE valenciano difunde una encuesta 'camuflada' que da ganador a Sanchez contra la ley electoral y la jurisprudencia de la JEC",
-          "url": "https://www.elespanol.com/valencia/20261128/secretario-organizacion-psoe-valenciano-difunde-encuesta-camuflada-plena-jornada-reflexion/1003744476118_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-28T21:06:27.131Z"
-        },
-        {
-          "title": "Sanchez aprueba 'in extremis' ayudas de hasta 7.600 EUR para que los nacionalizados por la 'ley de nietos' vengan a Espana",
-          "url": "https://www.elespanol.com/reportajes/20261128/sanchez-aprueba-in-extremis-ayudas-eur-nacionalizados-ley-nietos-vengan-espana/1003744475411_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-28T21:06:26.754Z"
-        },
-        {
-          "title": "Sanchez, Colau, Abascal y Montero pasan la jornada de reflexion con su familia mientras Feijoo visita Ceuta",
-          "url": "https://www.publico.es/politica/partidos/sanchez-colau-abascal-montero-pasan-jornada-reflexion-familia-feijoo-visita-ceuta.html",
-          "newspaper": "Público",
-          "date": "2026-11-28T21:05:36.163Z"
-        },
-        {
-          "title": "Las 16 preguntas que los espanoles responderan este 29N en las urnas",
-          "url": "https://www.publico.es/politica/partidos/16-preguntas-espanoles-responderan-29n-urnas.html",
-          "newspaper": "Público",
-          "date": "2026-11-28T21:05:34.618Z"
-        },
-        {
-          "title": "De Suarez al 29N en 16 elecciones y seis mudanzas en Moncloa",
-          "url": "https://www.publico.es/politica/suarez-29n-16-elecciones-seis-mudanzas-moncloa.html",
-          "newspaper": "Público",
-          "date": "2026-11-28T21:05:33.437Z"
-        },
-        {
-          "title": "Las cuentas de Sanchez y Feijoo para gobernar pasan por Catalunya",
-          "url": "https://www.publico.es/politica/cuentas-sanchez-feijoo-gobernar-pasan-catalunya.html",
-          "newspaper": "Público",
-          "date": "2026-11-28T21:05:32.673Z"
-        },
-        {
-          "title": "Huesca y los otros 'Ohio' de Espana: las nueve provincias que mejor reflejan el resultado de unas generales desde 1977",
-          "url": "https://www.publico.es/politica/huesca-otros-ohio-espana-nueve-provincias-mejor-reflejan-resultado-generales-1977.html",
-          "newspaper": "Público",
-          "date": "2026-11-28T21:05:32.224Z"
-        },
-        {
-          "title": "Sanchez, Colau, Abascal y Montero pasan la jornada de reflexion con su familia mientras Feijoo visita Ceuta",
-          "url": "https://www.publico.es/politica/partidos/sanchez-colau-abascal-montero-pasan-jornada-reflexion-familia-feijoo-visita-ceuta.html",
-          "newspaper": "Público",
-          "date": "2026-11-28T21:05:12.518Z"
-        },
-        {
-          "title": "Huesca y los otros 'Ohio' de Espana: las nueve provincias que mejor reflejan el resultado de unas generales desde 1977",
-          "url": "https://www.publico.es/politica/huesca-otros-ohio-espana-nueve-provincias-mejor-reflejan-resultado-generales-1977.html",
-          "newspaper": "Público",
-          "date": "2026-11-28T21:05:07.156Z"
-        },
-        {
-          "title": "Las 16 preguntas que los espanoles responderan este 29N en las urnas",
-          "url": "https://www.publico.es/politica/partidos/16-preguntas-espanoles-responderan-29n-urnas.html",
-          "newspaper": "Público",
-          "date": "2026-11-28T21:05:06.251Z"
-        },
-        {
-          "title": "Los jovenes que votaran por primera vez el 29N: cuantos son y donde viven",
-          "url": "https://www.larazon.es/elecciones/generales/jovenes-que-votaran-primera-vez-29n-cuantos-son-donde-viven_202611286b093dcdff6fec29219c5a90.html",
-          "newspaper": "La Razón",
-          "date": "2026-11-28T21:04:07.070Z"
-        },
-        {
-          "title": "Carmen y Mar, las dos orillas ideologicas del expresidente Felipe Gonzalez",
-          "url": "https://www.larazon.es/gente/poder/carmen-mar-dos-orillas-ideologicas-expresidente-felipe-gonzalez_202611286b0a410df6da642efefcdc79.html",
-          "newspaper": "La Razón",
-          "date": "2026-11-28T21:03:46.502Z"
-        },
-        {
-          "title": "Felipe Gonzalez y Jose Bono, el hijo del republicano y el hijo del falangista: anatomia de una amistad rota",
-          "url": "https://www.larazon.es/gente/poder/felipe-gonzalez-jose-bono-hijo-republicano-hijo-falangista-anatomia-amistad-rota_202611286b0a4130c0d5c85b96c96585.html",
-          "newspaper": "La Razón",
-          "date": "2026-11-28T21:03:45.783Z"
-        },
-        {
-          "title": "Los rostros jovenes de menos de 30 anos que aspiran al Congreso este 29N: quienes son los candidatos jovenes de PP, PSOE, Vox y Frente Amplio",
-          "url": "https://www.larazon.es/actualidad/rostros-jovenes-menos-30-anos-que-aspiran-congreso-este-29n-quienes-son-candidatos-jovenes-popular-psoe-vox-podemos-b50m_202611286b0ae3d8c0d5c85b96c9b34a.html",
-          "newspaper": "La Razón",
-          "date": "2026-11-28T21:03:41.790Z"
-        },
-        {
-          "title": "Los 13 momentos televisivos que han marcado la campana",
-          "url": "https://elpais.com/television/2026-11-28/de-broncano-con-abascal-a-los-zapatos-de-maria-casado-en-el-atril-los-13-momentos-televisivos-que-han-marcado-esta-campana-electoral.html",
-          "newspaper": "El País",
-          "date": "2026-11-28T21:03:12.877Z"
-        },
-        {
-          "title": "Feijoo apela a la izquierda pese a confiar en una mayoria de derechas",
-          "url": "https://elpais.com/espana/elecciones-generales/2026-11-27/feijoo-apela-a-la-izquierda-pese-a-confiar-en-una-mayoria-de-derechas-prestanos-tu-voto-para-volver-a-la-honestidad.html",
-          "newspaper": "El País",
-          "date": "2026-11-28T21:03:11.495Z"
-        },
-        {
-          "title": "Sanchez culmina su sexta campana con el mitin mas multitudinario de su trayectoria",
-          "url": "https://elpais.com/espana/elecciones-generales/2026-11-27/sanchez-culmina-su-sexta-campana-con-el-mitin-mas-multitudinario-de-su-trayectoria-tenemos-la-mayoria-progresista-a-la-vista-si-se-puede.html",
-          "newspaper": "El País",
-          "date": "2026-11-28T21:03:10.022Z"
-        },
-        {
-          "title": "El diccionario de la campana en Espana, con la c, \"calladita\", y con la e, \"eutanasia\"",
-          "url": "https://elpais.com/espana/elecciones-generales/2026-11-28/el-rosco-de-la-campana-con-la-c-calladita-con-la-g-garrapatero-y-con-la-e-eutanasia.html",
-          "newspaper": "El País",
-          "date": "2026-11-28T21:03:09.272Z"
-        },
-        {
-          "title": "La victoria del PSOE y otras sorpresas posibles en Espana, segun los sondeos",
-          "url": "https://elpais.com/actualidad/newsletter-kiko-llaneras/2026-11-28/la-victoria-del-psoe-y-otras-sorpresas-posibles-segun-las-encuestas.html",
-          "newspaper": "El País",
-          "date": "2026-11-28T21:03:08.715Z"
-        },
-        {
-          "title": "De los planes familiares de Sanchez, Colau, Montero y Rufian al viaje de Feijoo a Ceuta: asi pasan los candidatos la jornada de reflexion",
-          "url": "https://www.eldiario.es/politica/planes-familiares-sanchez-colau-montero-rufian-viaje-feijoo-ceuta-pasan-candidatos-jornada-reflexion_1_13701321.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T21:01:33.966Z"
-        },
-        {
-          "title": "Espana elige entre la remontada de la izquierda o unirse a la ola derechista",
-          "url": "https://www.eldiario.es/politica/espana-elige-remontada-izquierda-unirse-ola-derechista_1_13700615.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T21:01:30.519Z"
-        },
-        {
-          "title": "La localidad de Illana, en Guadalajara, afronta las elecciones generales sin cobertura movil ni Internet",
-          "url": "https://www.eldiario.es/castilla-la-mancha/provincias/guadalajara/localidad-illana-guadalajara-afronta-elecciones-generales-cobertura-movil-internet_1_13701618.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T21:00:43.128Z"
-        },
-        {
-          "title": "De los planes familiares de Sanchez, Colau, Montero y Rufian al viaje de Feijoo a Ceuta: asi pasan los candidatos la jornada de reflexion",
-          "url": "https://www.eldiario.es/politica/planes-familiares-sanchez-colau-montero-rufian-viaje-feijoo-ceuta-pasan-candidatos-jornada-reflexion_1_13701321.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T21:00:37.941Z"
-        },
-        {
-          "title": "Quien ganara las elecciones generales segun las ultimas encuestas",
-          "url": "https://www.20minutos.es/nacional/quien-ganara-elecciones-29-noviembre-manana-segun-ultimas-encuestas-sondeos_7044112_0.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-28T13:21:53.883Z"
-        },
-        {
-          "title": "?Que esta prohibido y que se puede hacer durante la jornada de reflexion?",
-          "url": "https://www.20minutos.es/nacional/que-esta-prohibido-que-se-puede-hacer-durante-jornada-reflexion_7066663_0.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-28T13:21:52.386Z"
-        },
-        {
-          "title": "Jornada de reflexion | Lee aqui todas las entrevistas de 20minutos a los candidatos en las elecciones del 29-N",
-          "url": "https://www.20minutos.es/nacional/jornada-reflexion-lee-todas-entrevistas-20minutos-los-candidatos-las-elecciones-29-n_7066207_0.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-28T13:21:51.745Z"
-        },
-        {
-          "title": "Jornada de reflexion, en directo | Ultima hora de los candidatos: Feijoo viaja a Ceuta, Sanchez y Rufian hacen deporte, Montero pasa el dia con 'Rumba' y Colau con la familia",
-          "url": "https://www.20minutos.es/nacional/jornada-reflexion-directo-ultima-hora-agenda-hoy-los-candidatos-29n-descanso-familia-deporte_7066959_6.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-28T13:21:45.815Z"
-        },
-        {
-          "title": "Europa esta pendiente del 29-N: asi se ven en Bruselas unos comicios que podrian traer un cambio de Gobierno en Espana",
-          "url": "https://www.20minutos.es/nacional/asi-ve-29-n-desde-parlamento-europeo-referente-europa-progresista-una-nueva-etapa-liderazgo-sin-sanchez_7064403_0.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-28T13:21:42.521Z"
-        },
-        {
-          "title": "Las tribus politicas ante el 29-N: el voto se derechiza; los valores, no",
-          "url": "https://www.lavanguardia.com/politica/20261128/11695270/29-n-tribu-politica-valores-voto-derecha.html",
-          "newspaper": "La Vanguardia",
-          "date": "2026-11-28T13:21:15.697Z"
-        },
-        {
-          "title": "Las tribus politicas ante el 29-N: el voto se derechiza; los valores, no",
-          "url": "https://www.lavanguardia.com/politica/20261128/11695270/29-n-tribu-politica-valores-voto-derecha.html",
-          "newspaper": "La Vanguardia",
-          "date": "2026-11-28T13:20:07.490Z"
-        },
-        {
-          "title": "Ultima hora de las elecciones generales del 29-N | Los nacionalizados por la 'ley de nietos' podran entregar sus votos, pero no se abriran y quedaran apartados",
-          "url": "https://www.elmundo.es/espana/2026/11/28/6b0a7a5b08df1ff64eefdc32-directo.html",
-          "newspaper": "El Mundo",
-          "date": "2026-11-28T13:19:43.618Z"
-        },
-        {
-          "title": "Ultima hora de las elecciones generales del 29-N | Los nacionalizados por la 'ley de nietos' podran entregar sus votos, pero no se abriran y quedaran apartados",
-          "url": "https://www.elmundo.es/espana/2026/11/28/6b0a7a5b08df1ff64eefdc32-directo.html",
-          "newspaper": "El Mundo",
-          "date": "2026-11-28T13:19:43.618Z"
-        },
-        {
-          "title": "El Senado: clave e historico por primera vez gracias a la union de fuerzas politicas del mismo espacio en busca del su control",
-          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/28/6b09a3fe21efa07e3e8b4588.html",
-          "newspaper": "El Mundo",
-          "date": "2026-11-28T13:19:06.178Z"
-        },
-        {
-          "title": "Ultima hora de las elecciones generales del 29-N | Los nacionalizados por la 'ley de nietos' podran entregar sus votos, pero no se abriran y quedaran apartados",
-          "url": "https://www.elmundo.es/espana/2026/11/27/6b0924b3d458235619935dc9-directo.html",
-          "newspaper": "El Mundo",
-          "date": "2026-11-28T13:19:06.177Z"
-        },
-        {
-          "title": "Los trackings del fin de semana coinciden en la subida de Feijoo tras vencer en los debates, con Vox a la baja y un PSOE estable",
-          "url": "https://www.elespanol.com/espana/politica/20261128/trackings-semana-coinciden-subida-feijoo-vencer-debates-vox-baja-psoe-estable/1003744475721_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-28T13:17:00.179Z"
-        },
-        {
-          "title": "El PSOE cierra en campana en Lorca apelando al voto util: \"Solo votando al PSOE seremos capaces de parar a la ultraderecha\"",
-          "url": "https://www.elespanol.com/espana/murcia/20261128/psoe-cierra-campana-lorca-apelando-voto-util-solo-votando-capaces-parar-ultraderecha/1003744475947_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-28T13:16:58.575Z"
-        },
-        {
-          "title": "Elecciones generales 29-N, en directo | Resultados, encuestas y ultima hora de Pedro Sanchez, PSOE, PP y Vox",
-          "url": "https://www.elespanol.com/espana/20261128/elecciones-generales-directo-resultados-encuestas-ultima-hora-pedro-sanchez-psoe-pp-vox-espana-sondeos-partidos-2026-29n/1003744475855_10.html",
-          "newspaper": "El Español",
-          "date": "2026-11-28T13:16:55.425Z"
-        },
-        {
-          "title": "El 29-N: entre lo imprescindible (echar a Sanchez) y lo necesario (regenerar Espana)",
-          "url": "https://www.elespanol.com/opinion/editoriales/20261128/imprescindible-echar-sanchez-necesario-regenerar-espana/1003744474085_14.html",
-          "newspaper": "El Español",
-          "date": "2026-11-28T13:16:11.367Z"
-        },
-        {
-          "title": "Los trackings del fin de semana coinciden en la subida de Feijoo tras vencer en los debates, con Vox a la baja y un PSOE estable",
-          "url": "https://www.elespanol.com/espana/politica/20261128/trackings-semana-coinciden-subida-feijoo-vencer-debates-vox-baja-psoe-estable/1003744475721_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-28T13:16:10.414Z"
-        },
-        {
-          "title": "Que pesa en el voto de las mujeres: anatomia de la brecha electoral de genero a las puertas del 29N",
-          "url": "https://www.publico.es/mujer/pesa-voto-mujeres-anatomia-brecha-electoral-genero-puertas-29n.html",
-          "newspaper": "Público",
-          "date": "2026-11-28T13:14:45.585Z"
-        },
-        {
-          "title": "Feijoo no se conforma con el cara a cara: <<Arraso, pero queremos mas>>",
-          "url": "https://www.larazon.es/espana/feijoo-conforma-cara-cara-arraso-pero-queremos-mas_202611216b00fb335cb1082f89b12d54.html",
-          "newspaper": "La Razón",
-          "date": "2026-11-28T13:13:55.937Z"
-        }
-      ]
-    },
-    {
-      "id": 208,
-      "title": "Política",
-      "source": "news_tags",
-      "volume": "76 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 118
-    },
-    {
-      "id": 206,
       "title": "Feijóo",
       "source": "news_tags",
-      "volume": "113 artículos",
+      "volume": "56 artículos",
       "timeframe": "24h noticias",
-      "news_count": 113
+      "news_count": 56
     },
     {
-      "id": 115,
-      "title": "Colau",
-      "source": "x_trends",
-      "volume": "1.8MM tweets",
-      "timeframe": "24h trends",
-      "news_count": 97,
-      "matched_articles": [
-        {
-          "title": "Donde vota manana cada candidato: Pedro Sanchez, Alberto Nunez Feijoo, Irene Montero, Ada Colau y Santiago Abascal",
-          "url": "https://www.20minutos.es/nacional/donde-vota-manana-cada-candidato-pedro-sanchez-alberto-nunez-feijoo-irene-montero-ada-colau-santiago-abascal_7064610_0.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-28T21:12:56.849Z"
-        },
-        {
-          "title": "Jornada de reflexion | Feijoo viaja a Ceuta, Sanchez y Rufian hacen deporte, Montero pasa el dia con 'Rumba' y Colau con la familia",
-          "url": "https://www.20minutos.es/nacional/jornada-reflexion-directo-ultima-hora-agenda-hoy-los-candidatos-29n-descanso-familia-deporte_7066959_6.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-28T21:12:53.119Z"
-        },
-        {
-          "title": "Pedro Sanchez apuesta por la bicicleta y Ada Colau viaja en tren a Barcelona",
-          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/28/6b0adf2521efa0525f8b4589.html",
-          "newspaper": "El Mundo",
-          "date": "2026-11-28T21:09:24.685Z"
-        },
-        {
-          "title": "El dia de reflexion: del boxeo de Nogueras, a las bodas civiles de Albiol en Badalona y la ruta en bici de Sanchez con Begona",
-          "url": "https://www.elespanol.com/espana/politica/20261128/dia-reflexion-boxeo-nogueras-bodas-civiles-albiol-badalona-paseo-montero-perra-rumba/1003744476082_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-28T21:07:11.096Z"
-        },
-        {
-          "title": "Elecciones generales 29-N en Espana, jornada de reflexion en directo | Resultados, encuestas y ultima hora de los candidatos",
-          "url": "https://www.elespanol.com/espana/20261128/elecciones-generales-directo-resultados-encuestas-ultima-hora-pedro-sanchez-psoe-pp-vox-espana-sondeos-partidos-2026-29n/1003744475855_10.html",
-          "newspaper": "El Español",
-          "date": "2026-11-28T21:07:10.059Z"
-        },
-        {
-          "title": "El dia de reflexion: del boxeo de Nogueras, a las bodas civiles de Albiol en Badalona y la ruta en bici de Sanchez con Begona",
-          "url": "https://www.elespanol.com/espana/politica/20261128/dia-reflexion-boxeo-nogueras-bodas-civiles-albiol-badalona-paseo-montero-perra-rumba/1003744476082_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-28T21:06:27.922Z"
-        },
-        {
-          "title": "Sanchez, Colau, Abascal y Montero pasan la jornada de reflexion con su familia mientras Feijoo visita Ceuta",
-          "url": "https://www.publico.es/politica/partidos/sanchez-colau-abascal-montero-pasan-jornada-reflexion-familia-feijoo-visita-ceuta.html",
-          "newspaper": "Público",
-          "date": "2026-11-28T21:05:36.163Z"
-        },
-        {
-          "title": "Las 16 preguntas que los espanoles responderan este 29N en las urnas",
-          "url": "https://www.publico.es/politica/partidos/16-preguntas-espanoles-responderan-29n-urnas.html",
-          "newspaper": "Público",
-          "date": "2026-11-28T21:05:34.618Z"
-        },
-        {
-          "title": "Las cuentas de Sanchez y Feijoo para gobernar pasan por Catalunya",
-          "url": "https://www.publico.es/politica/cuentas-sanchez-feijoo-gobernar-pasan-catalunya.html",
-          "newspaper": "Público",
-          "date": "2026-11-28T21:05:32.673Z"
-        },
-        {
-          "title": "Sanchez, Colau, Abascal y Montero pasan la jornada de reflexion con su familia mientras Feijoo visita Ceuta",
-          "url": "https://www.publico.es/politica/partidos/sanchez-colau-abascal-montero-pasan-jornada-reflexion-familia-feijoo-visita-ceuta.html",
-          "newspaper": "Público",
-          "date": "2026-11-28T21:05:12.518Z"
-        },
-        {
-          "title": "Las 16 preguntas que los espanoles responderan este 29N en las urnas",
-          "url": "https://www.publico.es/politica/partidos/16-preguntas-espanoles-responderan-29n-urnas.html",
-          "newspaper": "Público",
-          "date": "2026-11-28T21:05:06.251Z"
-        },
-        {
-          "title": "?Que ha hecho el poder en el rostro de nuestros lideres?",
-          "url": "https://www.larazon.es/gente/famosos/que-hecho-poder-rostro-nuestros-lideres_202611286b0a4179f6da642efefcdcb0.html",
-          "newspaper": "La Razón",
-          "date": "2026-11-28T21:03:47.947Z"
-        },
-        {
-          "title": "Amiga Feijoo: date cuenta",
-          "url": "https://elpais.com/opinion/2026-11-28/amiga-feijoo-date-cuenta.html",
-          "newspaper": "El País",
-          "date": "2026-11-28T21:03:13.370Z"
-        },
-        {
-          "title": "Los 13 momentos televisivos que han marcado la campana",
-          "url": "https://elpais.com/television/2026-11-28/de-broncano-con-abascal-a-los-zapatos-de-maria-casado-en-el-atril-los-13-momentos-televisivos-que-han-marcado-esta-campana-electoral.html",
-          "newspaper": "El País",
-          "date": "2026-11-28T21:03:12.877Z"
-        },
-        {
-          "title": "El diccionario de la campana en Espana, con la c, \"calladita\", y con la e, \"eutanasia\"",
-          "url": "https://elpais.com/espana/elecciones-generales/2026-11-28/el-rosco-de-la-campana-con-la-c-calladita-con-la-g-garrapatero-y-con-la-e-eutanasia.html",
-          "newspaper": "El País",
-          "date": "2026-11-28T21:03:09.272Z"
-        },
-        {
-          "title": "De los planes familiares de Sanchez, Colau, Montero y Rufian al viaje de Feijoo a Ceuta: asi pasan los candidatos la jornada de reflexion",
-          "url": "https://www.eldiario.es/politica/planes-familiares-sanchez-colau-montero-rufian-viaje-feijoo-ceuta-pasan-candidatos-jornada-reflexion_1_13701321.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T21:01:33.966Z"
-        },
-        {
-          "title": "El Gobierno garantiza \"normalidad y plenas garantias\" durante las elecciones y refuerza la ciberseguridad",
-          "url": "https://www.eldiario.es/politica/gobierno-garantiza-normalidad-plenas-garantias-durante-elecciones-refuerza-ciberseguridad_1_13701378.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T21:01:32.684Z"
-        },
-        {
-          "title": "De los planes familiares de Sanchez, Colau, Montero y Rufian al viaje de Feijoo a Ceuta: asi pasan los candidatos la jornada de reflexion",
-          "url": "https://www.eldiario.es/politica/planes-familiares-sanchez-colau-montero-rufian-viaje-feijoo-ceuta-pasan-candidatos-jornada-reflexion_1_13701321.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T21:00:37.941Z"
-        },
-        {
-          "title": "Contra el pronostico de las encuestas",
-          "url": "https://www.eldiario.es/blog/el-boletin-del-director/pronostico-encuestas_132_13700880.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T21:00:37.344Z"
-        },
-        {
-          "title": "A que se dedicaba Ada Colau antes de la politica: de los trabajos temporales al activismo social",
-          "url": "https://www.20minutos.es/nacional/que-se-dedicaba-ada-colau-antes-politica-trabajos-temporales-activismo-social_7067006_0.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-28T13:21:48.270Z"
-        },
-        {
-          "title": "Jornada de reflexion, en directo | Ultima hora de los candidatos: Feijoo viaja a Ceuta, Sanchez y Rufian hacen deporte, Montero pasa el dia con 'Rumba' y Colau con la familia",
-          "url": "https://www.20minutos.es/nacional/jornada-reflexion-directo-ultima-hora-agenda-hoy-los-candidatos-29n-descanso-familia-deporte_7066959_6.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-28T13:21:45.815Z"
-        },
-        {
-          "title": "Ultima hora de las elecciones generales del 29-N | Los nacionalizados por la 'ley de nietos' podran entregar sus votos, pero no se abriran y quedaran apartados",
-          "url": "https://www.elmundo.es/espana/2026/11/28/6b0a7a5b08df1ff64eefdc32-directo.html",
-          "newspaper": "El Mundo",
-          "date": "2026-11-28T13:19:43.618Z"
-        },
-        {
-          "title": "Ultima hora de las elecciones generales del 29-N | Los nacionalizados por la 'ley de nietos' podran entregar sus votos, pero no se abriran y quedaran apartados",
-          "url": "https://www.elmundo.es/espana/2026/11/28/6b0a7a5b08df1ff64eefdc32-directo.html",
-          "newspaper": "El Mundo",
-          "date": "2026-11-28T13:19:43.618Z"
-        },
-        {
-          "title": "Ultima hora de las elecciones generales del 29-N | Los nacionalizados por la 'ley de nietos' podran entregar sus votos, pero no se abriran y quedaran apartados",
-          "url": "https://www.elmundo.es/espana/2026/11/27/6b0924b3d458235619935dc9-directo.html",
-          "newspaper": "El Mundo",
-          "date": "2026-11-28T13:19:06.177Z"
-        },
-        {
-          "title": "Elecciones generales 29-N, en directo | Resultados, encuestas y ultima hora de Pedro Sanchez, PSOE, PP y Vox",
-          "url": "https://www.elespanol.com/espana/20261128/elecciones-generales-directo-resultados-encuestas-ultima-hora-pedro-sanchez-psoe-pp-vox-espana-sondeos-partidos-2026-29n/1003744475855_10.html",
-          "newspaper": "El Español",
-          "date": "2026-11-28T13:16:55.425Z"
-        },
-        {
-          "title": "Que pesa en el voto de las mujeres: anatomia de la brecha electoral de genero a las puertas del 29N",
-          "url": "https://www.publico.es/mujer/pesa-voto-mujeres-anatomia-brecha-electoral-genero-puertas-29n.html",
-          "newspaper": "Público",
-          "date": "2026-11-28T13:14:45.585Z"
-        },
-        {
-          "title": "Ada Colau levanta la frente de la izquierda justo antes de las urnas",
-          "url": "https://www.larazon.es/espana/ada-colau-levanta-frente-izquierda-justo-antes-urnas_202611286b0a9736c0d5c85b96c98997.html",
-          "newspaper": "La Razón",
-          "date": "2026-11-28T13:13:19.492Z"
-        },
-        {
-          "title": "Feijoo viaja a Ceuta en la jornada de reflexion del 29N",
-          "url": "https://www.larazon.es/espana/feijoo-viaja-ceuta-jornada-reflexion-29n_202611286b0a9ff9f6da642efefd04e1.html",
-          "newspaper": "La Razón",
-          "date": "2026-11-28T13:13:16.937Z"
-        },
-        {
-          "title": "Feijoo apela al votante de izquierdas a dos dias de las elecciones: \"No les voy a enganar, voy a ser el presidente de todos\"",
-          "url": "https://www.eldiario.es/politica/feijoo-apela-votante-izquierdas-dias-elecciones-no-les-enganar-presidente_1_13700418.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T13:11:37.582Z"
-        },
-        {
-          "title": "Del 'Yo si te voy a votar' al 'Callaita': como la musica ha hecho remontar la campana electoral",
-          "url": "https://www.eldiario.es/cultura/musica/si-votar-callaita-musica-hecho-remontar-campana-electoral_1_13695118.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T13:10:43.054Z"
-        },
-        {
-          "title": "Una carambola en Catalunya",
-          "url": "https://www.lavanguardia.com/politica/20261128/11695233/carambola-catalunya-rufian-puigdemont-colau.html",
-          "newspaper": "La Vanguardia",
-          "date": "2026-11-28T04:09:16.010Z"
-        },
-        {
-          "title": "El ticket Sanchez-Colau",
-          "url": "https://www.lavanguardia.com/opinion/20261128/11695216/ticket-sanchez-colau.html",
-          "newspaper": "La Vanguardia",
-          "date": "2026-11-28T04:08:19.470Z"
-        },
-        {
-          "title": "Una carambola en Catalunya",
-          "url": "https://www.lavanguardia.com/politica/20261128/11695233/carambola-catalunya-rufian-puigdemont-colau.html",
-          "newspaper": "La Vanguardia",
-          "date": "2026-11-28T04:08:16.435Z"
-        },
-        {
-          "title": "Colau activa la \"remontada\" del Frente Amplio 'in extremis' con la esperanza de llegar a tiempo",
-          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/28/6b09f046fdddff6a6a8b45ab.html",
-          "newspaper": "El Mundo",
-          "date": "2026-11-28T04:07:18.648Z"
-        },
-        {
-          "title": "Sanchez se aferra al voto de las mujeres como en 2023 en busca de su suma magica: 136 + 41, sin Junts",
-          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/28/6b09d22fe85ece541a8b45b6.html",
-          "newspaper": "El Mundo",
-          "date": "2026-11-28T04:07:18.648Z"
-        },
-        {
-          "title": "Pedro Sanchez no conoce a Pedro Sanchez",
-          "url": "https://www.elespanol.com/opinion/columnas/20261128/pedro-sanchez-no-conoce/1003744475719_12.html",
-          "newspaper": "El Español",
-          "date": "2026-11-28T04:04:42.810Z"
-        },
-        {
-          "title": "Asi te hemos contado la ultima hora de las elecciones generales del 29N, en directo",
-          "url": "https://www.publico.es/politica/elecciones-generales-29n-directo-2.html",
-          "newspaper": "Público",
-          "date": "2026-11-28T04:03:43.911Z"
-        },
-        {
-          "title": "Ada Colau, sobre su infancia: \"Mis padres eran hippies y yo era la rarita de la clase\"",
-          "url": "https://www.larazon.es/espana/ada-colau-infancia-mis-padres-eran-hippies-era-rarita-clase_202611286b0a38dbf6da642efefcd9a9.html",
-          "newspaper": "La Razón",
-          "date": "2026-11-28T04:01:25.903Z"
-        },
-        {
-          "title": "Asi te hemos contado la ultima hora de las elecciones generales y la actualidad politica el 27 de noviembre de 2026",
-          "url": "https://www.eldiario.es/politica/ultima-hora-elecciones-generales-actualidad-politica-directo_6_13697828.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T03:59:45.548Z"
-        },
-        {
-          "title": "El Frente Amplio apela a la \"remontada\" en su cierre de campana: \"La historia la escribe siempre la gente\"",
-          "url": "https://www.eldiario.es/politica/frente-amplio-cierra-campana-son-si-ada-ada-ada-ada-remontada_1_13700638.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T03:59:32.010Z"
-        },
-        {
-          "title": "Todo con la IA pero sin la IA: la campana desata una avalancha de memes y silencia su impacto real",
-          "url": "https://www.eldiario.es/tecnologia/ia-ia-campana-desata-avalancha-memes-silencia-impacto-real_1_13695902.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T03:59:29.738Z"
-        },
-        {
-          "title": "El Frente Amplio apela a la \"remontada\" en su cierre de campana: \"La historia la escribe siempre la gente\"",
-          "url": "https://www.eldiario.es/politica/frente-amplio-cierra-campana-son-si-ada-ada-ada-ada-remontada_1_13700638.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T03:58:39.715Z"
-        },
-        {
-          "title": "El PP no divisa \"transferencias entre bloques\" tras el debate y el PSOE aprovecha la pinza con Colau, que ve un \"punto de inflexion\"",
-          "url": "https://www.20minutos.es/nacional/pp-no-divisa-transferencias-entre-bloques-tras-debate-psoe-aprovecha-pinza-con-colau-que-ve-un-punto-inflexion_7066443_0.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-27T22:17:31.173Z"
-        },
-        {
-          "title": "Sanchez convierte el cierre de campana en un mitin-festival y desafia al PP y Vox: \"Tengo una mala noticia, van a perder las elecciones\"",
-          "url": "https://www.20minutos.es/nacional/sanchez-convierte-cierre-campana-un-mitin-festival-desafia-pp-vox-tengo-una-mala-noticia-van-perder-las-elecciones_7066938_0.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-27T22:17:28.414Z"
-        },
-        {
-          "title": "Elecciones generales 2026, en directo | Feijoo dice que esta vez \"va a conseguir ganar y gobernar\" y Sanchez pide una participacion del \"75% o mas\"",
-          "url": "https://www.20minutos.es/nacional/debate-cuatro-directo-ultima-hora-cara-cara-entre-pedro-sanchez-alberto-nunez-feijoo-santiago-abascal-ada-colau_7066328_6.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-27T22:17:24.099Z"
-        },
-        {
-          "title": "Frente Amplio cierra la campana crecido por el papel de Colau en el debate y convencido de la remontada: \"La historia la escribe la gente\"",
-          "url": "https://www.20minutos.es/nacional/frente-amplio-cierra-campana-crecido-por-papel-colau-debate-convencido-remontada-historia-escribe-gente_7066942_0.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-27T22:17:19.255Z"
-        },
-        {
-          "title": "Madrid, Valencia, Sevilla... donde cierran hoy la campana los cinco principales candidatos y por que han elegido esa circunscripcion",
-          "url": "https://www.20minutos.es/nacional/madrid-valencia-sevilla-donde-cierran-hoy-campana-los-cinco-principales-candidatos-por-que-han-elegido-esa-circunscripcion_7065109_0.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-27T22:17:13.917Z"
-        },
-        {
-          "title": "Un debate en blanco en visperas del Black Friday",
-          "url": "https://www.20minutos.es/actualidad/un-debate-blanco-visperas-black-friday_7066479_0.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-27T22:17:13.280Z"
-        },
-        {
-          "title": "Frente Amplio exprime el exito en el debate a cuatro para recuperar impulso",
-          "url": "https://www.lavanguardia.com/politica/20261127/11695396/frente-amplio-exprime-exito-debate-colau-recuperar-impulso-calladita.html",
-          "newspaper": "La Vanguardia",
-          "date": "2026-11-27T22:16:42.579Z"
-        },
-        {
-          "title": "Frente Amplio exprime el exito en el debate a cuatro para recuperar impulso",
-          "url": "https://www.lavanguardia.com/politica/20261127/11695396/frente-amplio-exprime-exito-debate-colau-recuperar-impulso-calladita.html",
-          "newspaper": "La Vanguardia",
-          "date": "2026-11-27T22:15:30.361Z"
-        }
-      ]
-    },
-    {
-      "id": 207,
-      "title": "Sánchez",
+      "id": 209,
+      "title": "Política",
       "source": "news_tags",
-      "volume": "89 artículos",
+      "volume": "39 artículos",
       "timeframe": "24h noticias",
-      "news_count": 89
+      "news_count": 56
     },
     {
       "id": 2,
       "title": "Cómo Votar",
       "source": "google",
-      "volume": "50 mil+ búsquedas",
-      "timeframe": "hace 3 h (24h)",
-      "news_count": 84,
+      "volume": "100 mil+ búsquedas",
+      "timeframe": "hace 11 h (24h)",
+      "news_count": 53,
       "matched_articles": [
+        {
+          "title": "La vivienda, en el centro para el voto joven: \"No creo que nunca pueda comprarme una casa\"",
+          "url": "https://www.elmundo.es/espana/2026/11/29/6b0b45a2e9cf4ac3648b4583.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:49.037Z"
+        },
+        {
+          "title": "El voto dividido de la disidencia chavista en Madrid: \"Somos los inmigrantes que mas cotizan a la seguridad social\"",
+          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/29/6b0b17f6fc6c83a4658b458b.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:49.034Z"
+        },
+        {
+          "title": "Oscar Puente divide a Valladolid tras su dimision y deja en el aire el escano de la \"desconocida\" Ana Redondo por apenas 13.000 votos",
+          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/29/6b0afb18fdddff562d8b4587.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:49.034Z"
+        },
+        {
+          "title": "Hernandez de Cos, un \"milagro politico\" y el primer espanol en llegar a la cima de la politica economica europea",
+          "url": "https://www.elmundo.es/economia/macroeconomia/2026/11/29/6b09a69a21efa0e7208b4573.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:05.921Z"
+        },
+        {
+          "title": "La vivienda, en el centro para el voto joven: \"No creo que nunca pueda comprarme una casa\"",
+          "url": "https://www.elmundo.es/espana/2026/11/29/6b0b45a2e9cf4ac3648b4583.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:05.920Z"
+        },
         {
           "title": "Donde vota manana cada candidato: Pedro Sanchez, Alberto Nunez Feijoo, Irene Montero, Ada Colau y Santiago Abascal",
           "url": "https://www.20minutos.es/nacional/donde-vota-manana-cada-candidato-pedro-sanchez-alberto-nunez-feijoo-irene-montero-ada-colau-santiago-abascal_7064610_0.html",
@@ -979,78 +373,16 @@
           "url": "https://www.elespanol.com/opinion/tribunas/20261128/bitacora-esceptica-campana/1003744475484_12.html",
           "newspaper": "El Español",
           "date": "2026-11-28T04:04:40.964Z"
-        },
-        {
-          "title": "Asi te hemos contado la ultima hora de las elecciones generales del 29N, en directo",
-          "url": "https://www.publico.es/politica/elecciones-generales-29n-directo-2.html",
-          "newspaper": "Público",
-          "date": "2026-11-28T04:03:43.911Z"
-        },
-        {
-          "title": "El Frente Amplio apela a la \"remontada\" en su cierre de campana: \"La historia la escribe siempre la gente\"",
-          "url": "https://www.eldiario.es/politica/frente-amplio-cierra-campana-son-si-ada-ada-ada-ada-remontada_1_13700638.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T03:59:32.010Z"
-        },
-        {
-          "title": "El Frente Amplio apela a la \"remontada\" en su cierre de campana: \"La historia la escribe siempre la gente\"",
-          "url": "https://www.eldiario.es/politica/frente-amplio-cierra-campana-son-si-ada-ada-ada-ada-remontada_1_13700638.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T03:58:39.715Z"
-        },
-        {
-          "title": "Almodovar aparece en el mitin de Sanchez para pedir el voto al PSOE y defender las politicas de Memoria Democratica",
-          "url": "https://www.20minutos.es/nacional/almodovar-aparece-mitin-sanchez-para-pedir-voto-psoe-defender-las-politicas-memoria-democratica_7066935_0.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-27T22:17:29.804Z"
-        },
-        {
-          "title": "Feijoo pide reeditar el cambio andaluz en Espana con el voto a la \"opcion honesta\": \"La decencia no es de derechas o izquierdas\"",
-          "url": "https://www.20minutos.es/nacional/feijoo-pide-reeditar-cambio-andaluz-espana-con-voto-opcion-honesta-decencia-no-es-derechas-izquierdas_7066936_0.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-27T22:17:29.251Z"
         }
       ]
     },
     {
-      "id": 209,
-      "title": "Frente Amplio",
+      "id": 206,
+      "title": "Psoe",
       "source": "news_tags",
-      "volume": "76 artículos",
+      "volume": "43 artículos",
       "timeframe": "24h noticias",
-      "news_count": 76
-    },
-    {
-      "id": 210,
-      "title": "Vox Comunidad Valenciana",
-      "source": "news_tags",
-      "volume": "75 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 75
-    },
-    {
-      "id": 211,
-      "title": "España",
-      "source": "news_tags",
-      "volume": "73 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 73
-    },
-    {
-      "id": 212,
-      "title": "Psoe Andalucía",
-      "source": "news_tags",
-      "volume": "73 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 73
-    },
-    {
-      "id": 214,
-      "title": "Electorales",
-      "source": "news_tags",
-      "volume": "67 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 67
+      "news_count": 43
     },
     {
       "id": 101,
@@ -1058,8 +390,26 @@
       "source": "x_trends",
       "volume": "N/A",
       "timeframe": "24h trends",
-      "news_count": 59,
+      "news_count": 42,
       "matched_articles": [
+        {
+          "title": "La 'Puerta de Europa' en el Magreb que \"controla\" Marruecos: \"El Estado espanol ha hecho un papelon en Ceuta\"",
+          "url": "https://www.elmundo.es/espana/2026/11/29/6b08774021efa02d428b457a.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:49.037Z"
+        },
+        {
+          "title": "Lo que los bailes esconden",
+          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/29/6b0b1585e9cf4a4c318b4573.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:49.035Z"
+        },
+        {
+          "title": "Espana ante su destino",
+          "url": "https://www.elmundo.es/opinion/columnistas/2026/11/28/6b0b1bcce4d4d87f258b4570.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:05.920Z"
+        },
         {
           "title": "Jornada de reflexion | Feijoo viaja a Ceuta, Sanchez y Rufian hacen deporte, Montero pasa el dia con 'Rumba' y Colau con la familia",
           "url": "https://www.20minutos.es/nacional/jornada-reflexion-directo-ultima-hora-agenda-hoy-los-candidatos-29n-descanso-familia-deporte_7066959_6.html",
@@ -1293,366 +643,248 @@
           "url": "https://www.larazon.es/espana/optimismo-contenido-que-feijoo-calla_202611286b0a37f4f6da642efefcd94c.html",
           "newspaper": "La Razón",
           "date": "2026-11-28T04:01:24.249Z"
-        },
-        {
-          "title": "Abascal pide votar el 29-N \"con valor\" en el cierre de campana desde Valencia y advierte de que \"las urnas no se llenan con encuestas\"",
-          "url": "https://www.20minutos.es/nacional/abascal-pide-votar-29-n-con-valor-cierre-campana-desde-valencia-advierte-que-las-urnas-no-se-llenan-con-encuestas_7066914_0.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-27T22:17:25.512Z"
-        },
-        {
-          "title": "Un testigo protegido declara a la juez que el jefe de Policia de Tetuan le anuncio la oleada migratoria: \"Ya viene el asalto final al final de mes y que se vayan todos a la mierda\"",
-          "url": "https://www.elmundo.es/espana/2026/11/27/6b097a1c21efa0f4398b458d.html",
-          "newspaper": "El Mundo",
-          "date": "2026-11-27T22:15:06.824Z"
-        },
-        {
-          "title": "La influencia de Marruecos en la avalancha a Ceuta se fortalece a 48 horas de las elecciones",
-          "url": "https://www.elmundo.es/espana/2026/11/27/6b09ec54e85ece0c498b457c.html",
-          "newspaper": "El Mundo",
-          "date": "2026-11-27T22:15:06.823Z"
-        },
-        {
-          "title": "Siga la noche electoral en directo en El Espanol TV: el escrutinio, al minuto, con el analisis de nuestras firmas",
-          "url": "https://www.elespanol.com/espana/20261127/siga-noche-electoral-directo-espanol-tv-escrutinio-minuto-analisis-firmas/1003744474956_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-27T22:12:12.339Z"
-        },
-        {
-          "title": "Feijoo pide el voto \"limpio\" de la derecha, la izquierda y el centro: promete \"gobernar para todos\" y \"un pais que funcione\"",
-          "url": "https://www.elespanol.com/espana/andalucia/20261127/feijoo-pide-voto-limpio-derecha-izquierda-centro-promete-gobernar-trackings-alza/1003744475605_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-27T22:12:07.209Z"
-        },
-        {
-          "title": "Abascal llena la Plaza de Toros de Valencia e insiste en llamar \"buitre\" a Sanchez: \"Muy poco es llamarle sinverguenza\"",
-          "url": "https://www.elespanol.com/espana/politica/20261127/abascal-llena-plaza-toros-valencia-insiste-llamar-buitre-sanchez-llamarle-sinverguenza/1003744475242_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-27T22:12:04.877Z"
-        },
-        {
-          "title": "Pedro y Ada contra el mal",
-          "url": "https://www.elespanol.com/opinion/columnas/20261127/pedro-ada-mal/1003744474313_12.html",
-          "newspaper": "El Español",
-          "date": "2026-11-27T22:11:28.236Z"
-        },
-        {
-          "title": "Siga la noche electoral en directo en El Espanol TV: el escrutinio, al minuto, con el analisis de nuestras firmas",
-          "url": "https://www.elespanol.com/espana/20261127/siga-noche-electoral-directo-espanol-tv-escrutinio-minuto-analisis-firmas/1003744474956_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-27T22:11:24.454Z"
-        },
-        {
-          "title": "Abascal llena la Plaza de Toros de Valencia e insiste en llamar \"buitre\" a Sanchez: \"Muy poco es llamarle sinverguenza\"",
-          "url": "https://www.elespanol.com/espana/politica/20261127/abascal-llena-plaza-toros-valencia-insiste-llamar-buitre-sanchez-llamarle-sinverguenza/1003744475242_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-27T22:11:12.627Z"
-        },
-        {
-          "title": "Feijoo pide el voto \"limpio\" de la derecha, la izquierda y el centro: promete \"gobernar para todos\" y \"un pais que funcione\"",
-          "url": "https://www.elespanol.com/espana/andalucia/20261127/feijoo-pide-voto-limpio-derecha-izquierda-centro-promete-gobernar-trackings-alza/1003744475605_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-27T22:11:11.263Z"
-        },
-        {
-          "title": "Abascal y la campana del miedo: al migrante, al publico de 'La Revuelta', a Intxaurrondo y a Jordi Wild",
-          "url": "https://www.publico.es/politica/partidos/abascal-campana-miedo-migrante-publico-revuelta-intxaurrondo-jordi-wild.html",
-          "newspaper": "Público",
-          "date": "2026-11-27T22:10:10.678Z"
         }
       ]
     },
     {
-      "id": 215,
-      "title": "Abascal",
-      "source": "news_tags",
-      "volume": "58 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 58
-    },
-    {
-      "id": 216,
-      "title": "29",
-      "source": "news_tags",
-      "volume": "54 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 54
-    },
-    {
-      "id": 217,
+      "id": 207,
       "title": "Partido Popular (pp)",
-      "source": "news_tags",
-      "volume": "54 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 54
-    },
-    {
-      "id": 218,
-      "title": "Votos",
-      "source": "news_tags",
-      "volume": "53 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 53
-    },
-    {
-      "id": 219,
-      "title": "Gobierno",
-      "source": "news_tags",
-      "volume": "50 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 50
-    },
-    {
-      "id": 220,
-      "title": "Directo",
       "source": "news_tags",
       "volume": "42 artículos",
       "timeframe": "24h noticias",
       "news_count": 42
     },
     {
-      "id": 222,
-      "title": "Pedro Sánchez",
+      "id": 208,
+      "title": "Vox Comunidad Valenciana",
       "source": "news_tags",
       "volume": "41 artículos",
       "timeframe": "24h noticias",
       "news_count": 41
     },
     {
-      "id": 223,
-      "title": "Debates Electorales",
-      "source": "news_tags",
-      "volume": "40 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 40
-    },
-    {
-      "id": 225,
-      "title": "Nacional",
-      "source": "news_tags",
-      "volume": "39 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 39
-    },
-    {
-      "id": 226,
-      "title": "Madrid",
-      "source": "news_tags",
-      "volume": "38 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 38
-    },
-    {
-      "id": 227,
-      "title": "Izquierdas",
-      "source": "news_tags",
-      "volume": "38 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 38
-    },
-    {
-      "id": 228,
-      "title": "Sobre",
+      "id": 210,
+      "title": "España",
       "source": "news_tags",
       "volume": "37 artículos",
       "timeframe": "24h noticias",
       "news_count": 37
     },
     {
-      "id": 229,
-      "title": "Horas",
+      "id": 211,
+      "title": "Electorales",
+      "source": "news_tags",
+      "volume": "37 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 37
+    },
+    {
+      "id": 212,
+      "title": "Colau",
+      "source": "news_tags",
+      "volume": "36 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 36
+    },
+    {
+      "id": 213,
+      "title": "Gobierno",
+      "source": "news_tags",
+      "volume": "35 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 35
+    },
+    {
+      "id": 214,
+      "title": "29",
       "source": "news_tags",
       "volume": "34 artículos",
       "timeframe": "24h noticias",
       "news_count": 34
     },
     {
-      "id": 230,
-      "title": "Montero",
+      "id": 215,
+      "title": "Votos",
       "source": "news_tags",
-      "volume": "33 artículos",
+      "volume": "34 artículos",
       "timeframe": "24h noticias",
-      "news_count": 33
+      "news_count": 34
     },
     {
-      "id": 231,
-      "title": "Presidente",
+      "id": 216,
+      "title": "Sánchez",
       "source": "news_tags",
       "volume": "31 artículos",
       "timeframe": "24h noticias",
       "news_count": 31
     },
     {
-      "id": 232,
-      "title": "Rica",
+      "id": 217,
+      "title": "Frente Amplio",
       "source": "news_tags",
       "volume": "30 artículos",
       "timeframe": "24h noticias",
       "news_count": 30
     },
     {
-      "id": 233,
+      "id": 218,
+      "title": "Horas",
+      "source": "news_tags",
+      "volume": "29 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 29
+    },
+    {
+      "id": 219,
+      "title": "Nacional",
+      "source": "news_tags",
+      "volume": "29 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 29
+    },
+    {
+      "id": 220,
       "title": "Pero",
       "source": "news_tags",
-      "volume": "28 artículos",
+      "volume": "27 artículos",
       "timeframe": "24h noticias",
-      "news_count": 28
+      "news_count": 27
     },
     {
-      "id": 234,
-      "title": "Erc",
+      "id": 221,
+      "title": "Rica",
       "source": "news_tags",
       "volume": "27 artículos",
       "timeframe": "24h noticias",
       "news_count": 27
     },
     {
-      "id": 235,
-      "title": "Campaña Electoral",
-      "source": "news_tags",
-      "volume": "27 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 27
-    },
-    {
-      "id": 236,
+      "id": 29,
       "title": "Senado",
-      "source": "news_tags",
-      "volume": "26 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 26
-    },
-    {
-      "id": 237,
-      "title": "Derecha",
-      "source": "news_tags",
-      "volume": "26 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 26
-    },
-    {
-      "id": 238,
-      "title": "Militares",
-      "source": "news_tags",
-      "volume": "25 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 25
-    },
-    {
-      "id": 241,
-      "title": "Noviembre",
-      "source": "news_tags",
-      "volume": "24 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 24
-    },
-    {
-      "id": 242,
-      "title": "Cuatro",
-      "source": "news_tags",
-      "volume": "22 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 22
-    },
-    {
-      "id": 243,
-      "title": "Millones",
-      "source": "news_tags",
-      "volume": "22 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 22
-    },
-    {
-      "id": 244,
-      "title": "Ucraniana",
-      "source": "news_tags",
-      "volume": "22 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 22
-    },
-    {
-      "id": 245,
-      "title": "Opinión",
-      "source": "news_tags",
-      "volume": "21 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 21
-    },
-    {
-      "id": 246,
-      "title": "Votar",
-      "source": "news_tags",
-      "volume": "20 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 20
-    },
-    {
-      "id": 247,
-      "title": "Rusia",
-      "source": "news_tags",
-      "volume": "20 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 20
-    },
-    {
-      "id": 248,
-      "title": "Murcia",
-      "source": "news_tags",
-      "volume": "20 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 20
-    },
-    {
-      "id": 249,
-      "title": "Podemos",
-      "source": "news_tags",
-      "volume": "20 artículos",
-      "timeframe": "24h noticias",
-      "news_count": 20
-    },
-    {
-      "id": 104,
-      "title": "Vivas",
-      "source": "x_trends",
-      "volume": "N/A",
-      "timeframe": "24h trends",
-      "news_count": 17,
+      "source": "google",
+      "volume": "2 mil+ búsquedas",
+      "timeframe": "hace 2 h (4h)",
+      "news_count": 26,
       "matched_articles": [
         {
-          "title": "Jornada de reflexion | Feijoo viaja a Ceuta, Sanchez y Rufian hacen deporte, Montero pasa el dia con 'Rumba' y Colau con la familia",
-          "url": "https://www.20minutos.es/nacional/jornada-reflexion-directo-ultima-hora-agenda-hoy-los-candidatos-29n-descanso-familia-deporte_7066959_6.html",
+          "title": "El Senado frances vota a favor de que los presos paguen una contribucion de cinco euros al dia",
+          "url": "https://www.elmundo.es/internacional/2026/11/28/6b0b407321efa0f20a8b4575.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:28.508Z"
+        },
+        {
+          "title": "Donde vota manana cada candidato: Pedro Sanchez, Alberto Nunez Feijoo, Irene Montero, Ada Colau y Santiago Abascal",
+          "url": "https://www.20minutos.es/nacional/donde-vota-manana-cada-candidato-pedro-sanchez-alberto-nunez-feijoo-irene-montero-ada-colau-santiago-abascal_7064610_0.html",
           "newspaper": "20 Minutos",
-          "date": "2026-11-28T21:12:53.119Z"
+          "date": "2026-11-28T21:12:56.849Z"
         },
         {
-          "title": "Sanchez, Colau, Abascal y Montero pasan la jornada de reflexion con su familia mientras Feijoo visita Ceuta",
-          "url": "https://www.publico.es/politica/partidos/sanchez-colau-abascal-montero-pasan-jornada-reflexion-familia-feijoo-visita-ceuta.html",
-          "newspaper": "Público",
-          "date": "2026-11-28T21:05:36.163Z"
-        },
-        {
-          "title": "Sanchez, Colau, Abascal y Montero pasan la jornada de reflexion con su familia mientras Feijoo visita Ceuta",
-          "url": "https://www.publico.es/politica/partidos/sanchez-colau-abascal-montero-pasan-jornada-reflexion-familia-feijoo-visita-ceuta.html",
-          "newspaper": "Público",
-          "date": "2026-11-28T21:05:12.518Z"
-        },
-        {
-          "title": "De los planes familiares de Sanchez, Colau, Montero y Rufian al viaje de Feijoo a Ceuta: asi pasan los candidatos la jornada de reflexion",
-          "url": "https://www.eldiario.es/politica/planes-familiares-sanchez-colau-montero-rufian-viaje-feijoo-ceuta-pasan-candidatos-jornada-reflexion_1_13701321.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T21:01:33.966Z"
-        },
-        {
-          "title": "De los planes familiares de Sanchez, Colau, Montero y Rufian al viaje de Feijoo a Ceuta: asi pasan los candidatos la jornada de reflexion",
-          "url": "https://www.eldiario.es/politica/planes-familiares-sanchez-colau-montero-rufian-viaje-feijoo-ceuta-pasan-candidatos-jornada-reflexion_1_13701321.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T21:00:37.941Z"
-        },
-        {
-          "title": "Jornada de reflexion, en directo | Ultima hora de los candidatos: Feijoo viaja a Ceuta, Sanchez y Rufian hacen deporte, Montero pasa el dia con 'Rumba' y Colau con la familia",
-          "url": "https://www.20minutos.es/nacional/jornada-reflexion-directo-ultima-hora-agenda-hoy-los-candidatos-29n-descanso-familia-deporte_7066959_6.html",
+          "title": "Que se necesita para votar en las elecciones generales de este 29 de noviembre",
+          "url": "https://www.20minutos.es/nacional/que-se-necesita-votar-elecciones-generales-documentacion_5149260_0.html",
           "newspaper": "20 Minutos",
-          "date": "2026-11-28T13:21:45.815Z"
+          "date": "2026-11-28T21:12:55.619Z"
+        },
+        {
+          "title": "El nuevo Congreso, que se constituira el 23 de diciembre, hereda cinco leyes autonomicas, una reforma estatutaria y siete ILP",
+          "url": "https://www.20minutos.es/nacional/nuevo-congreso-que-se-constituira-23-diciembre-hereda-cinco-leyes-autonomicas-una-reforma-estatutaria-siete-ilp_7067092_0.html",
+          "newspaper": "20 Minutos",
+          "date": "2026-11-28T21:12:49.627Z"
+        },
+        {
+          "title": "Diferencias entre el voto en blanco, el voto nulo y la abstencion",
+          "url": "https://www.20minutos.es/nacional/diferencias-entre-voto-blanco-voto-nulo-abstencion_5148477_0.html",
+          "newspaper": "20 Minutos",
+          "date": "2026-11-28T21:12:48.876Z"
+        },
+        {
+          "title": "Elecciones 29N | Los nacionalizados por la 'ley de nietos' podran entregar sus votos, pero no se abriran y quedaran apartados",
+          "url": "https://www.20minutos.es/nacional/elecciones-29n-los-nacionalizados-por-ley-nietos-podran-entregar-sus-votos-pero-no-se-abriran-quedaran-apartados_7067040_0.html",
+          "newspaper": "20 Minutos",
+          "date": "2026-11-28T21:12:47.521Z"
+        },
+        {
+          "title": "El Senado: clave e historico por primera vez gracias a la union de fuerzas politicas del mismo espacio en busca de su control",
+          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/28/6b09a3fe21efa07e3e8b4588.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T21:10:33.143Z"
+        },
+        {
+          "title": "Cinco euros al dia: el Senado frances apuesta por que los presos paguen por estar en la carcel",
+          "url": "https://www.larazon.es/internacional/cinco-euros-dia-senado-frances-apuesta-que-presos-paguen-estar-carcel_202611286b0b3ddcc0d5c85b96c9e2b6.html",
+          "newspaper": "La Razón",
+          "date": "2026-11-28T21:04:38.350Z"
+        },
+        {
+          "title": "Centenarios con ganas de votar: como afronta el 29-N una generacion que espero decadas para poder ir a las urnas",
+          "url": "https://elpais.com/espana/elecciones-generales/2026-11-28/centenarios-con-ganas-de-votar-como-afronta-el-29-n-una-generacion-que-espero-decadas-para-poder-ir-a-las-urnas.html",
+          "newspaper": "El País",
+          "date": "2026-11-28T21:03:14.310Z"
+        },
+        {
+          "title": "Feijoo apela a la izquierda pese a confiar en una mayoria de derechas",
+          "url": "https://elpais.com/espana/elecciones-generales/2026-11-27/feijoo-apela-a-la-izquierda-pese-a-confiar-en-una-mayoria-de-derechas-prestanos-tu-voto-para-volver-a-la-honestidad.html",
+          "newspaper": "El País",
+          "date": "2026-11-28T21:03:11.495Z"
+        },
+        {
+          "title": "Sanchez culmina su sexta campana con el mitin mas multitudinario de su trayectoria",
+          "url": "https://elpais.com/espana/elecciones-generales/2026-11-27/sanchez-culmina-su-sexta-campana-con-el-mitin-mas-multitudinario-de-su-trayectoria-tenemos-la-mayoria-progresista-a-la-vista-si-se-puede.html",
+          "newspaper": "El País",
+          "date": "2026-11-28T21:03:10.022Z"
+        },
+        {
+          "title": "El diccionario de la campana en Espana, con la c, \"calladita\", y con la e, \"eutanasia\"",
+          "url": "https://elpais.com/espana/elecciones-generales/2026-11-28/el-rosco-de-la-campana-con-la-c-calladita-con-la-g-garrapatero-y-con-la-e-eutanasia.html",
+          "newspaper": "El País",
+          "date": "2026-11-28T21:03:09.272Z"
+        },
+        {
+          "title": "La fiscalia imputa por lavado y otros delitos al exministro de Economia de Paraguay por el caso Ueno",
+          "url": "https://www.eldiario.es/internacional/fiscalia-imputa-lavado-delitos-exministro-economia-paraguay-caso-ueno_1_13701631.html",
+          "newspaper": "El Diario",
+          "date": "2026-11-28T21:02:15.468Z"
+        },
+        {
+          "title": "El Gobierno garantiza \"normalidad y plenas garantias\" durante las elecciones y refuerza la ciberseguridad",
+          "url": "https://www.eldiario.es/politica/gobierno-garantiza-normalidad-plenas-garantias-durante-elecciones-refuerza-ciberseguridad_1_13701378.html",
+          "newspaper": "El Diario",
+          "date": "2026-11-28T21:01:32.684Z"
+        },
+        {
+          "title": "Guia de las elecciones del 29N: horarios, momentos clave y posibles pactos",
+          "url": "https://www.eldiario.es/politica/guia-elecciones-29n-horarios-momentos-clave-posibles-pactos_1_13694877.html",
+          "newspaper": "El Diario",
+          "date": "2026-11-28T21:01:31.275Z"
+        },
+        {
+          "title": "La fiscalia imputa por lavado y otros delitos al exministro de Economia de Paraguay por el caso Ueno",
+          "url": "https://www.eldiario.es/internacional/fiscalia-imputa-lavado-delitos-exministro-economia-paraguay-caso-ueno_1_13701631.html",
+          "newspaper": "El Diario",
+          "date": "2026-11-28T21:00:55.047Z"
+        },
+        {
+          "title": "Quien ganara las elecciones generales segun las ultimas encuestas",
+          "url": "https://www.20minutos.es/nacional/quien-ganara-elecciones-29-noviembre-manana-segun-ultimas-encuestas-sondeos_7044112_0.html",
+          "newspaper": "20 Minutos",
+          "date": "2026-11-28T13:21:53.883Z"
+        },
+        {
+          "title": "Como se vota en blanco para que no se considere voto nulo",
+          "url": "https://www.20minutos.es/nacional/como-se-vota-blanco-para-que-no-se-considere-voto-nulo_5149569_0.html",
+          "newspaper": "20 Minutos",
+          "date": "2026-11-28T13:21:50.526Z"
+        },
+        {
+          "title": "?Que diferencias hay entre el Congreso y el Senado y en que situacion actuan conjuntamente?",
+          "url": "https://www.20minutos.es/nacional/que-diferencia-hay-entre-congreso-senado_5143809_0.html",
+          "newspaper": "20 Minutos",
+          "date": "2026-11-28T13:21:46.232Z"
+        },
+        {
+          "title": "Elecciones generales: ?Como se vota al Senado y como se rellena la papeleta?",
+          "url": "https://www.lavanguardia.com/politica/20261128/11695024/elecciones-generales-como-vota-senado-como-rellena-papeleta.html",
+          "newspaper": "La Vanguardia",
+          "date": "2026-11-28T13:21:12.746Z"
         },
         {
           "title": "Ultima hora de las elecciones generales del 29-N | Los nacionalizados por la 'ley de nietos' podran entregar sus votos, pero no se abriran y quedaran apartados",
@@ -1667,8 +899,8 @@
           "date": "2026-11-28T13:19:43.618Z"
         },
         {
-          "title": "Alberto Nunez Feijoo visita Ceuta en la jornada de reflexion del 29-N como muestra de \"apoyo y solidaridad\"",
-          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/28/6b0abb9921efa09a3f8b459a.html",
+          "title": "El Senado: clave e historico por primera vez gracias a la union de fuerzas politicas del mismo espacio en busca del su control",
+          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/28/6b09a3fe21efa07e3e8b4588.html",
           "newspaper": "El Mundo",
           "date": "2026-11-28T13:19:06.178Z"
         },
@@ -1679,57 +911,561 @@
           "date": "2026-11-28T13:19:06.177Z"
         },
         {
-          "title": "Alberto Nunez Feijoo pasa en Ceuta la jornada de reflexion antes del 29-N para cumplir su compromiso con la ciudad",
-          "url": "https://www.elespanol.com/espana/politica/20261128/alberto-nunez-feijoo-pasa-ceuta-jornada-reflexion-cumplir-compromiso-vivas/1003744475905_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-28T13:16:59.370Z"
-        },
-        {
-          "title": "Feijoo cumple su promesa con Vivas: pasa el dia de reflexion en Ceuta como acto de solidaridad pero sin hacer campana",
-          "url": "https://www.elespanol.com/espana/politica/20261128/feijoo-cumple-promesa-vivas-pasa-dia-reflexion-ceuta-acto-solidaridad-sin-hacer-campana/1003744476022_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-28T13:16:56.381Z"
-        },
-        {
-          "title": "Feijoo cumple su promesa con Vivas: pasa el dia de reflexion en Ceuta como acto de solidaridad pero sin hacer campana",
-          "url": "https://www.elespanol.com/espana/politica/20261128/feijoo-cumple-promesa-vivas-pasa-dia-reflexion-ceuta-acto-solidaridad-sin-hacer-campana/1003744476022_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-28T13:16:09.725Z"
-        },
-        {
-          "title": "?Puedo votar en un colegio electoral diferente al mio el 29N?",
-          "url": "https://www.publico.es/sociedad/votar-colegio-electoral-diferente-29n.html",
-          "newspaper": "Público",
-          "date": "2026-11-28T13:14:58.871Z"
-        },
-        {
-          "title": "Feijoo viaja a Ceuta en la jornada de reflexion del 29N",
-          "url": "https://www.larazon.es/espana/feijoo-viaja-ceuta-jornada-reflexion-29n_202611286b0a9ff9f6da642efefd04e1.html",
+          "title": "Que es el voto util y por que se habla de el en la izquierda",
+          "url": "https://www.larazon.es/elecciones/generales/que-voto-util-que-habla-izquierda_202611286b09748ef6da642efefc5f16.html",
           "newspaper": "La Razón",
-          "date": "2026-11-28T13:13:16.937Z"
+          "date": "2026-11-28T13:13:17.397Z"
         },
         {
-          "title": "Feijoo visita Ceuta en la jornada de reflexion como muestra de \"apoyo y solidaridad\"",
-          "url": "https://www.eldiario.es/politica/feijoo-visita-ceuta-jornada-reflexion-muestra-apoyo-solidaridad_1_13701045.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T13:11:29.594Z"
-        },
-        {
-          "title": "Feijoo visita Ceuta en la jornada de reflexion como muestra de \"apoyo y solidaridad\"",
-          "url": "https://www.eldiario.es/politica/feijoo-visita-ceuta-jornada-reflexion-muestra-apoyo-solidaridad_1_13701045.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T13:10:35.554Z"
+          "title": "El senador El-Sayed lanza su plan de sanidad universal en EEUU: la llama TrumpCare para que Trump no pueda resistirse",
+          "url": "https://www.elespanol.com/mundo/america/eeuu/20261128/senador-el-sayed-lanza-plan-sanidad-universal-eeuu-llama-trumpcare-trump-no-pueda-resistirse/1003744475283_0.html",
+          "newspaper": "El Español",
+          "date": "2026-11-28T04:06:00.051Z"
         }
       ]
+    },
+    {
+      "id": 222,
+      "title": "Sobre",
+      "source": "news_tags",
+      "volume": "26 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 26
+    },
+    {
+      "id": 224,
+      "title": "Abascal",
+      "source": "news_tags",
+      "volume": "25 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 25
+    },
+    {
+      "id": 225,
+      "title": "Derecha",
+      "source": "news_tags",
+      "volume": "23 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 23
+    },
+    {
+      "id": 226,
+      "title": "Militares",
+      "source": "news_tags",
+      "volume": "23 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 23
+    },
+    {
+      "id": 227,
+      "title": "Presidente",
+      "source": "news_tags",
+      "volume": "22 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 22
+    },
+    {
+      "id": 228,
+      "title": "Erc-esquerra Republicana de Catalunya",
+      "source": "news_tags",
+      "volume": "22 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 22
+    },
+    {
+      "id": 230,
+      "title": "Directo",
+      "source": "news_tags",
+      "volume": "20 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 20
+    },
+    {
+      "id": 8,
+      "title": "Corrupción",
+      "source": "google",
+      "volume": "10 mil+ búsquedas",
+      "timeframe": "hace 3 h (24h)",
+      "news_count": 19,
+      "matched_articles": [
+        {
+          "title": "Lo que los bailes esconden",
+          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/29/6b0b1585e9cf4a4c318b4573.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:49.035Z"
+        },
+        {
+          "title": "Un dia en el 'frente' de la guerra energetica de Ucrania",
+          "url": "https://www.elmundo.es/internacional/2026/11/27/6b09b026fc6c8353758b4581.html?intcmp=masnoticiasportada",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:28.506Z"
+        },
+        {
+          "title": "Espana ante su destino",
+          "url": "https://www.elmundo.es/opinion/columnistas/2026/11/28/6b0b1bcce4d4d87f258b4570.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:05.920Z"
+        },
+        {
+          "title": "Todos los 'fantasmas' de Sanchez tras ocho anos de relevos y destituciones desde Moncloa: del fraude fiscal de Maxim Huerta a los 115 muertos del tren con Puente",
+          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/29/6afc8acefdddff677e8b459f.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:05.919Z"
+        },
+        {
+          "title": "La derecha llega a su gran domingo segura del cambio: \"Sanchez ha movilizado pero se va a poner fin a su era\"",
+          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/28/6b0b09c4e4d4d8da3d8b4574.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:05.919Z"
+        },
+        {
+          "title": "Manifestantes atacan edificios gubernamentales en las nuevas protestas en Albania",
+          "url": "https://www.elmundo.es/internacional/2026/11/28/6b0ae1a9fc6c832e7e8b458b.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T21:10:01.217Z"
+        },
+        {
+          "title": "Netanyahu recibe un espaldarazo decisivo en el juicio mientras Eisenkot avanza en la formacion de Gobierno",
+          "url": "https://www.elmundo.es/internacional/2026/11/27/6b097a9be4d4d886738b457e.html?intcmp=masnoticiasportada",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T21:10:01.215Z"
+        },
+        {
+          "title": "Tension maxima en Tirana: las protestas estudiantiles contra el gobierno se tornan violentas",
+          "url": "https://www.larazon.es/internacional/tension-maxima-tirana-protestas-estudiantiles-gobierno-tornan-violentas-b50m_202611286b0b3963c0d5c85b96c9e024.html",
+          "newspaper": "La Razón",
+          "date": "2026-11-28T21:04:38.669Z"
+        },
+        {
+          "title": "Feijoo apela a la izquierda pese a confiar en una mayoria de derechas",
+          "url": "https://elpais.com/espana/elecciones-generales/2026-11-27/feijoo-apela-a-la-izquierda-pese-a-confiar-en-una-mayoria-de-derechas-prestanos-tu-voto-para-volver-a-la-honestidad.html",
+          "newspaper": "El País",
+          "date": "2026-11-28T21:03:11.495Z"
+        },
+        {
+          "title": "Sanchez culmina su sexta campana con el mitin mas multitudinario de su trayectoria",
+          "url": "https://elpais.com/espana/elecciones-generales/2026-11-27/sanchez-culmina-su-sexta-campana-con-el-mitin-mas-multitudinario-de-su-trayectoria-tenemos-la-mayoria-progresista-a-la-vista-si-se-puede.html",
+          "newspaper": "El País",
+          "date": "2026-11-28T21:03:10.022Z"
+        },
+        {
+          "title": "El 29-N: entre lo imprescindible (echar a Sanchez) y lo necesario (regenerar Espana)",
+          "url": "https://www.elespanol.com/opinion/editoriales/20261128/imprescindible-echar-sanchez-necesario-regenerar-espana/1003744474085_14.html",
+          "newspaper": "El Español",
+          "date": "2026-11-28T13:16:11.367Z"
+        },
+        {
+          "title": "Un dia en el 'frente' de la guerra energetica de Ucrania",
+          "url": "https://www.elmundo.es/internacional/2026/11/27/6b09b026fc6c8353758b4581.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T04:07:35.353Z"
+        },
+        {
+          "title": "El bloqueo estadounidense empuja a Iran hacia el frio, la inflacion y la calle",
+          "url": "https://www.elmundo.es/internacional/2026/11/26/6b07f2d021efa060698b4596.html?intcmp=masnoticiasportada",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T04:07:35.352Z"
+        },
+        {
+          "title": "Un dia en el 'frente' de la guerra energetica de Ucrania",
+          "url": "https://www.elmundo.es/internacional/2026/11/27/6b09b026fc6c8353758b4581.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T04:07:18.649Z"
+        },
+        {
+          "title": "Urda resurge el dia de reflexion al cumplirse un mes de la tragedia: \"Hemos vivido el dolor entre los bailes de los mitines\"",
+          "url": "https://www.elespanol.com/espana/politica/20261128/urda-resurge-dia-reflexion-cumplirse-mes-tragedia-vivido-dolor-bailes-mitines/1003744475463_0.html",
+          "newspaper": "El Español",
+          "date": "2026-11-28T04:05:12.800Z"
+        },
+        {
+          "title": "Bitacora esceptica de campana",
+          "url": "https://www.elespanol.com/opinion/tribunas/20261128/bitacora-esceptica-campana/1003744475484_12.html",
+          "newspaper": "El Español",
+          "date": "2026-11-28T04:04:40.964Z"
+        },
+        {
+          "title": "El PP vuelve a la contencion tras la euforia del cara a cara: \"Sanchez es un presidente agotado, pero lo importante es ganar el 29N\"",
+          "url": "https://www.larazon.es/espana/vuelve-contencion-euforia-cara-cara-sanchez-presidente-agotado-pero-importante-ganar-29n_202611206b004f2c50b7057c6d1241db.html",
+          "newspaper": "La Razón",
+          "date": "2026-11-28T04:01:59.788Z"
+        },
+        {
+          "title": "<<Optimismo contenido>>: lo que Feijoo ve y se calla",
+          "url": "https://www.larazon.es/espana/optimismo-contenido-que-feijoo-calla_202611286b0a37f4f6da642efefcd94c.html",
+          "newspaper": "La Razón",
+          "date": "2026-11-28T04:01:48.131Z"
+        },
+        {
+          "title": "Feijoo: <<Un pais limpio que funcione, en el que tu esfuerzo merezca la pena>>",
+          "url": "https://www.larazon.es/espana/optimismo-contenido-que-feijoo-calla_202611286b0a37f4f6da642efefcd94c.html",
+          "newspaper": "La Razón",
+          "date": "2026-11-28T04:01:24.249Z"
+        }
+      ]
+    },
+    {
+      "id": 231,
+      "title": "Millones",
+      "source": "news_tags",
+      "volume": "19 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 19
+    },
+    {
+      "id": 232,
+      "title": "Noviembre",
+      "source": "news_tags",
+      "volume": "19 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 19
+    },
+    {
+      "id": 233,
+      "title": "Ucraniana",
+      "source": "news_tags",
+      "volume": "19 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 19
+    },
+    {
+      "id": 234,
+      "title": "Ciudadanos",
+      "source": "news_tags",
+      "volume": "19 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 19
+    },
+    {
+      "id": 235,
+      "title": "Pedro Sánchez",
+      "source": "news_tags",
+      "volume": "19 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 19
+    },
+    {
+      "id": 236,
+      "title": "Votar",
+      "source": "news_tags",
+      "volume": "18 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 18
+    },
+    {
+      "id": 237,
+      "title": "Montero",
+      "source": "news_tags",
+      "volume": "18 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 18
+    },
+    {
+      "id": 239,
+      "title": "Rusia",
+      "source": "news_tags",
+      "volume": "16 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 16
+    },
+    {
+      "id": 240,
+      "title": "Campana Electoral",
+      "source": "news_tags",
+      "volume": "16 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 16
+    },
+    {
+      "id": 24,
+      "title": "Como Van las Elecciones en España",
+      "source": "google",
+      "volume": "2 mil+ búsquedas",
+      "timeframe": "hace 1 h (4h)",
+      "news_count": 15,
+      "matched_articles": [
+        {
+          "title": "La vivienda, en el centro para el voto joven: \"No creo que nunca pueda comprarme una casa\"",
+          "url": "https://www.elmundo.es/espana/2026/11/29/6b0b45a2e9cf4ac3648b4583.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:49.037Z"
+        },
+        {
+          "title": "El prodigio de la Semana Santa que puso musica al cambio de Feijoo: \"Es una marcha de esperanza y eso es lo que necesita Espana\"",
+          "url": "https://www.elmundo.es/cronica/2026/11/28/6b0898e1e9cf4af84b8b45a3.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:05.921Z"
+        },
+        {
+          "title": "La vivienda, en el centro para el voto joven: \"No creo que nunca pueda comprarme una casa\"",
+          "url": "https://www.elmundo.es/espana/2026/11/29/6b0b45a2e9cf4ac3648b4583.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:05.920Z"
+        },
+        {
+          "title": "Elecciones 29N | Los nacionalizados por la 'ley de nietos' podran entregar sus votos, pero no se abriran y quedaran apartados",
+          "url": "https://www.20minutos.es/nacional/elecciones-29n-los-nacionalizados-por-ley-nietos-podran-entregar-sus-votos-pero-no-se-abriran-quedaran-apartados_7067040_0.html",
+          "newspaper": "20 Minutos",
+          "date": "2026-11-28T21:12:47.521Z"
+        },
+        {
+          "title": "Las 16 preguntas que los espanoles responderan este 29N en las urnas",
+          "url": "https://www.publico.es/politica/partidos/16-preguntas-espanoles-responderan-29n-urnas.html",
+          "newspaper": "Público",
+          "date": "2026-11-28T21:05:34.618Z"
+        },
+        {
+          "title": "Los partidos acuden a las mujeres como los hijos a las madres",
+          "url": "https://www.publico.es/opinion/columnas/partidos-acuden-mujeres-hijos-madres.html",
+          "newspaper": "Público",
+          "date": "2026-11-28T21:05:07.576Z"
+        },
+        {
+          "title": "Las 16 preguntas que los espanoles responderan este 29N en las urnas",
+          "url": "https://www.publico.es/politica/partidos/16-preguntas-espanoles-responderan-29n-urnas.html",
+          "newspaper": "Público",
+          "date": "2026-11-28T21:05:06.251Z"
+        },
+        {
+          "title": "Sanchez culmina su sexta campana con el mitin mas multitudinario de su trayectoria",
+          "url": "https://elpais.com/espana/elecciones-generales/2026-11-27/sanchez-culmina-su-sexta-campana-con-el-mitin-mas-multitudinario-de-su-trayectoria-tenemos-la-mayoria-progresista-a-la-vista-si-se-puede.html",
+          "newspaper": "El País",
+          "date": "2026-11-28T21:03:10.022Z"
+        },
+        {
+          "title": "Europa esta pendiente del 29-N: asi se ven en Bruselas unos comicios que podrian traer un cambio de Gobierno en Espana",
+          "url": "https://www.20minutos.es/nacional/asi-ve-29-n-desde-parlamento-europeo-referente-europa-progresista-una-nueva-etapa-liderazgo-sin-sanchez_7064403_0.html",
+          "newspaper": "20 Minutos",
+          "date": "2026-11-28T13:21:42.521Z"
+        },
+        {
+          "title": "La polemica de los 'nietos' no acaba el 29-N: sus votos seran guardados en las juntas provinciales pero no se contabilizaran por orden del Supremo",
+          "url": "https://www.elmundo.es/espana/2026/11/27/6b09e625fc6c83cf3e8b458c.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T13:19:43.618Z"
+        },
+        {
+          "title": "\"Los rojos\" pintados como \"el demonio\" en el bastion de la izquierda en Madrid: \"Hemos tenido a Aznar y a Rajoy y no paso nada, pero Abascal es muy peligroso\"",
+          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/28/6b003e40fdddffdf3c8b459a.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T04:07:54.295Z"
+        },
+        {
+          "title": "Sanchez se aferra al voto de las mujeres como en 2023 en busca de su suma magica: 136 + 41, sin Junts",
+          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/28/6b09d22fe85ece541a8b45b6.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T04:07:18.648Z"
+        },
+        {
+          "title": "Asi te hemos contado la ultima hora de las elecciones generales del 29N, en directo",
+          "url": "https://www.publico.es/politica/elecciones-generales-29n-directo-2.html",
+          "newspaper": "Público",
+          "date": "2026-11-28T04:03:43.911Z"
+        },
+        {
+          "title": "Jon Echeverria (22), candidato del PP por Guipuzcua denuncia: \"Uno de cada cuatro jovenes vascos se marchan del Pais Vacco nada mas terminar la universidad\"",
+          "url": "https://www.larazon.es/actualidad/jon-echeverria-22-candidato-guipuzcua-denuncia-uno-cada-cuatro-jovenes-vascos-marchan-pais-vacco-nada-mas-terminar-universidad-b50m_202611276b09f64d50b7057c6d184ad1.html",
+          "newspaper": "La Razón",
+          "date": "2026-11-28T04:01:33.977Z"
+        },
+        {
+          "title": "Final de campana, por fin",
+          "url": "https://www.larazon.es/espana/final-campana-fin_202611286b09b438c0d5c85b96c91a84.html",
+          "newspaper": "La Razón",
+          "date": "2026-11-28T04:01:27.537Z"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "title": "Voto en Blanco",
+      "source": "google",
+      "volume": "2 mil+ búsquedas",
+      "timeframe": "hace 3 h (4h)",
+      "news_count": 15,
+      "matched_articles": [
+        {
+          "title": "El voto obrero enfrenta al PSOE con Bildu, su socio mas fiel, por el ultimo escano de Vizcaya",
+          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/29/6b0b131021efa05d7d8b45b5.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:49.035Z"
+        },
+        {
+          "title": "Diferencias entre el voto en blanco, el voto nulo y la abstencion",
+          "url": "https://www.20minutos.es/nacional/diferencias-entre-voto-blanco-voto-nulo-abstencion_5148477_0.html",
+          "newspaper": "20 Minutos",
+          "date": "2026-11-28T21:12:48.876Z"
+        },
+        {
+          "title": "El Senado: clave e historico por primera vez gracias a la union de fuerzas politicas del mismo espacio en busca de su control",
+          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/28/6b09a3fe21efa07e3e8b4588.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T21:10:33.143Z"
+        },
+        {
+          "title": "La decision definitiva de Plasencia, la ciudad que siempre 'acierta' el resultado de las elecciones generales",
+          "url": "https://www.elmundo.es/cronica/2026/11/28/6b09c656e85ece1c7b8b459c.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T21:09:24.685Z"
+        },
+        {
+          "title": "Huesca y los otros 'Ohio' de Espana: las nueve provincias que mejor reflejan el resultado de unas generales desde 1977",
+          "url": "https://www.publico.es/politica/huesca-otros-ohio-espana-nueve-provincias-mejor-reflejan-resultado-generales-1977.html",
+          "newspaper": "Público",
+          "date": "2026-11-28T21:05:32.224Z"
+        },
+        {
+          "title": "Huesca y los otros 'Ohio' de Espana: las nueve provincias que mejor reflejan el resultado de unas generales desde 1977",
+          "url": "https://www.publico.es/politica/huesca-otros-ohio-espana-nueve-provincias-mejor-reflejan-resultado-generales-1977.html",
+          "newspaper": "Público",
+          "date": "2026-11-28T21:05:07.156Z"
+        },
+        {
+          "title": "Como se vota en blanco para que no se considere voto nulo",
+          "url": "https://www.20minutos.es/nacional/como-se-vota-blanco-para-que-no-se-considere-voto-nulo_5149569_0.html",
+          "newspaper": "20 Minutos",
+          "date": "2026-11-28T13:21:50.526Z"
+        },
+        {
+          "title": "Ultima hora de las elecciones generales del 29-N | Los nacionalizados por la 'ley de nietos' podran entregar sus votos, pero no se abriran y quedaran apartados",
+          "url": "https://www.elmundo.es/espana/2026/11/28/6b0a7a5b08df1ff64eefdc32-directo.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T13:19:43.618Z"
+        },
+        {
+          "title": "Ultima hora de las elecciones generales del 29-N | Los nacionalizados por la 'ley de nietos' podran entregar sus votos, pero no se abriran y quedaran apartados",
+          "url": "https://www.elmundo.es/espana/2026/11/28/6b0a7a5b08df1ff64eefdc32-directo.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T13:19:43.618Z"
+        },
+        {
+          "title": "El Senado: clave e historico por primera vez gracias a la union de fuerzas politicas del mismo espacio en busca del su control",
+          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/28/6b09a3fe21efa07e3e8b4588.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T13:19:06.178Z"
+        },
+        {
+          "title": "Ultima hora de las elecciones generales del 29-N | Los nacionalizados por la 'ley de nietos' podran entregar sus votos, pero no se abriran y quedaran apartados",
+          "url": "https://www.elmundo.es/espana/2026/11/27/6b0924b3d458235619935dc9-directo.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T13:19:06.177Z"
+        },
+        {
+          "title": "\"Los rojos\" pintados como \"el demonio\" en el bastion de la izquierda en Madrid: \"Hemos tenido a Aznar y a Rajoy y no paso nada, pero Abascal es muy peligroso\"",
+          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/28/6b003e40fdddffdf3c8b459a.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T04:07:54.295Z"
+        },
+        {
+          "title": "Sanchez se aferra al voto de las mujeres como en 2023 en busca de su suma magica: 136 + 41, sin Junts",
+          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/28/6b09d22fe85ece541a8b45b6.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T04:07:18.648Z"
+        },
+        {
+          "title": "Bitacora esceptica de campana",
+          "url": "https://www.elespanol.com/opinion/tribunas/20261128/bitacora-esceptica-campana/1003744475484_12.html",
+          "newspaper": "El Español",
+          "date": "2026-11-28T04:04:40.964Z"
+        },
+        {
+          "title": "Todo con la IA pero sin la IA: la campana desata una avalancha de memes y silencia su impacto real",
+          "url": "https://www.eldiario.es/tecnologia/ia-ia-campana-desata-avalancha-memes-silencia-impacto-real_1_13695902.html",
+          "newspaper": "El Diario",
+          "date": "2026-11-28T03:59:29.738Z"
+        }
+      ]
+    },
+    {
+      "id": 241,
+      "title": "Trump",
+      "source": "news_tags",
+      "volume": "15 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 15
+    },
+    {
+      "id": 242,
+      "title": "Opinión",
+      "source": "news_tags",
+      "volume": "15 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 15
+    },
+    {
+      "id": 243,
+      "title": "Justicia",
+      "source": "news_tags",
+      "volume": "15 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 15
+    },
+    {
+      "id": 244,
+      "title": "Izquierdas",
+      "source": "news_tags",
+      "volume": "15 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 15
+    },
+    {
+      "id": 245,
+      "title": "Baja",
+      "source": "news_tags",
+      "volume": "14 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 14
+    },
+    {
+      "id": 246,
+      "title": "Murcia",
+      "source": "news_tags",
+      "volume": "14 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 14
+    },
+    {
+      "id": 247,
+      "title": "Madrid",
+      "source": "news_tags",
+      "volume": "14 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 14
+    },
+    {
+      "id": 248,
+      "title": "Jóvenes",
+      "source": "news_tags",
+      "volume": "14 artículos",
+      "timeframe": "24h noticias",
+      "news_count": 14
     },
     {
       "id": 11,
       "title": "Ine",
       "source": "google",
-      "volume": "5 mil+ búsquedas",
-      "timeframe": "hace 13 h (24h)",
-      "news_count": 12,
+      "volume": "10 mil+ búsquedas",
+      "timeframe": "hace 22 h (24h)",
+      "news_count": 13,
       "matched_articles": [
+        {
+          "title": "La vivienda, en el centro para el voto joven: \"No creo que nunca pueda comprarme una casa\"",
+          "url": "https://www.elmundo.es/espana/2026/11/29/6b0b45a2e9cf4ac3648b4583.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:49.037Z"
+        },
+        {
+          "title": "El voto dividido de la disidencia chavista en Madrid: \"Somos los inmigrantes que mas cotizan a la seguridad social\"",
+          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/29/6b0b17f6fc6c83a4658b458b.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:49.034Z"
+        },
+        {
+          "title": "La vivienda, en el centro para el voto joven: \"No creo que nunca pueda comprarme una casa\"",
+          "url": "https://www.elmundo.es/espana/2026/11/29/6b0b45a2e9cf4ac3648b4583.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:05.920Z"
+        },
         {
           "title": "Elecciones generales 29-N en Espana, jornada de reflexion en directo | Resultados, encuestas y ultima hora de los candidatos",
           "url": "https://www.elespanol.com/espana/20261128/elecciones-generales-directo-resultados-encuestas-ultima-hora-pedro-sanchez-psoe-pp-vox-espana-sondeos-partidos-2026-29n/1003744475855_10.html",
@@ -1789,92 +1525,300 @@
           "url": "https://www.larazon.es/economia/quien-esta-detras-alquiler-espana-tres-cada-cuatro-caseros-tienen-solo-piso_202611286b0a35b150b7057c6d186900.html",
           "newspaper": "La Razón",
           "date": "2026-11-28T04:01:28.741Z"
-        },
-        {
-          "title": "Los jubilados gallegos cobraran casi 48 euros mas de media desde enero",
-          "url": "https://www.lavozdegalicia.es/noticia/economia/2026/11/28/jubilados-gallegos-cobraran-48-euros-media-enero/0003_202611G28P23991.htm",
-          "newspaper": "La Voz De Galicia",
-          "date": "2026-11-27T22:13:50.950Z"
-        },
-        {
-          "title": "El Gobierno aprueba una subida record del ingreso minimo del 14,1% a 48 horas de las elecciones",
-          "url": "https://www.larazon.es/economia/gobierno-aprueba-subida-record-ingreso-minimo-141-48-horas-elecciones_202611276b09e9baff6fec29219cd916.html",
-          "newspaper": "La Razón",
-          "date": "2026-11-27T22:08:06.520Z"
         }
       ]
     },
     {
-      "id": 105,
-      "title": "Costa Rica",
+      "id": 22,
+      "title": "Votaciones",
+      "source": "google",
+      "volume": "20 mil+ búsquedas",
+      "timeframe": "hace 2 h (4h)",
+      "news_count": 10,
+      "matched_articles": [
+        {
+          "title": "Hernandez de Cos, un \"milagro politico\" y el primer espanol en llegar a la cima de la politica economica europea",
+          "url": "https://www.elmundo.es/economia/macroeconomia/2026/11/29/6b09a69a21efa0e7208b4573.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:05.921Z"
+        },
+        {
+          "title": "Elecciones generales 29-N en Espana, jornada de reflexion en directo | Resultados, encuestas y ultima hora de los candidatos",
+          "url": "https://www.elespanol.com/espana/20261128/elecciones-generales-directo-resultados-encuestas-ultima-hora-pedro-sanchez-psoe-pp-vox-espana-sondeos-partidos-2026-29n/1003744475855_10.html",
+          "newspaper": "El Español",
+          "date": "2026-11-28T21:07:10.059Z"
+        },
+        {
+          "title": "Sanchez aprueba 'in extremis' ayudas de hasta 7.600 EUR para que los nacionalizados por la 'ley de nietos' vengan a Espana",
+          "url": "https://www.elespanol.com/reportajes/20261128/sanchez-aprueba-in-extremis-ayudas-eur-nacionalizados-ley-nietos-vengan-espana/1003744475411_0.html",
+          "newspaper": "El Español",
+          "date": "2026-11-28T21:06:26.754Z"
+        },
+        {
+          "title": "Blindaje frente a la desestabilizacion rusa y el riesgo de ciberataques ante el 29-N",
+          "url": "https://elpais.com/espana/elecciones-generales/2026-11-28/blindaje-frente-a-la-desestabilizacion-rusa-y-el-riesgo-de-ciberataques-ante-el-29-n.html",
+          "newspaper": "El País",
+          "date": "2026-11-28T21:03:12.261Z"
+        },
+        {
+          "title": "Elecciones 29N: el Gobierno dara datos de participacion en las elecciones hasta las 14.00 y hasta las 18.00 horas",
+          "url": "https://www.20minutos.es/nacional/elecciones-29n-gobierno-dara-datos-participacion-las-elecciones-hasta-las-14-00-hasta-las-18-00-horas_7067036_0.html",
+          "newspaper": "20 Minutos",
+          "date": "2026-11-28T13:21:46.660Z"
+        },
+        {
+          "title": "Jornada de reflexion, en directo | Ultima hora de los candidatos: Feijoo viaja a Ceuta, Sanchez y Rufian hacen deporte, Montero pasa el dia con 'Rumba' y Colau con la familia",
+          "url": "https://www.20minutos.es/nacional/jornada-reflexion-directo-ultima-hora-agenda-hoy-los-candidatos-29n-descanso-familia-deporte_7066959_6.html",
+          "newspaper": "20 Minutos",
+          "date": "2026-11-28T13:21:45.815Z"
+        },
+        {
+          "title": "Ultima hora de las elecciones generales del 29-N | Los nacionalizados por la 'ley de nietos' podran entregar sus votos, pero no se abriran y quedaran apartados",
+          "url": "https://www.elmundo.es/espana/2026/11/28/6b0a7a5b08df1ff64eefdc32-directo.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T13:19:43.618Z"
+        },
+        {
+          "title": "Ultima hora de las elecciones generales del 29-N | Los nacionalizados por la 'ley de nietos' podran entregar sus votos, pero no se abriran y quedaran apartados",
+          "url": "https://www.elmundo.es/espana/2026/11/28/6b0a7a5b08df1ff64eefdc32-directo.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T13:19:43.618Z"
+        },
+        {
+          "title": "Ultima hora de las elecciones generales del 29-N | Los nacionalizados por la 'ley de nietos' podran entregar sus votos, pero no se abriran y quedaran apartados",
+          "url": "https://www.elmundo.es/espana/2026/11/27/6b0924b3d458235619935dc9-directo.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T13:19:06.177Z"
+        },
+        {
+          "title": "?Quien no puede votar en las elecciones generales del 29N?",
+          "url": "https://www.larazon.es/elecciones/generales/quien-puede-votar-elecciones-generales-29n_202611286b08240dc0d5c85b96c81ddc.html",
+          "newspaper": "La Razón",
+          "date": "2026-11-28T13:13:20.180Z"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Hasta Que Hora Se Puede Votar",
+      "source": "google",
+      "volume": "100 mil+ búsquedas",
+      "timeframe": "hace 23 h (24h)",
+      "news_count": 8,
+      "matched_articles": [
+        {
+          "title": "La vivienda, en el centro para el voto joven: \"No creo que nunca pueda comprarme una casa\"",
+          "url": "https://www.elmundo.es/espana/2026/11/29/6b0b45a2e9cf4ac3648b4583.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:49.037Z"
+        },
+        {
+          "title": "El voto dividido de la disidencia chavista en Madrid: \"Somos los inmigrantes que mas cotizan a la seguridad social\"",
+          "url": "https://www.elmundo.es/elecciones/elecciones-generales/2026/11/29/6b0b17f6fc6c83a4658b458b.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:49.034Z"
+        },
+        {
+          "title": "La vivienda, en el centro para el voto joven: \"No creo que nunca pueda comprarme una casa\"",
+          "url": "https://www.elmundo.es/espana/2026/11/29/6b0b45a2e9cf4ac3648b4583.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:05.920Z"
+        },
+        {
+          "title": "Elecciones generales 29-N en Espana, jornada de reflexion en directo | Resultados, encuestas y ultima hora de los candidatos",
+          "url": "https://www.elespanol.com/espana/20261128/elecciones-generales-directo-resultados-encuestas-ultima-hora-pedro-sanchez-psoe-pp-vox-espana-sondeos-partidos-2026-29n/1003744475855_10.html",
+          "newspaper": "El Español",
+          "date": "2026-11-28T21:07:10.059Z"
+        },
+        {
+          "title": "Horario de los colegios electorales: hasta que hora se podra votar",
+          "url": "https://www.20minutos.es/nacional/horario-colegios-electorales-hasta-que-hora-se-podra-votar-elecciones-generales_5149235_0.html",
+          "newspaper": "20 Minutos",
+          "date": "2026-11-28T13:21:54.663Z"
+        },
+        {
+          "title": "Ultima hora de las elecciones generales del 29-N | Los nacionalizados por la 'ley de nietos' podran entregar sus votos, pero no se abriran y quedaran apartados",
+          "url": "https://www.elmundo.es/espana/2026/11/28/6b0a7a5b08df1ff64eefdc32-directo.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T13:19:43.618Z"
+        },
+        {
+          "title": "Ultima hora de las elecciones generales del 29-N | Los nacionalizados por la 'ley de nietos' podran entregar sus votos, pero no se abriran y quedaran apartados",
+          "url": "https://www.elmundo.es/espana/2026/11/28/6b0a7a5b08df1ff64eefdc32-directo.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T13:19:43.618Z"
+        },
+        {
+          "title": "Ultima hora de las elecciones generales del 29-N | Los nacionalizados por la 'ley de nietos' podran entregar sus votos, pero no se abriran y quedaran apartados",
+          "url": "https://www.elmundo.es/espana/2026/11/27/6b0924b3d458235619935dc9-directo.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T13:19:06.177Z"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "title": "Como Van las Encuestas de las Elecciones",
+      "source": "google",
+      "volume": "5 mil+ búsquedas",
+      "timeframe": "hace 1 h (4h)",
+      "news_count": 7,
+      "matched_articles": [
+        {
+          "title": "La vivienda, en el centro para el voto joven: \"No creo que nunca pueda comprarme una casa\"",
+          "url": "https://www.elmundo.es/espana/2026/11/29/6b0b45a2e9cf4ac3648b4583.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:49.037Z"
+        },
+        {
+          "title": "La vivienda, en el centro para el voto joven: \"No creo que nunca pueda comprarme una casa\"",
+          "url": "https://www.elmundo.es/espana/2026/11/29/6b0b45a2e9cf4ac3648b4583.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:05.920Z"
+        },
+        {
+          "title": "Las 16 preguntas que los espanoles responderan este 29N en las urnas",
+          "url": "https://www.publico.es/politica/partidos/16-preguntas-espanoles-responderan-29n-urnas.html",
+          "newspaper": "Público",
+          "date": "2026-11-28T21:05:34.618Z"
+        },
+        {
+          "title": "Las 16 preguntas que los espanoles responderan este 29N en las urnas",
+          "url": "https://www.publico.es/politica/partidos/16-preguntas-espanoles-responderan-29n-urnas.html",
+          "newspaper": "Público",
+          "date": "2026-11-28T21:05:06.251Z"
+        },
+        {
+          "title": "Sanchez culmina su sexta campana con el mitin mas multitudinario de su trayectoria",
+          "url": "https://elpais.com/espana/elecciones-generales/2026-11-27/sanchez-culmina-su-sexta-campana-con-el-mitin-mas-multitudinario-de-su-trayectoria-tenemos-la-mayoria-progresista-a-la-vista-si-se-puede.html",
+          "newspaper": "El País",
+          "date": "2026-11-28T21:03:10.022Z"
+        },
+        {
+          "title": "Europa esta pendiente del 29-N: asi se ven en Bruselas unos comicios que podrian traer un cambio de Gobierno en Espana",
+          "url": "https://www.20minutos.es/nacional/asi-ve-29-n-desde-parlamento-europeo-referente-europa-progresista-una-nueva-etapa-liderazgo-sin-sanchez_7064403_0.html",
+          "newspaper": "20 Minutos",
+          "date": "2026-11-28T13:21:42.521Z"
+        },
+        {
+          "title": "Final de campana, por fin",
+          "url": "https://www.larazon.es/espana/final-campana-fin_202611286b09b438c0d5c85b96c91a84.html",
+          "newspaper": "La Razón",
+          "date": "2026-11-28T04:01:27.537Z"
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "title": "Afganistán",
+      "source": "x_trends",
+      "volume": "1.2MM tweets",
+      "timeframe": "24h trends",
+      "news_count": 7,
+      "matched_articles": [
+        {
+          "title": "La batalla de Frederiksen contra el 'Gran Reemplazo' para salvar el estado de bienestar danes",
+          "url": "https://www.elmundo.es/internacional/2026/11/28/6b085856fc6c83eb7c8b45bc.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:28.507Z"
+        },
+        {
+          "title": "La batalla de Frederiksen contra el 'Gran Reemplazo' para salvar el estado de bienestar danes",
+          "url": "https://www.elmundo.es/internacional/2026/11/28/6b085856fc6c83eb7c8b45bc.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:05.921Z"
+        },
+        {
+          "title": "La sentencia que impediria a Espana investigar el naufragio del barco Med Emre en el que murio un marinero",
+          "url": "https://www.eldiario.es/illes-balears/sociedad/sentencia-impediria-espana-investigar-naufragio-barco-med-emre-murio-marinero_1_13700190.html",
+          "newspaper": "El Diario",
+          "date": "2026-11-28T21:00:46.415Z"
+        },
+        {
+          "title": "Al menos siete muertos y mas de 90 heridos, muchos de ellos estudiantes, por una explosion cerca de una escuela en Afganistan",
+          "url": "https://www.elmundo.es/internacional/2026/11/28/6b0aa8ebe9cf4ab7248b45b9.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T13:19:23.744Z"
+        },
+        {
+          "title": "Iran, el orden mundial y la cumbre \"No-Yalta\" de las superpotencias",
+          "url": "https://www.publico.es/opinion/columnas/iran-orden-mundial-cumbre-yalta-superpotencias.html",
+          "newspaper": "Público",
+          "date": "2026-11-28T13:14:50.766Z"
+        },
+        {
+          "title": "Varios muertos, entre ellos estudiantes, en una explosion en el este de Afganistan",
+          "url": "https://www.larazon.es/internacional/varios-muertos-ellos-estudiantes-explosion-este-afganistan_202611286b0ab0bc5cb1082f89b72803.html",
+          "newspaper": "La Razón",
+          "date": "2026-11-28T13:14:20.619Z"
+        },
+        {
+          "title": "Constitucionalismo hemiplejico",
+          "url": "https://www.elespanol.com/enclave-ods/20261020/constitucionalismo-hemiplejico/1003744426684_0.html",
+          "newspaper": "El Español",
+          "date": "2026-11-28T04:06:06.337Z"
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "title": "Ifema",
       "source": "x_trends",
       "volume": "N/A",
       "timeframe": "24h trends",
-      "news_count": 9,
+      "news_count": 7,
       "matched_articles": [
         {
-          "title": "Albanese llega a Mexico despues de que Costa Rica le haya denegado la entrada al pais",
-          "url": "https://www.lavanguardia.com/internacional/20261128/11695800/albanese-viaja-rumbo-mexico-haber-podido-ingresar-costa-rica.html",
-          "newspaper": "La Vanguardia",
-          "date": "2026-11-28T21:11:30.952Z"
+          "title": "El Gobierno garantiza \"normalidad, seguridad y plenas garantias\" para las elecciones y refuerza la ciberseguridad",
+          "url": "https://www.20minutos.es/nacional/gobierno-garantiza-normalidad-seguridad-plenas-garantias-para-las-elecciones-refuerza-ciberseguridad_7067067_0.html",
+          "newspaper": "20 Minutos",
+          "date": "2026-11-28T21:12:54.269Z"
         },
         {
-          "title": "Albanese viaja a Mexico despues de permanecer casi dos dias en el aeropuerto de Costa Rica",
-          "url": "https://www.elmundo.es/internacional/2026/11/28/6b0ade7a21efa05d7d8b45a9.html",
+          "title": "Jornada de reflexion | Feijoo viaja a Ceuta, Sanchez y Rufian hacen deporte, Montero pasa el dia con 'Rumba' y Colau con la familia",
+          "url": "https://www.20minutos.es/nacional/jornada-reflexion-directo-ultima-hora-agenda-hoy-los-candidatos-29n-descanso-familia-deporte_7066959_6.html",
+          "newspaper": "20 Minutos",
+          "date": "2026-11-28T21:12:53.119Z"
+        },
+        {
+          "title": "El Gobierno garantiza \"normalidad y plenas garantias\" durante las elecciones y refuerza la ciberseguridad",
+          "url": "https://www.eldiario.es/politica/gobierno-garantiza-normalidad-plenas-garantias-durante-elecciones-refuerza-ciberseguridad_1_13701378.html",
+          "newspaper": "El Diario",
+          "date": "2026-11-28T21:01:32.684Z"
+        },
+        {
+          "title": "Jornada de reflexion, en directo | Ultima hora de los candidatos: Feijoo viaja a Ceuta, Sanchez y Rufian hacen deporte, Montero pasa el dia con 'Rumba' y Colau con la familia",
+          "url": "https://www.20minutos.es/nacional/jornada-reflexion-directo-ultima-hora-agenda-hoy-los-candidatos-29n-descanso-familia-deporte_7066959_6.html",
+          "newspaper": "20 Minutos",
+          "date": "2026-11-28T13:21:45.815Z"
+        },
+        {
+          "title": "Ultima hora de las elecciones generales del 29-N | Los nacionalizados por la 'ley de nietos' podran entregar sus votos, pero no se abriran y quedaran apartados",
+          "url": "https://www.elmundo.es/espana/2026/11/28/6b0a7a5b08df1ff64eefdc32-directo.html",
           "newspaper": "El Mundo",
-          "date": "2026-11-28T21:10:01.217Z"
+          "date": "2026-11-28T13:19:43.618Z"
         },
         {
-          "title": "Albanese se dirige ya a Mexico despues de no haber podido ingresar en Costa Rica",
-          "url": "https://www.larazon.es/internacional/francesca-albanese-abandona-aeropuerto-costa-rica-permanecer-retenida-jueves_202611286b0aa3d5c0d5c85b96c99039.html",
-          "newspaper": "La Razón",
-          "date": "2026-11-28T21:04:50.385Z"
+          "title": "Ultima hora de las elecciones generales del 29-N | Los nacionalizados por la 'ley de nietos' podran entregar sus votos, pero no se abriran y quedaran apartados",
+          "url": "https://www.elmundo.es/espana/2026/11/28/6b0a7a5b08df1ff64eefdc32-directo.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T13:19:43.618Z"
         },
         {
-          "title": "Lo que el rio y el arte hacen",
-          "url": "https://www.eldiarioar.com/opinion/rio-arte_129_13701542.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T21:02:20.928Z"
-        },
-        {
-          "title": "Albanese asegura que las autoridades de Costa Rica \"por fin\" la han dejado entrar al pais para descansar, tras un dia y medio en el aeropuerto",
-          "url": "https://www.publico.es/internacional/albanese-asegura-autoridades-costa-rica-han-dejado-entrar-pais-dia-medio-poder-salir-aeropuerto.html",
-          "newspaper": "Público",
-          "date": "2026-11-28T13:15:40.810Z"
-        },
-        {
-          "title": "Francesca Albanese abandona el aeropuerto de Costa Rica tras permanecer retenida desde el jueves",
-          "url": "https://www.larazon.es/internacional/francesca-albanese-abandona-aeropuerto-costa-rica-permanecer-retenida-jueves_202611286b0aa3d5c0d5c85b96c99039.html",
-          "newspaper": "La Razón",
-          "date": "2026-11-28T13:14:22.777Z"
-        },
-        {
-          "title": "Costa Rica autoriza \"por fin\" la entrada de Albanese para \"descansar\" en un hotel tras retenerla dia y medio en el aeropuerto",
-          "url": "https://www.eldiario.es/internacional/costa-rica-autoriza-entrada-albanese-descansar-hotel-retenerla-dia-medio-aeropuerto_1_13700999.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T13:12:13.190Z"
-        },
-        {
-          "title": "Costa Rica autoriza \"por fin\" la entrada de Albanese para \"descansar\" en un hotel tras retenerla dia y medio en el aeropuerto",
-          "url": "https://www.eldiario.es/internacional/costa-rica-autoriza-entrada-albanese-descansar-hotel-retenerla-dia-medio-aeropuerto_1_13700999.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T13:10:53.531Z"
-        },
-        {
-          "title": "Francesca Albanese recibe en un aeropuerto un honoris causa despues de que el Gobierno de Costa Rica le impida entrar en el pais",
-          "url": "https://www.publico.es/internacional/francesca-albanese-recibe-aeropuerto-honoris-causa-despues-gobierno-costa-rica-le-impida-entrar-pais.html",
-          "newspaper": "Público",
-          "date": "2026-11-27T22:10:38.657Z"
+          "title": "Ultima hora de las elecciones generales del 29-N | Los nacionalizados por la 'ley de nietos' podran entregar sus votos, pero no se abriran y quedaran apartados",
+          "url": "https://www.elmundo.es/espana/2026/11/27/6b0924b3d458235619935dc9-directo.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T13:19:06.177Z"
         }
       ]
     },
     {
-      "id": 6,
+      "id": 15,
       "title": "Granada",
       "source": "google",
       "volume": "20 mil+ búsquedas",
-      "timeframe": "hace 12 h (24h)",
-      "news_count": 8,
+      "timeframe": "hace 21 h (24h)",
+      "news_count": 6,
       "matched_articles": [
         {
           "title": "?Que es la formula D'Hondt? Asi se reparten los escanos del Congreso",
@@ -1911,159 +1855,43 @@
           "url": "https://www.elespanol.com/espana/andalucia/20261128/terremoto-magnitud-moraleda-zafayona-deja-sentir-numerosos-municipios-granada/1003744476067_0.html",
           "newspaper": "El Español",
           "date": "2026-11-28T13:16:54.948Z"
-        },
-        {
-          "title": "Adelante Andalucia quiere entrar por primera vez en el Congreso: \"La gigante dormida ha despertado\"",
-          "url": "https://www.publico.es/politica/partidos/adelante-andalucia-quiere-entrar-primera-vez-congreso-gigante-dormida-despertado.html",
-          "newspaper": "Público",
-          "date": "2026-11-27T22:10:14.323Z"
-        },
-        {
-          "title": "Adelante Andalucia quiere entrar por primera vez en el Congreso: \"La gigante dormida ha despertado\"",
-          "url": "https://www.publico.es/politica/partidos/adelante-andalucia-quiere-entrar-primera-vez-congreso-gigante-dormida-despertado.html",
-          "newspaper": "Público",
-          "date": "2026-11-27T22:09:36.634Z"
         }
       ]
     },
     {
-      "id": 114,
-      "title": "Calladita",
-      "source": "x_trends",
-      "volume": "1.9MM tweets",
-      "timeframe": "24h trends",
-      "news_count": 8,
+      "id": 1,
+      "title": "Real Madrid - Alavés",
+      "source": "google",
+      "volume": "500 mil+ búsquedas",
+      "timeframe": "hace 15 h (24h)",
+      "news_count": 3,
       "matched_articles": [
         {
-          "title": "Amiga Feijoo: date cuenta",
-          "url": "https://elpais.com/opinion/2026-11-28/amiga-feijoo-date-cuenta.html",
-          "newspaper": "El País",
-          "date": "2026-11-28T21:03:13.370Z"
-        },
-        {
-          "title": "Los 13 momentos televisivos que han marcado la campana",
-          "url": "https://elpais.com/television/2026-11-28/de-broncano-con-abascal-a-los-zapatos-de-maria-casado-en-el-atril-los-13-momentos-televisivos-que-han-marcado-esta-campana-electoral.html",
-          "newspaper": "El País",
-          "date": "2026-11-28T21:03:12.877Z"
-        },
-        {
-          "title": "Calladita... y el dedito",
-          "url": "https://www.lavanguardia.com/opinion/20261128/11695397/calladita-dedito.html",
-          "newspaper": "La Vanguardia",
-          "date": "2026-11-28T04:08:18.699Z"
-        },
-        {
-          "title": "Ganador del debate electoral a cuatro y cierre de campana en directo | Sanchez da las gracias a \"la gente migrante\" y Feijoo pide a los votantes de izquierda que le \"presten su voto\"",
-          "url": "https://www.elmundo.es/espana/2026/11/27/6b0924b3d458235619935dc9-directo.html",
-          "newspaper": "El Mundo",
-          "date": "2026-11-27T22:15:06.826Z"
-        },
-        {
-          "title": "Ganador del debate electoral a cuatro y cierre de campana en directo | Sanchez da las gracias a \"la gente migrante\" y Feijoo pide a los votantes de izquierda que le \"presten su voto\"",
-          "url": "https://www.elmundo.es/espana/2026/11/27/6b0924b3d458235619935dc9-directo.html",
-          "newspaper": "El Mundo",
-          "date": "2026-11-27T22:15:06.824Z"
-        },
-        {
-          "title": "Ganador del debate electoral a cuatro y cierre de campana en directo | Sanchez da las gracias a \"la gente migrante\" y Feijoo pide a los votantes de izquierda que le \"presten su voto\"",
-          "url": "https://www.elmundo.es/espana/2026/11/27/6b0924b3d458235619935dc9-directo.html",
-          "newspaper": "El Mundo",
-          "date": "2026-11-27T22:14:24.949Z"
-        },
-        {
-          "title": "Frente Amplio se reivindica como la 'put-Ada de la izquierda' y Colau acusa a Sanchez de 'copiar todas sus medidas'",
-          "url": "https://www.elespanol.com/espana/20261127/frente-amplio-reivindica-putada-izquierda-colau-acusa-sanchez-copiar-todas-medidas/1003744475810_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-27T22:12:02.440Z"
-        },
-        {
-          "title": "Frente Amplio se reivindica como la 'put-Ada de la izquierda' y Colau acusa a Sanchez de 'copiar todas sus medidas'",
-          "url": "https://www.elespanol.com/espana/20261127/frente-amplio-reivindica-putada-izquierda-colau-acusa-sanchez-copiar-todas-medidas/1003744475810_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-27T22:11:14.090Z"
-        }
-      ]
-    },
-    {
-      "id": 103,
-      "title": "Afganistán",
-      "source": "x_trends",
-      "volume": "N/A",
-      "timeframe": "24h trends",
-      "news_count": 5,
-      "matched_articles": [
-        {
-          "title": "La sentencia que impediria a Espana investigar el naufragio del barco Med Emre en el que murio un marinero",
-          "url": "https://www.eldiario.es/illes-balears/sociedad/sentencia-impediria-espana-investigar-naufragio-barco-med-emre-murio-marinero_1_13700190.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T21:00:46.415Z"
-        },
-        {
-          "title": "Al menos siete muertos y mas de 90 heridos, muchos de ellos estudiantes, por una explosion cerca de una escuela en Afganistan",
-          "url": "https://www.elmundo.es/internacional/2026/11/28/6b0aa8ebe9cf4ab7248b45b9.html",
-          "newspaper": "El Mundo",
-          "date": "2026-11-28T13:19:23.744Z"
-        },
-        {
-          "title": "Iran, el orden mundial y la cumbre \"No-Yalta\" de las superpotencias",
-          "url": "https://www.publico.es/opinion/columnas/iran-orden-mundial-cumbre-yalta-superpotencias.html",
-          "newspaper": "Público",
-          "date": "2026-11-28T13:14:50.766Z"
-        },
-        {
-          "title": "Varios muertos, entre ellos estudiantes, en una explosion en el este de Afganistan",
-          "url": "https://www.larazon.es/internacional/varios-muertos-ellos-estudiantes-explosion-este-afganistan_202611286b0ab0bc5cb1082f89b72803.html",
+          "title": "El Alaves hiela al Real Madrid (1-2)",
+          "url": "https://www.larazon.es/deportes/futbol/real-madrid-alaves-directo-hoy-jornada-14-laliga-sports_202611286b06b4d550b7057c6d15cc31.html",
           "newspaper": "La Razón",
-          "date": "2026-11-28T13:14:20.619Z"
+          "date": "2026-11-29T02:16:28.563Z"
         },
         {
-          "title": "Constitucionalismo hemiplejico",
-          "url": "https://www.elespanol.com/enclave-ods/20261020/constitucionalismo-hemiplejico/1003744426684_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-28T04:06:06.337Z"
+          "title": "Real Madrid - Alaves, en directo",
+          "url": "https://www.elmundo.es/deportes/futbol/laliga-ea-sports/r-madrid-alaves/2026/11/28/01_0101_20261128_186_173-directo.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T21:09:24.685Z"
+        },
+        {
+          "title": "Real Madrid - Alaves, en directo hoy: Jornada 14 de Laliga EA Sports",
+          "url": "https://www.larazon.es/deportes/futbol/real-madrid-alaves-directo-hoy-jornada-14-laliga-sports_202611286b06b4d550b7057c6d15cc31.html",
+          "newspaper": "La Razón",
+          "date": "2026-11-28T21:03:49.503Z"
         }
       ]
     },
     {
-      "id": 113,
-      "title": "Black Friday",
-      "source": "x_trends",
-      "volume": "7.4MM tweets",
-      "timeframe": "24h trends",
-      "news_count": 4,
-      "matched_articles": [
-        {
-          "title": "Cuponazo Black Friday de la ONCE de hoy viernes 27 de noviembre: resultados y premios",
-          "url": "https://www.20minutos.es/nacional/cuponazo-black-friday-once-hoy-viernes-27-noviembre-resultados-premios_7066903_0.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-27T22:17:23.675Z"
-        },
-        {
-          "title": "Un debate en blanco en visperas del Black Friday",
-          "url": "https://www.20minutos.es/actualidad/un-debate-blanco-visperas-black-friday_7066479_0.html",
-          "newspaper": "20 Minutos",
-          "date": "2026-11-27T22:17:13.280Z"
-        },
-        {
-          "title": "ONCE: Cuponazo Black Friday hoy | Comprobar premios y resultados en directo del sorteo del viernes 27 de noviembre de 2026",
-          "url": "https://www.elespanol.com/loterias/20261127/once-cuponazo-black-friday-hoy-directo-comprobar-resultados-sorteo-viernes-noviembre-premios/1003744475580_10.html",
-          "newspaper": "El Español",
-          "date": "2026-11-27T22:11:25.629Z"
-        },
-        {
-          "title": "El Ibex 35 recupera los 19.300 puntos al subir un 2,7% en la semana y Wall Street repunta en una jornada a medio gas",
-          "url": "https://www.elespanol.com/invertia/mercados/20261127/ibex-recupera-puntos-subir-semana-wall-street-repunta-jornada-medio-gas/1003744475196_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-27T22:11:18.853Z"
-        }
-      ]
-    },
-    {
-      "id": 5,
+      "id": 4,
       "title": "Puñetazo",
       "source": "google",
-      "volume": "20 mil+ búsquedas",
-      "timeframe": "hace 11 h (24h)",
+      "volume": "50 mil+ búsquedas",
+      "timeframe": "hace 19 h (24h)",
       "news_count": 3,
       "matched_articles": [
         {
@@ -2087,41 +1915,75 @@
       ]
     },
     {
-      "id": 32,
-      "title": "Pacs del Penedès",
+      "id": 28,
+      "title": "Aviación Militar",
       "source": "google",
-      "volume": "500+ búsquedas",
-      "timeframe": "hace 3 h (4h)",
+      "volume": "1 mil+ búsquedas",
+      "timeframe": "hace 2 h (4h)",
       "news_count": 3,
       "matched_articles": [
         {
-          "title": "En estado critico un nino de 11 anos apunalado en una pelea en Pacs del Penedes",
-          "url": "https://www.lavanguardia.com/local/vilafranca/20261128/11695896/herido-menor-arma-blanca-pacs-penedes.html",
-          "newspaper": "La Vanguardia",
-          "date": "2026-11-28T21:11:01.543Z"
-        },
-        {
-          "title": "Un nino de 11 anos, en estado critico tras ser apunalado en una pelea multitudinaria en Barcelona",
-          "url": "https://www.elmundo.es/cataluna/2026/11/28/6b0b348d21efa022578b45a4.html",
+          "title": "Un dia en el 'frente' de la guerra energetica de Ucrania",
+          "url": "https://www.elmundo.es/internacional/2026/11/27/6b09b026fc6c8353758b4581.html?intcmp=masnoticiasportada",
           "newspaper": "El Mundo",
-          "date": "2026-11-28T21:09:24.686Z"
+          "date": "2026-11-29T02:23:28.506Z"
         },
         {
-          "title": "Dos detenidos por apunalar a un nino de 11 anos en Barcelona: el menor esta critico",
-          "url": "https://cronicaglobal.elespanol.com/vida/20261128/detenidos-apunalar-nino-anos-barcelona-menor-critico/1003742815997_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-28T21:06:36.361Z"
+          "title": "Un dia en el 'frente' de la guerra energetica de Ucrania",
+          "url": "https://www.elmundo.es/internacional/2026/11/27/6b09b026fc6c8353758b4581.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T04:07:35.353Z"
+        },
+        {
+          "title": "Un dia en el 'frente' de la guerra energetica de Ucrania",
+          "url": "https://www.elmundo.es/internacional/2026/11/27/6b09b026fc6c8353758b4581.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T04:07:18.649Z"
         }
       ]
     },
     {
-      "id": 1,
-      "title": "Real Madrid - Alavés",
+      "id": 30,
+      "title": "Calefacción",
       "source": "google",
-      "volume": "500 mil+ búsquedas",
-      "timeframe": "hace 7 h (24h)",
-      "news_count": 2,
+      "volume": "1 mil+ búsquedas",
+      "timeframe": "hace 2 h (4h)",
+      "news_count": 3,
       "matched_articles": [
+        {
+          "title": "Un dia en el 'frente' de la guerra energetica de Ucrania",
+          "url": "https://www.elmundo.es/internacional/2026/11/27/6b09b026fc6c8353758b4581.html?intcmp=masnoticiasportada",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:28.506Z"
+        },
+        {
+          "title": "Un dia en el 'frente' de la guerra energetica de Ucrania",
+          "url": "https://www.elmundo.es/internacional/2026/11/27/6b09b026fc6c8353758b4581.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T04:07:35.353Z"
+        },
+        {
+          "title": "Un dia en el 'frente' de la guerra energetica de Ucrania",
+          "url": "https://www.elmundo.es/internacional/2026/11/27/6b09b026fc6c8353758b4581.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T04:07:18.649Z"
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "title": "Alavés",
+      "source": "x_trends",
+      "volume": "1.5MM tweets",
+      "timeframe": "24h trends",
+      "news_count": 3,
+      "matched_articles": [
+        {
+          "title": "El Alaves hiela al Real Madrid (1-2)",
+          "url": "https://www.larazon.es/deportes/futbol/real-madrid-alaves-directo-hoy-jornada-14-laliga-sports_202611286b06b4d550b7057c6d15cc31.html",
+          "newspaper": "La Razón",
+          "date": "2026-11-29T02:16:28.563Z"
+        },
         {
           "title": "Real Madrid - Alaves, en directo",
           "url": "https://www.elmundo.es/deportes/futbol/laliga-ea-sports/r-madrid-alaves/2026/11/28/01_0101_20261128_186_173-directo.html",
@@ -2137,239 +1999,239 @@
       ]
     },
     {
-      "id": 13,
-      "title": "Capitán de Navío",
-      "source": "google",
-      "volume": "1 mil+ búsquedas",
-      "timeframe": "hace 2 h (24h)",
-      "news_count": 2,
+      "id": 122,
+      "title": "Calladita",
+      "source": "x_trends",
+      "volume": "N/A",
+      "timeframe": "24h trends",
+      "news_count": 3,
       "matched_articles": [
         {
-          "title": "El Gobierno ordena iniciar el remolque del Med Emre a Cartagena con la oposicion del Gobierno de Murcia",
-          "url": "https://www.elmundo.es/baleares/2026/11/27/6b097728e4d4d8d5478b458d.html?intcmp=masnoticiasportada",
-          "newspaper": "El Mundo",
-          "date": "2026-11-28T04:07:54.296Z"
+          "title": "Amiga Feijoo: date cuenta",
+          "url": "https://elpais.com/opinion/2026-11-28/amiga-feijoo-date-cuenta.html",
+          "newspaper": "El País",
+          "date": "2026-11-28T21:03:13.370Z"
         },
         {
-          "title": "El Gobierno ordena iniciar el remolque del Med Emre a Cartagena con la oposicion del Gobierno de Murcia",
-          "url": "https://www.elmundo.es/baleares/2026/11/27/6b097728e4d4d8d5478b458d.html",
-          "newspaper": "El Mundo",
-          "date": "2026-11-27T22:14:24.953Z"
+          "title": "Los 13 momentos televisivos que han marcado la campana",
+          "url": "https://elpais.com/television/2026-11-28/de-broncano-con-abascal-a-los-zapatos-de-maria-casado-en-el-atril-los-13-momentos-televisivos-que-han-marcado-esta-campana-electoral.html",
+          "newspaper": "El País",
+          "date": "2026-11-28T21:03:12.877Z"
+        },
+        {
+          "title": "Calladita... y el dedito",
+          "url": "https://www.lavanguardia.com/opinion/20261128/11695397/calladita-dedito.html",
+          "newspaper": "La Vanguardia",
+          "date": "2026-11-28T04:08:18.699Z"
         }
       ]
     },
     {
-      "id": 15,
-      "title": "Keanu Reeves",
+      "id": 9,
+      "title": "Álex Márquez",
       "source": "google",
-      "volume": "5 mil+ búsquedas",
-      "timeframe": "hace 17 h (24h)",
-      "news_count": 1,
+      "volume": "10 mil+ búsquedas",
+      "timeframe": "hace 3 h (24h)",
+      "news_count": 2,
       "matched_articles": [
         {
           "title": "Bezzecchi gana en la ultima 'sprint race' de Marc Marquez, cuya moto acaba en llamas",
           "url": "https://www.elmundo.es/deportes/motociclismo/2026/11/28/6b0af93ae85ecebe148b4571.html",
           "newspaper": "El Mundo",
           "date": "2026-11-28T21:09:24.686Z"
-        }
-      ]
-    },
-    {
-      "id": 26,
-      "title": "River",
-      "source": "google",
-      "volume": "200+ búsquedas",
-      "timeframe": "hace 1 h (4h)",
-      "news_count": 1,
-      "matched_articles": [
+        },
         {
-          "title": "Lo que el rio y el arte hacen",
-          "url": "https://www.eldiarioar.com/opinion/rio-arte_129_13701542.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T21:02:20.928Z"
+          "title": "El diccionario de la campana en Espana, con la c, \"calladita\", y con la e, \"eutanasia\"",
+          "url": "https://elpais.com/espana/elecciones-generales/2026-11-28/el-rosco-de-la-campana-con-la-c-calladita-con-la-g-garrapatero-y-con-la-e-eutanasia.html",
+          "newspaper": "El País",
+          "date": "2026-11-28T21:03:09.272Z"
         }
       ]
     },
     {
-      "id": 33,
-      "title": "José Mourinho",
+      "id": 32,
+      "title": "Eva Cárdenas",
       "source": "google",
       "volume": "1 mil+ búsquedas",
-      "timeframe": "hace 3 h (4h)",
-      "news_count": 1,
+      "timeframe": "hace 1 h (4h)",
+      "news_count": 2,
       "matched_articles": [
         {
-          "title": "Real Madrid - Alaves, en directo hoy: Jornada 14 de Laliga EA Sports",
-          "url": "https://www.larazon.es/deportes/futbol/real-madrid-alaves-directo-hoy-jornada-14-laliga-sports_202611286b06b4d550b7057c6d15cc31.html",
-          "newspaper": "La Razón",
-          "date": "2026-11-28T21:03:49.503Z"
+          "title": "Feijoo cumple su promesa con Vivas: pasa el dia de reflexion en Ceuta como acto de solidaridad pero sin hacer campana",
+          "url": "https://www.elespanol.com/espana/politica/20261128/feijoo-cumple-promesa-vivas-pasa-dia-reflexion-ceuta-acto-solidaridad-sin-hacer-campana/1003744476022_0.html",
+          "newspaper": "El Español",
+          "date": "2026-11-28T13:16:56.381Z"
+        },
+        {
+          "title": "Feijoo cumple su promesa con Vivas: pasa el dia de reflexion en Ceuta como acto de solidaridad pero sin hacer campana",
+          "url": "https://www.elespanol.com/espana/politica/20261128/feijoo-cumple-promesa-vivas-pasa-dia-reflexion-ceuta-acto-solidaridad-sin-hacer-campana/1003744476022_0.html",
+          "newspaper": "El Español",
+          "date": "2026-11-28T13:16:09.725Z"
         }
       ]
     },
     {
-      "id": 102,
-      "title": "Blanca Romero",
+      "id": 31,
+      "title": "Se Puede Votar con el Carnet de Conducir",
+      "source": "google",
+      "volume": "1 mil+ búsquedas",
+      "timeframe": "hace 2 h (4h)",
+      "news_count": 1,
+      "matched_articles": [
+        {
+          "title": "Que se necesita para votar en las elecciones generales de este 29 de noviembre",
+          "url": "https://www.20minutos.es/nacional/que-se-necesita-votar-elecciones-generales-documentacion_5149260_0.html",
+          "newspaper": "20 Minutos",
+          "date": "2026-11-28T21:12:55.619Z"
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "title": "Pubill",
       "source": "x_trends",
       "volume": "N/A",
       "timeframe": "24h trends",
       "news_count": 1,
       "matched_articles": [
         {
-          "title": "'De Viernes' (13.5%) lidera la noche y Silvia Intxaurrondo (28.7%) arrasa en RTVE con el 'desaire' de Feijoo",
-          "url": "https://www.eldiario.es/vertele/audiencias-tv/viernes-27-noviembre-2026-deviernes-blanca-romero-lidera-noche-silvia-intxaurrondo-arrasa-entrevista-feijoo_1_13700884.html",
-          "newspaper": "El Diario",
-          "date": "2026-11-28T21:00:59.625Z"
+          "title": "El Atletico gana por quilates en el Martinez Valero",
+          "url": "https://www.elmundo.es/deportes/futbol/primera-division/2026/11/28/6b0b0f82fc6c8304258b459d.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-28T21:09:24.686Z"
         }
       ]
     },
     {
-      "id": 112,
-      "title": "Thanksgiving",
+      "id": 124,
+      "title": "Fiesta de la Democracia",
       "source": "x_trends",
-      "volume": "10MM tweets",
+      "volume": "N/A",
       "timeframe": "24h trends",
       "news_count": 1,
       "matched_articles": [
         {
-          "title": "El Ibex 35 recupera los 19.300 puntos al subir un 2,7% en la semana y Wall Street repunta en una jornada a medio gas",
-          "url": "https://www.elespanol.com/invertia/mercados/20261127/ibex-recupera-puntos-subir-semana-wall-street-repunta-jornada-medio-gas/1003744475196_0.html",
-          "newspaper": "El Español",
-          "date": "2026-11-27T22:11:18.853Z"
+          "title": "Veinte siglos no es nada",
+          "url": "https://www.elmundo.es/opinion/columnistas/2026/11/28/6b0ad41821efa0877b8b4577.html",
+          "newspaper": "El Mundo",
+          "date": "2026-11-29T02:23:05.921Z"
         }
       ]
     },
     {
-      "id": 3,
+      "id": 5,
       "title": "Elche C. F. - Atlético Madrid",
       "source": "google",
       "volume": "100 mil+ búsquedas",
-      "timeframe": "hace 9 h (24h)",
+      "timeframe": "hace 18 h (24h)",
       "news_count": 0,
       "matched_articles": []
     },
     {
-      "id": 4,
-      "title": "Posiciones de Elche C. F. Contra Atlético de Madrid",
+      "id": 6,
+      "title": "Tercera Edad",
       "source": "google",
       "volume": "20 mil+ búsquedas",
-      "timeframe": "hace 6 h (24h)",
+      "timeframe": "hace 5 h (24h)",
       "news_count": 0,
       "matched_articles": []
     },
     {
       "id": 7,
-      "title": "Posiciones de Málaga Cf Contra Athletic Club",
+      "title": "Málaga - Athletic",
       "source": "google",
       "volume": "100 mil+ búsquedas",
-      "timeframe": "hace 8 h (24h)",
-      "news_count": 0,
-      "matched_articles": []
-    },
-    {
-      "id": 8,
-      "title": "Estudiantes de la Plata",
-      "source": "google",
-      "volume": "20 mil+ búsquedas",
-      "timeframe": "hace 9 h (24h)",
-      "news_count": 0,
-      "matched_articles": []
-    },
-    {
-      "id": 9,
-      "title": "How To Vote",
-      "source": "google",
-      "volume": "2 mil+ búsquedas",
-      "timeframe": "hace 3 h (24h)",
+      "timeframe": "hace 20 h (24h)",
       "news_count": 0,
       "matched_articles": []
     },
     {
       "id": 10,
-      "title": "Valladolid - Real Sociedad B",
+      "title": "Subsidio",
       "source": "google",
-      "volume": "10 mil+ búsquedas",
-      "timeframe": "hace 6 h (24h)",
+      "volume": "50 mil+ búsquedas",
+      "timeframe": "hace 4 h (24h)",
       "news_count": 0,
       "matched_articles": []
     },
     {
       "id": 12,
-      "title": "Santa Fe - Atlético Nacional",
+      "title": "Posiciones de Elche C. F. Contra Atlético de Madrid",
       "source": "google",
-      "volume": "2 mil+ búsquedas",
-      "timeframe": "hace 2 h (24h)",
+      "volume": "20 mil+ búsquedas",
+      "timeframe": "hace 15 h (24h)",
+      "news_count": 0,
+      "matched_articles": []
+    },
+    {
+      "id": 13,
+      "title": "How To Vote",
+      "source": "google",
+      "volume": "10 mil+ búsquedas",
+      "timeframe": "hace 11 h (24h)",
       "news_count": 0,
       "matched_articles": []
     },
     {
       "id": 14,
-      "title": "Manchester United",
+      "title": "Mike Love",
       "source": "google",
-      "volume": "20 mil+ búsquedas",
-      "timeframe": "hace 10 h (24h)",
-      "news_count": 0,
-      "matched_articles": []
-    },
-    {
-      "id": 24,
-      "title": "Vélez - Independiente",
-      "source": "google",
-      "volume": "500+ búsquedas",
-      "timeframe": "hace 2 h (4h)",
+      "volume": "5 mil+ búsquedas",
+      "timeframe": "hace 3 h (24h)",
       "news_count": 0,
       "matched_articles": []
     },
     {
       "id": 25,
-      "title": "Bucks - Thunder",
+      "title": "Pocholo Martínez-bordiú",
       "source": "google",
-      "volume": "200+ búsquedas",
-      "timeframe": "hace 1 h (4h)",
+      "volume": "5 mil+ búsquedas",
+      "timeframe": "hace 3 h (4h)",
       "news_count": 0,
       "matched_articles": []
     },
     {
-      "id": 27,
-      "title": "Rockets - 76ers",
+      "id": 33,
+      "title": "Bodega",
       "source": "google",
-      "volume": "200+ búsquedas",
-      "timeframe": "hace 30 min (4h)",
-      "news_count": 0,
-      "matched_articles": []
-    },
-    {
-      "id": 28,
-      "title": "El Niño Película Netflix",
-      "source": "google",
-      "volume": "500+ búsquedas",
-      "timeframe": "hace 50 min (4h)",
-      "news_count": 0,
-      "matched_articles": []
-    },
-    {
-      "id": 30,
-      "title": "River Plate",
-      "source": "google",
-      "volume": "100+ búsquedas",
-      "timeframe": "hace 40 min (4h)",
-      "news_count": 0,
-      "matched_articles": []
-    },
-    {
-      "id": 31,
-      "title": "Nicole Kidman",
-      "source": "google",
-      "volume": "100+ búsquedas",
-      "timeframe": "hace 1 h (4h)",
+      "volume": "1 mil+ búsquedas",
+      "timeframe": "hace 2 h (4h)",
       "news_count": 0,
       "matched_articles": []
     },
     {
       "id": 34,
-      "title": "Hornets - Nets",
+      "title": "Detective",
       "source": "google",
-      "volume": "500+ búsquedas",
-      "timeframe": "hace 3 h (4h)",
+      "volume": "1 mil+ búsquedas",
+      "timeframe": "hace 2 h (4h)",
+      "news_count": 0,
+      "matched_articles": []
+    },
+    {
+      "id": 102,
+      "title": "#jornadadereflexión",
+      "source": "x_trends",
+      "volume": "N/A",
+      "timeframe": "24h trends",
+      "news_count": 0,
+      "matched_articles": []
+    },
+    {
+      "id": 104,
+      "title": "La Rosaleda",
+      "source": "x_trends",
+      "volume": "N/A",
+      "timeframe": "24h trends",
+      "news_count": 0,
+      "matched_articles": []
+    },
+    {
+      "id": 105,
+      "title": "#ghvip28n",
+      "source": "x_trends",
+      "volume": "N/A",
+      "timeframe": "24h trends",
       "news_count": 0,
       "matched_articles": []
     },
@@ -2377,7 +2239,25 @@
       "id": 111,
       "title": "#gmmtvstarlympics2026",
       "source": "x_trends",
-      "volume": "59MM tweets",
+      "volume": "94MM tweets",
+      "timeframe": "24h trends",
+      "news_count": 0,
+      "matched_articles": []
+    },
+    {
+      "id": 114,
+      "title": "Manchester United",
+      "source": "x_trends",
+      "volume": "1.3MM tweets",
+      "timeframe": "24h trends",
+      "news_count": 0,
+      "matched_articles": []
+    },
+    {
+      "id": 125,
+      "title": "San Saturnino",
+      "source": "x_trends",
+      "volume": "N/A",
       "timeframe": "24h trends",
       "news_count": 0,
       "matched_articles": []

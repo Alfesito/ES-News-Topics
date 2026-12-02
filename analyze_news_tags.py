@@ -6,26 +6,56 @@ Construye un grafo de co-ocurrencias basado en tags que aparecen juntos
 
 
 import json
+import re
 import requests
 from collections import defaultdict, Counter
+from itertools import combinations
 import unicodedata
 
 
 
 def normalize_tag(tag):
     """
-    Normaliza un tag eliminando tildes y convirtiendo a minúsculas.
+    Normaliza un tag para comparar variantes de mayúsculas, tildes y espacios.
     """
-    text = unicodedata.normalize('NFD', tag)
+    if not isinstance(tag, str):
+        return ''
+    text = unicodedata.normalize('NFKD', tag)
     text = ''.join(char for char in text if unicodedata.category(char) != 'Mn')
-    return text.lower().strip()
+    tokens = re.findall(r'\w+', text.casefold())
+    if tokens == ['eeuu']:
+        tokens = ['ee', 'uu']
+    return ' '.join(tokens)
 
+
+
+TAG_DISPLAY_OVERRIDES = {
+    'ee uu': 'EE. UU.', 'erc': 'ERC', 'ia': 'IA', 'onu': 'ONU',
+    'otan': 'OTAN', 'pce': 'PCE', 'pib': 'PIB', 'pnv': 'PNV',
+    'pp': 'PP', 'psoe': 'PSOE', 'ue': 'UE', 'vox': 'Vox',
+}
+
+
+def is_subphrase(short_tag, long_tag):
+    short_tokens = tuple(short_tag.split())
+    long_tokens = tuple(long_tag.split())
+    return (
+        len(short_tokens) < len(long_tokens)
+        and any(
+            long_tokens[index:index + len(short_tokens)] == short_tokens
+            for index in range(len(long_tokens) - len(short_tokens) + 1)
+        )
+    )
 
 
 def capitalize_tag(tag):
     """
     Capitaliza correctamente un tag.
     """
+    tag_key = normalize_tag(tag)
+    if tag_key in TAG_DISPLAY_OVERRIDES:
+        return TAG_DISPLAY_OVERRIDES[tag_key]
+
     lowercase_words = {'de', 'del', 'la', 'el', 'los', 'las', 'y', 'en', 'un', 'una', 
                        'con', 'por', 'para', 'al', 'a', 'o', 'u', 'e', "-", "vs", "vs."}
 
@@ -78,105 +108,101 @@ def build_tag_graph(news_articles):
     print("\n🔗 Construyendo grafo de relaciones entre tags...")
 
 
-    # Diccionario: tag_normalized -> tag_original (con mayúsculas)
-    tag_canonical = {}
-
-
-    # Diccionario: tag -> set de tags relacionados
-    tag_relations = defaultdict(set)
-
-
-    # Contador de frecuencia de cada tag
+    min_relation_support = 2
+    display_frequency = defaultdict(Counter)
     tag_frequency = Counter()
-
-
-    # Contador de co-ocurrencias (pares de tags)
-    cooccurrence_count = defaultdict(int)
-
+    cooccurrence_count = Counter()
 
     processed_articles = 0
-
-
     for article in news_articles:
         tags = article.get('tags', [])
-
-
-        if not isinstance(tags, list) or len(tags) < 2:
+        if not isinstance(tags, list):
             continue
 
-
-        # Normalizar y filtrar tags vacíos
-        normalized_tags = []
+        unique_tags = set()
+        article_displays = defaultdict(set)
         for tag in tags:
-            if tag and isinstance(tag, str) and tag.strip():
-                norm_tag = normalize_tag(tag)
+            if not isinstance(tag, str) or not tag.strip():
+                continue
+            norm_tag = normalize_tag(tag)
+            if not norm_tag:
+                continue
+            unique_tags.add(norm_tag)
+            article_displays[norm_tag].add(capitalize_tag(tag.strip()))
 
-
-                # Mantener el tag con mejor capitalización (primera vez o más largo)
-                if norm_tag not in tag_canonical or len(tag) > len(tag_canonical[norm_tag]):
-                    tag_canonical[norm_tag] = capitalize_tag(tag)
-
-
-                normalized_tags.append(norm_tag)
-                tag_frequency[norm_tag] += 1
-
-
-        # Eliminar duplicados en esta noticia
-        unique_tags = list(set(normalized_tags))
-
-
-        if len(unique_tags) < 2:
-            continue
-
-
-        # Crear relaciones entre todos los pares de tags en esta noticia
-        for i, tag1 in enumerate(unique_tags):
-            for tag2 in unique_tags[i+1:]:
-                # Añadir relación bidireccional
-                tag_relations[tag1].add(tag2)
-                tag_relations[tag2].add(tag1)
-
-
-                # Contar co-ocurrencia (ordenar alfabéticamente para consistencia)
-                pair = tuple(sorted([tag1, tag2]))
-                cooccurrence_count[pair] += 1
-
-
-        processed_articles += 1
-
-
-    print(f"✅ {len(tag_relations)} tags únicos encontrados")
-    print(f"📊 {processed_articles} noticias procesadas")
-    print(f"🔗 {sum(len(relations) for relations in tag_relations.values()) // 2} relaciones únicas")
-
-
-    # Construir estadísticas por tag
-    tag_stats = {}
-    for norm_tag, related_tags in tag_relations.items():
-        canonical_tag = tag_canonical[norm_tag]
-
-
-        # Encontrar las relaciones más fuertes (más co-ocurrencias)
-        related_with_strength = []
-        for related_tag in related_tags:
-            pair = tuple(sorted([norm_tag, related_tag]))
-            strength = cooccurrence_count[pair]
-            related_with_strength.append({
-                'tag': tag_canonical[related_tag],
-                'cooccurrence_count': strength
-            })
-
-
-        # Ordenar por fuerza de relación
-        related_with_strength.sort(key=lambda x: x['cooccurrence_count'], reverse=True)
-
-
-        tag_stats[canonical_tag] = {
-            'frequency': tag_frequency[norm_tag],
-            'related_count': len(related_tags),
-            'related_tags': [r['tag'] for r in related_with_strength]
+        # Si el mismo artículo trae un tag y su frase extendida, conserva la frase.
+        unique_tags = {
+            tag
+            for tag in unique_tags
+            if not any(is_subphrase(tag, longer_tag) for longer_tag in unique_tags if longer_tag != tag)
         }
 
+        if not unique_tags:
+            continue
+        processed_articles += 1
+
+        # Frecuencia por artículo, no por repeticiones del mismo tag.
+        for norm_tag in sorted(unique_tags):
+            tag_frequency[norm_tag] += 1
+            for display in article_displays[norm_tag]:
+                display_frequency[norm_tag][display] += 1
+
+        for tag1, tag2 in combinations(sorted(unique_tags), 2):
+            cooccurrence_count[(tag1, tag2)] += 1
+
+    def display_quality(tag):
+        decomposed = unicodedata.normalize('NFD', tag)
+        accents = sum(unicodedata.category(char) == 'Mn' for char in decomposed)
+        return accents, int(tag == capitalize_tag(tag)), sum(char.isupper() for char in tag)
+
+    tag_canonical = {}
+    for norm_tag, variants in display_frequency.items():
+        tag_canonical[norm_tag] = max(
+            variants,
+            key=lambda variant: (variants[variant], *display_quality(variant), variant),
+        )
+
+    tag_relations = {tag: set() for tag in tag_frequency}
+    for pair, support in cooccurrence_count.items():
+        if support < min_relation_support:
+            continue
+        tag1, tag2 = pair
+        tag_relations[tag1].add(tag2)
+        tag_relations[tag2].add(tag1)
+
+    relation_count = sum(len(relations) for relations in tag_relations.values()) // 2
+    print(f"✅ {len(tag_relations)} tags únicos encontrados")
+    print(f"📊 {processed_articles} noticias con tags procesadas")
+    print(f"🔗 {relation_count} relaciones con soporte de al menos {min_relation_support} noticias")
+
+    tag_stats = {}
+    for norm_tag in sorted(tag_relations):
+        related_tags = tag_relations[norm_tag]
+        related_with_strength = []
+        for related_tag in related_tags:
+            pair = tuple(sorted((norm_tag, related_tag)))
+            support = cooccurrence_count[pair]
+            union = tag_frequency[norm_tag] + tag_frequency[related_tag] - support
+            jaccard = support / union if union else 0
+            related_with_strength.append({
+                'tag': tag_canonical[related_tag],
+                'cooccurrence_count': support,
+                'association_score': round(jaccard, 4),
+            })
+
+        related_with_strength.sort(
+            key=lambda item: (
+                -item['association_score'],
+                -item['cooccurrence_count'],
+                normalize_tag(item['tag']),
+            )
+        )
+        tag_stats[tag_canonical[norm_tag]] = {
+            'frequency': tag_frequency[norm_tag],
+            'related_count': len(related_tags),
+            'related_tags': [item['tag'] for item in related_with_strength],
+            'related_scores': related_with_strength,
+        }
 
     return tag_relations, tag_stats, tag_canonical
 
@@ -193,22 +219,19 @@ def find_tag_clusters(tag_relations, tag_canonical, min_cluster_size=3):
     clusters = []
 
 
-    def dfs(tag, cluster):
-        """Búsqueda en profundidad para encontrar componente conectado."""
-        visited.add(tag)
-        cluster.add(tag)
-
-
-        for related_tag in tag_relations.get(tag, set()):
-            if related_tag not in visited:
-                dfs(related_tag, cluster)
-
-
-    # Encontrar todos los componentes conectados
+    # Búsqueda iterativa para evitar límites de recursión en grafos grandes.
     for tag in tag_relations.keys():
         if tag not in visited:
             cluster = set()
-            dfs(tag, cluster)
+            pending = [tag]
+            visited.add(tag)
+            while pending:
+                current = pending.pop()
+                cluster.add(current)
+                for related_tag in tag_relations.get(current, set()):
+                    if related_tag not in visited:
+                        visited.add(related_tag)
+                        pending.append(related_tag)
             if len(cluster) >= min_cluster_size:
                 clusters.append(cluster)
 
@@ -260,8 +283,11 @@ def analyze_tag_network(news_url):
         'tag_stats': tag_stats,
         'clusters': clusters,
         'direct_relations': {
-            tag_canonical[tag]: sorted([tag_canonical[r] for r in relations])
-            for tag, relations in sorted(tag_relations.items(), key=lambda x: len(x[1]), reverse=True)
+            tag_canonical[tag]: tag_stats[tag_canonical[tag]]['related_tags']
+            for tag, relations in sorted(
+                tag_relations.items(),
+                key=lambda item: (-len(item[1]), normalize_tag(tag_canonical[item[0]])),
+            )
         }
     }
 

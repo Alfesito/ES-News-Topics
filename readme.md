@@ -53,6 +53,12 @@ streamlit run "Objective View/app.py"
 
 El modelo de artículo se construye en `Utils/Article_Utils.py`. En general incluye identificador, medio, fecha, título, subtítulo, URL, autor, imagen, cuerpo y etiquetas; los scripts añaden `newspaper`, `scraped_at` y `hash`. Antes de modificarlo, comprueba consumidores y ejemplos de los JSON versionados. Conserva campos opcionales/manejo tolerante cuando un medio no los pueda extraer.
 
+## Enriquecimiento y ranking de tags
+
+`Newspapers/TagEnricher.py` normaliza tildes y caja, busca frases desde un índice cargado una vez por proceso y conserva una sola forma canónica por tag. Mantiene los tags explícitos del medio y ordena las sugerencias con estos puntos iniciales: tag del medio +35, título +30, subtítulo +18, cuerpo +8 y coincidencia con el vocabulario +10. Los tags genéricos reciben −25; los términos cortos ambiguos, −20. Las sugerencias necesitan 30 puntos. Los fragmentos cubiertos por una entidad más larga no se añaden por separado.
+
+`analyze_news_tags.py` cuenta cada tag una vez por noticia, exige dos noticias para crear una relación y ordena tags relacionados por Jaccard con el soporte como desempate. `trends_scraper.py` cuenta noticias distintas y publica `ranking_score` y `ranking_factors`: cobertura 45%, confianza media 25%, diversidad de medios 15%, actualidad 10% y señal de Google/X 5%. La lista `tags` de cada noticia sigue siendo una lista de strings.
+
 ## Trabajo seguro y reproducible
 
 - No afirmes que el análisis de un LLM es neutral, objetivo o un hecho verificado. Preséntalo como síntesis asistida y conserva enlaces/fuentes.

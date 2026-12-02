@@ -6,17 +6,30 @@ Campos: id, title, source, volume, timeframe, news_count
 """
 
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 import asyncio
 from playwright.async_api import async_playwright
 import re
 import requests
+import math
 from difflib import SequenceMatcher
-from collections import Counter
+from collections import Counter, defaultdict
 import unicodedata
 
 # LISTA DE TÉRMINOS EXCLUIDOS
 EXCLUDED_TERMS = ['As', 'La 1', 'Marca', 'Sport', 'Internacional', 'B50m']
+TREND_RANK_WEIGHTS = {
+    'article_prevalence': 0.45,
+    'mean_confidence': 0.25,
+    'outlet_diversity': 0.15,
+    'recency': 0.10,
+    'google_x_signal': 0.05,
+}
+TAG_DISPLAY_OVERRIDES = {
+    'ee uu': 'EE. UU.', 'erc': 'ERC', 'ia': 'IA', 'onu': 'ONU',
+    'otan': 'OTAN', 'pce': 'PCE', 'pib': 'PIB', 'pnv': 'PNV',
+    'pp': 'PP', 'psoe': 'PSOE', 'ue': 'UE', 'vox': 'Vox',
+}
 
 def similar(a, b):
     """Calcula similitud entre dos strings"""
@@ -42,7 +55,9 @@ def normalize_for_comparison(text):
     Normaliza texto para comparación eliminando tildes y diacríticos.
     'Nicolás' -> 'nicolas' (para comparación)
     """
-    text = unicodedata.normalize('NFD', text)
+    if not isinstance(text, str):
+        return ''
+    text = unicodedata.normalize('NFKD', text)
     text = ''.join(char for char in text if unicodedata.category(char) != 'Mn')
     return text.lower()
 
@@ -54,6 +69,106 @@ def normalize_title(title):
     text = unicodedata.normalize('NFD', title)
     text = ''.join(char for char in text if unicodedata.category(char) != 'Mn')
     return text.lower().strip()
+
+
+def normalized_key(text):
+    """Clave para tags: ignora tildes, caja y puntuación, pero no subcadenas."""
+    tokens = re.findall(r'\w+', normalize_for_comparison(text))
+    if tokens == ['eeuu']:
+        tokens = ['ee', 'uu']
+    return ' '.join(tokens)
+
+
+def normalized_tokens(text):
+    return tuple(normalized_key(text).split())
+
+
+def contains_phrase(text_tokens, phrase_tokens):
+    if not phrase_tokens or len(phrase_tokens) > len(text_tokens):
+        return False
+    width = len(phrase_tokens)
+    return any(
+        text_tokens[index:index + width] == phrase_tokens
+        for index in range(len(text_tokens) - width + 1)
+    )
+
+
+def is_subphrase_tag(short_key, long_key):
+    short_tokens = tuple(short_key.split())
+    long_tokens = tuple(long_key.split())
+    return (
+        len(short_tokens) < len(long_tokens)
+        and contains_phrase(long_tokens, short_tokens)
+    )
+
+
+def article_identity(article, index):
+    stable_id = article.get('url') or article.get('id')
+    if stable_id:
+        return str(stable_id)
+    fallback = '|'.join(
+        str(article.get(key) or '') for key in ('newspaper', 'date', 'title')
+    ).strip('|')
+    return fallback or f'article:{index}'
+
+
+def article_evidence(article, index, confidence):
+    return {
+        'key': article_identity(article, index),
+        'newspaper': str(article.get('newspaper') or ''),
+        'date': article.get('date') or article.get('scraped_at', ''),
+        'confidence': max(0.0, min(1.0, float(confidence))),
+    }
+
+
+def trend_sources(trend):
+    sources = set(trend.get('_trend_signals', []))
+    source = trend.get('source')
+    if isinstance(source, str) and source:
+        sources.add(source)
+    merged_sources = trend.get('merged_sources', [])
+    if isinstance(merged_sources, list):
+        sources.update(source for source in merged_sources if isinstance(source, str))
+    return sources
+
+
+def merge_trend_evidence(trends):
+    evidence_by_key = {}
+    signals = set()
+    for trend in trends:
+        signals.update(trend_sources(trend))
+        for item in trend.get('_article_evidence', []):
+            key = item.get('key')
+            if not key:
+                continue
+            previous = evidence_by_key.get(key)
+            if previous is None or item.get('confidence', 0) > previous.get('confidence', 0):
+                evidence_by_key[key] = item
+    return list(evidence_by_key.values()), signals
+
+
+def parse_article_datetime(value):
+    if isinstance(value, datetime):
+        parsed = value
+    elif isinstance(value, str) and value.strip():
+        try:
+            parsed = datetime.fromisoformat(value.strip().replace('Z', '+00:00'))
+        except ValueError:
+            return None
+    else:
+        return None
+
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
+
+
+def evidence_recency(item, now):
+    parsed = parse_article_datetime(item.get('date'))
+    if parsed is None:
+        return None
+    age_hours = max(0.0, (now - parsed).total_seconds() / 3600)
+    return math.exp(-age_hours / 24)
 
 
 def capitalize_title(title):
@@ -154,13 +269,17 @@ def should_merge_trends(trend1, trend2, threshold=0.75):
     if similarity >= threshold:
         return True, similarity
 
-    # Criterio 2: Contención (uno contiene al otro)
-    if norm1 in norm2 or norm2 in norm1:
-        shorter = min(len(norm1), len(norm2))
-        longer = max(len(norm1), len(norm2))
-        containment_ratio = shorter / longer if longer > 0 else 0
+    # Criterio 2: frase completa contenida, con al menos dos palabras.
+    tokens1 = normalized_tokens(title1)
+    tokens2 = normalized_tokens(title2)
+    if tokens1 and tokens2 and (
+        contains_phrase(tokens1, tokens2) or contains_phrase(tokens2, tokens1)
+    ):
+        shorter = min(len(tokens1), len(tokens2))
+        longer = max(len(tokens1), len(tokens2))
+        containment_ratio = shorter / longer
 
-        if containment_ratio >= 0.6:
+        if shorter >= 2 and containment_ratio >= 0.6:
             return True, containment_ratio
 
     # Criterio 3: Palabras clave compartidas
@@ -182,11 +301,7 @@ def unify_related_trends(trends):
     """
     Unifica trends relacionados manteniendo el más relevante.
 
-    Reglas de selección:
-    - Mantener el trend con menor ID (más prioritario)
-    - Sumar news_count de todos los trends fusionados
-    - Combinar sources si son diferentes
-    - Preferir título más corto y descriptivo
+    Conserva el ID prioritario, une las fuentes y cuenta artículos únicos.
     """
     print("\n🔗 Unificando trends relacionados...")
 
@@ -224,22 +339,37 @@ def unify_related_trends(trends):
 
         if len(group_trends) == 1:
             trend = group_trends[0].copy()
-            trend['title'] = capitalize_title(trend['title'])
+            trend['title'] = TAG_DISPLAY_OVERRIDES.get(
+                normalized_key(trend['title']), capitalize_title(trend['title'])
+            )
+            trend.setdefault('_trend_signals', sorted(trend_sources(trend)))
             unified_trends.append(trend)
         else:
             main_trend = min(group_trends, key=lambda t: t['id'])
-            total_news = sum(t.get('news_count', 0) for t in group_trends)
-            sources = list(set(t['source'] for t in group_trends))
+            evidence, sources = merge_trend_evidence(group_trends)
 
-            best_title = max(group_trends, 
-                           key=lambda t: (len(extract_keywords(t['title'])), -len(t['title'])))['title']
+            best_title = max(
+                group_trends,
+                key=lambda trend: (
+                    len(extract_keywords(trend['title'])),
+                    -len(trend['title']),
+                ),
+            )['title']
 
             unified_trend = main_trend.copy()
-            unified_trend['title'] = capitalize_title(best_title)
-            unified_trend['news_count'] = total_news
+            unified_trend['title'] = TAG_DISPLAY_OVERRIDES.get(
+                normalized_key(best_title), capitalize_title(best_title)
+            )
+            unified_trend['news_count'] = (
+                len(evidence)
+                if evidence
+                else max((t.get('news_count', 0) for t in group_trends), default=0)
+            )
+            unified_trend['_article_evidence'] = evidence
+            unified_trend['_trend_signals'] = sorted(sources)
 
             if len(sources) > 1:
-                unified_trend['merged_sources'] = sources
+                unified_trend['merged_sources'] = sorted(sources)
 
             unified_trends.append(unified_trend)
 
@@ -251,57 +381,38 @@ def unify_related_trends(trends):
 
 def unify_tags(tag_counter):
     """
-    Unifica tags donde uno contiene a otro, considerando tildes.
-    Ejemplos: 
-    - 'Nicolas Maduro' y 'Nicolás Maduro' -> mantiene 'Nicolás Maduro' (con tilde)
-    - 'Trump' y 'Donald Trump' -> mantiene 'Trump'
-    - 'Venezuela' y 'Venezue' -> mantiene 'Venezuela' (el más completo)
+    Unifica variantes exactas por tildes y caja.
+    No fusiona por subcadena: 'Pedro' y 'Pedro Sánchez' son tags distintos.
     """
     print("\n🔗 Unificando tags similares...")
 
-    tags_sorted = sorted(tag_counter.items(), key=lambda x: len(x[0]))
+    grouped = defaultdict(Counter)
+    for tag, count in tag_counter.items():
+        tag_key = normalized_key(tag)
+        if tag_key:
+            grouped[tag_key][tag.strip()] += count
 
     unified = {}
-    merged_count = 0
+    for variants in grouped.values():
+        display = max(
+            variants,
+            key=lambda tag: (
+                variants[tag],
+                sum(
+                    unicodedata.category(char) == 'Mn'
+                    for char in unicodedata.normalize('NFD', tag)
+                ),
+                int(tag == capitalize_title(tag)),
+                len(tag),
+                tag,
+            ),
+        )
+        tag_key = normalized_key(display)
+        display = TAG_DISPLAY_OVERRIDES.get(tag_key, capitalize_title(display))
+        unified[display] = sum(variants.values())
 
-    for tag, count in tags_sorted:
-        tag_normalized = normalize_for_comparison(tag)
-
-        found_parent = None
-        for unified_tag in list(unified.keys()):
-            unified_normalized = normalize_for_comparison(unified_tag)
-
-            if tag_normalized == unified_normalized:
-                if tag != tag.encode('ascii', 'ignore').decode('ascii'):
-                    unified[tag] = unified.pop(unified_tag) + count
-                    found_parent = tag
-                else:
-                    unified[unified_tag] += count
-                    found_parent = unified_tag
-                merged_count += 1
-                break
-
-            if tag_normalized in unified_normalized or unified_normalized in tag_normalized:
-                if unified_normalized.startswith(tag_normalized):
-                    unified[unified_tag] += count
-                    found_parent = unified_tag
-                elif tag_normalized.startswith(unified_normalized):
-                    unified[tag] = unified.pop(unified_tag) + count
-                    found_parent = tag
-                else:
-                    if len(tag_normalized) < len(unified_normalized):
-                        unified[tag] = unified.pop(unified_tag) + count
-                        found_parent = tag
-                    else:
-                        unified[unified_tag] += count
-                        found_parent = unified_tag
-                merged_count += 1
-                break
-
-        if not found_parent:
-            unified[tag] = count
-
-    print(f"✅ {len(tag_counter)} tags → {len(unified)} unificados ({merged_count} fusionados)")
+    merged_count = len(tag_counter) - len(unified)
+    print(f"✅ {len(tag_counter)} variantes → {len(unified)} tags canónicos ({merged_count} fusionadas)")
     return unified
 
 
@@ -313,27 +424,61 @@ def extract_tags_as_trends(news_articles, base_id=200):
     print("\n🏷️ Extrayendo tags de noticias como trends...")
 
     tag_counter = Counter()
+    evidence_by_tag = defaultdict(dict)
 
-    for article in news_articles:
+    for article_index, article in enumerate(news_articles):
         tags = article.get('tags', [])
-        if isinstance(tags, list):
-            for tag in tags:
-                if tag and isinstance(tag, str) and tag.strip():
-                    normalized_tag = tag.strip().lower()
-                    tag_counter[normalized_tag] += 1
+        if not isinstance(tags, list):
+            continue
+
+        seen_in_article = set()
+        article_tags = []
+        for tag_index, tag in enumerate(tags):
+            if not isinstance(tag, str) or not tag.strip():
+                continue
+            tag_key = normalized_key(tag)
+            if not tag_key or tag_key in seen_in_article:
+                continue
+            seen_in_article.add(tag_key)
+            article_tags.append((tag_key, tag.strip(), tag_index))
+
+        article_tags = [
+            item
+            for item in article_tags
+            if not any(
+                is_subphrase_tag(item[0], other[0])
+                for other in article_tags
+                if other[0] != item[0]
+            )
+        ]
+        for tag_key, tag, tag_index in article_tags:
+            tag_counter[tag.strip()] += 1
+            confidence = 1 / (1 + 0.25 * tag_index)
+            evidence = article_evidence(article, article_index, confidence)
+            previous = evidence_by_tag[tag_key].get(evidence['key'])
+            if previous is None or evidence['confidence'] > previous['confidence']:
+                evidence_by_tag[tag_key][evidence['key']] = evidence
 
     unified_tags = unify_tags(tag_counter)
 
-    tag_trends = []
-    for idx, (tag, count) in enumerate(sorted(unified_tags.items(), key=lambda x: x[1], reverse=True)[:50]):
+    candidates = []
+    for tag, count in unified_tags.items():
+        tag_key = normalized_key(tag)
         trend = {
-            'id': base_id + idx,
-            'title': tag.title(),
+            'title': tag,
             'source': 'news_tags',
             'volume': f'{count} artículos',
             'timeframe': '24h noticias',
-            'news_count': count
+            'news_count': count,
+            '_article_evidence': list(evidence_by_tag.get(tag_key, {}).values()),
+            '_trend_signals': ['news_tags'],
         }
+        candidates.append(trend)
+
+    ranked_candidates = sort_trends_by_news_count(candidates, news_articles)
+    tag_trends = []
+    for idx, trend in enumerate(ranked_candidates[:50]):
+        trend['id'] = base_id + idx
         tag_trends.append(trend)
 
     print(f"✅ {len(tag_trends)} tags extraídos como trends")
@@ -343,100 +488,206 @@ def extract_tags_as_trends(news_articles, base_id=200):
 def count_news_by_trend(trends, news_articles):
     """
     Cuenta cuántas noticias tratan sobre cada trend.
-    Verifica que TODAS las palabras del trend aparezcan en el texto de la noticia
-    (title + subtitles + tags), sin importar el orden, usando normalización.
+    Compara frases completas en cada campo y prepara evidencia para el ranking.
     """
     print("\n🔍 Analizando coincidencias trends-noticias...")
 
-    stopwords = {'el', 'la', 'los', 'las', 'de', 'del', 'y', 'en', 'un', 'una', 
-                 'es', 'por', 'con', 'para', 'al', 'a', 'o'}
+    prepared_articles = []
+    for article_index, article in enumerate(news_articles):
+        tags = article.get('tags', [])
+        if not isinstance(tags, list):
+            tags = []
+        subtitle = article.get('subtitle') or article.get('subtitles') or ''
+        prepared_articles.append({
+            'article': article,
+            'index': article_index,
+            'title_tokens': normalized_tokens(article.get('title', '')),
+            'subtitle_tokens': normalized_tokens(subtitle),
+            'body_tokens': normalized_tokens(article.get('body', '')),
+            'tag_tokens': [normalized_tokens(tag) for tag in tags if isinstance(tag, str)],
+        })
 
     for trend in trends:
         if trend.get('source') == 'news_tags':
+            trend['_article_evidence'] = trend.get('_article_evidence', [])
+            trend['news_count'] = len(trend['_article_evidence'])
             continue
 
-        # Normalizar el título del trend y extraer palabras
-        trend_normalized = normalize_for_comparison(trend['title'])
-        trend_words = [w for w in re.findall(r'\w+', trend_normalized) if w not in stopwords]
-        
-        if not trend_words:
+        phrase_tokens = normalized_tokens(trend.get('title', ''))
+        if not phrase_tokens:
             trend['news_count'] = 0
+            trend['matched_articles'] = []
+            trend['_article_evidence'] = []
             continue
 
-        count = 0
+        evidence = []
         matched_articles = []
+        for prepared in prepared_articles:
+            article = prepared['article']
+            confidence = 0.0
+            if contains_phrase(prepared['title_tokens'], phrase_tokens):
+                confidence = 1.0
+            elif any(
+                contains_phrase(tag_tokens, phrase_tokens)
+                for tag_tokens in prepared['tag_tokens']
+            ):
+                confidence = 0.95
+            elif contains_phrase(prepared['subtitle_tokens'], phrase_tokens):
+                confidence = 0.85
+            elif contains_phrase(prepared['body_tokens'], phrase_tokens):
+                confidence = 0.45
 
-        for article in news_articles:
-            # Obtener y normalizar todo el texto de la noticia
-            title = article.get('title', '')
-            subtitles = article.get('subtitles', '')
-            tags = article.get('tags', [])
-            
-            # Combinar todo el texto
-            combined_text = f"{title} {subtitles} {' '.join(tags)} {article.get('body', '')}"
-            normalized_text = normalize_for_comparison(combined_text)
-            
-            # Verificar que TODAS las palabras del trend estén presentes como palabras completas
-            all_words_found = True
-            for word in trend_words:
-                # Usar patrón de límites de palabra: espacio, puntuación o inicio/fin
-                pattern = r'(?:^|\s|[,;:.!?\-])' + re.escape(word) + r'(?:\s|[,;:.!?\-]|$)'
-                if not re.search(pattern, ' ' + normalized_text + ' '):
-                    all_words_found = False
-                    break
-            
-            if all_words_found:
-                count += 1
-                # Añadir información básica para referencia: título y URL
-                matched_articles.append({
-                    'title': title,
-                    'url': article.get('url', ''),
-                    'newspaper': article.get('newspaper', ''),
-                    'date': article.get('date', article.get('scraped_at', ''))
-                })
-        trend['news_count'] = count
+            if confidence <= 0:
+                continue
+
+            evidence.append(article_evidence(article, prepared['index'], confidence))
+            matched_articles.append({
+                'title': article.get('title', ''),
+                'url': article.get('url', ''),
+                'newspaper': article.get('newspaper', ''),
+                'date': article.get('date', article.get('scraped_at', '')),
+            })
+
+        trend['_article_evidence'] = evidence
+        trend['news_count'] = len(evidence)
         # Incluir lista de artículos coincidentes (máx 50 para evitar JSON enorme)
-        if matched_articles:
-            trend['matched_articles'] = matched_articles[:50]
-        else:
-            trend['matched_articles'] = []
-        if count > 0:
-            print(f"  🔗 '{trend['title'][:40]}': {count} noticias")
+        trend['matched_articles'] = matched_articles[:50]
+        if evidence:
+            print(f"  🔗 '{trend['title'][:40]}': {len(evidence)} noticias")
 
     return trends
 
 
 def merge_and_deduplicate_trends(all_trends):
     """
-    Fusiona trends duplicados, manteniendo el de menor ID y sumando news_count.
+    Fusiona títulos normalizados sin sumar dos veces las mismas noticias.
     """
     print("\n🔄 Eliminando duplicados y fusionando trends...")
 
-    merged = {}
-
+    grouped = defaultdict(list)
     for trend in all_trends:
-        title_key = re.sub(r'[^\w\s]', '', trend['title'].lower()).strip()
+        title_key = normalized_key(trend.get('title', ''))
+        if not title_key:
+            title_key = f"trend:{trend.get('id', len(grouped))}"
+        grouped[title_key].append(trend)
 
-        if title_key in merged:
-            existing = merged[title_key]
-            if trend['id'] < existing['id']:
-                trend['news_count'] = existing.get('news_count', 0) + trend.get('news_count', 0)
-                merged[title_key] = trend
-            else:
-                existing['news_count'] = existing.get('news_count', 0) + trend.get('news_count', 0)
-        else:
-            merged[title_key] = trend
+    unique_trends = []
+    for group in grouped.values():
+        merged = min(group, key=lambda item: item.get('id', 0)).copy()
+        evidence, sources = merge_trend_evidence(group)
+        title_variants = [item.get('title', '') for item in group]
+        best_title = max(
+            title_variants,
+            key=lambda title: (
+                sum(
+                    unicodedata.category(char) == 'Mn'
+                    for char in unicodedata.normalize('NFD', title)
+                ),
+                sum(char.isupper() for char in title),
+                len(title.split()),
+                -len(title),
+            ),
+        )
+        merged['title'] = TAG_DISPLAY_OVERRIDES.get(
+            normalized_key(best_title), capitalize_title(best_title)
+        )
+        merged['news_count'] = (
+            len(evidence)
+            if evidence
+            else max((item.get('news_count', 0) for item in group), default=0)
+        )
+        merged['_article_evidence'] = evidence
+        merged['_trend_signals'] = sorted(sources)
+        if len(sources) > 1:
+            merged['merged_sources'] = sorted(sources)
+        elif 'merged_sources' in merged:
+            merged.pop('merged_sources')
+        unique_trends.append(merged)
 
-    unique_trends = list(merged.values())
     print(f"✅ {len(all_trends)} trends → {len(unique_trends)} únicos")
     return unique_trends
 
 
-def sort_trends_by_news_count(trends):
+def sort_trends_by_news_count(trends, news_articles=None):
     """
-    Ordena trends por news_count de mayor a menor, y en caso de empate por ID.
+    Ordena por una puntuación explicable de cobertura, confianza, diversidad,
+    actualidad y señal de Google/X. Cada componente se normaliza entre 0 y 1.
     """
-    return sorted(trends, key=lambda t: (-t.get('news_count', 0), t['id']))
+    news_articles = news_articles or []
+    article_total = len({article_identity(article, index) for index, article in enumerate(news_articles)})
+    all_outlets = {
+        str(article.get('newspaper') or '').strip().casefold()
+        for article in news_articles
+        if article.get('newspaper')
+    }
+    now = datetime.now(timezone.utc)
+
+    for trend in trends:
+        evidence_by_key = {
+            item.get('key'): item
+            for item in trend.get('_article_evidence', [])
+            if item.get('key')
+        }
+        evidence = list(evidence_by_key.values())
+        if evidence:
+            trend['_article_evidence'] = evidence
+            trend['news_count'] = len(evidence)
+
+        prevalence = min(len(evidence) / article_total, 1.0) if article_total else 0.0
+        confidence = (
+            sum(item.get('confidence', 0) for item in evidence) / len(evidence)
+            if evidence
+            else 0.0
+        )
+        matched_outlets = {
+            str(item.get('newspaper') or '').strip().casefold()
+            for item in evidence
+            if item.get('newspaper')
+        }
+        diversity = (
+            min(len(matched_outlets) / len(all_outlets), 1.0)
+            if all_outlets
+            else 0.0
+        )
+        recency_values = []
+        for item in evidence:
+            value = evidence_recency(item, now)
+            if value is not None:
+                recency_values.append(value)
+        recency = (
+            sum(recency_values) / len(recency_values)
+            if recency_values
+            else (0.5 if evidence else 0.0)
+        )
+        sources = trend_sources(trend)
+        google_x_signal = sum(
+            source in sources for source in ('google', 'x_trends')
+        ) / 2
+
+        normalized_factors = {
+            'article_prevalence': prevalence,
+            'mean_confidence': confidence,
+            'outlet_diversity': diversity,
+            'recency': recency,
+            'google_x_signal': google_x_signal,
+        }
+        weighted_factors = {
+            name: TREND_RANK_WEIGHTS[name] * value * 100
+            for name, value in normalized_factors.items()
+        }
+        trend['ranking_score'] = round(sum(weighted_factors.values()), 2)
+        trend['ranking_factors'] = {
+            name: round(value, 2) for name, value in weighted_factors.items()
+        }
+
+    return sorted(
+        trends,
+        key=lambda trend: (
+            -trend.get('ranking_score', 0),
+            -trend.get('news_count', 0),
+            trend.get('id', 0),
+        ),
+    )
 
 
 async def scrape_trends(hours):
@@ -658,8 +909,11 @@ async def main():
 
     unified_trends = unify_related_trends(unique_trends)
 
-    # ORDENAR POR news_count (de mayor a menor)
-    sorted_trends = sort_trends_by_news_count(unified_trends)
+    # Ordenar por puntuación ponderada y retirar evidencia de trabajo interna.
+    sorted_trends = sort_trends_by_news_count(unified_trends, news_articles)
+    for trend in sorted_trends:
+        trend.pop('_article_evidence', None)
+        trend.pop('_trend_signals', None)
 
     result = {
         'timestamp': datetime.now().isoformat(),

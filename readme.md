@@ -1,266 +1,68 @@
-# 🚀 ES-News-Topics - Guía de Inicio Rápido
+# ES-News-Topics
 
-**Para empezar en 5 minutos**
+Recolector y procesador de noticias de medios españoles. Genera JSON de noticias y tendencias que consume el frontend [El Panorama](https://alfesito.github.io/El-Panorama/). Incluye además una interfaz Streamlit para comparar cobertura y generar análisis asistidos por IA.
 
----
+## Componentes
 
-## ⚡ Quick Start (5 minutos)
+- `Newspapers/`: scrapers específicos por medio y enriquecimiento de etiquetas.
+- `Scraper/`, `Http_Client/`, `Utils/`: infraestructura compartida de extracción, HTTP y normalización.
+- `scraper_cron_lv1.py` y `scraper_cron_lv2.py`: scrapers de grupos distintos de medios; ambos actualizan los JSON de noticias. Revisa sus listas `SCRAPERS` antes de cambiar cobertura.
+- `trends_scraper.py`: recoge tendencias y genera `tags_json/trends_google&x.json`.
+- `analyze_news_tags.py`: calcula relaciones entre etiquetas.
+- `Objective View/`: UI Streamlit y clientes/modelos para análisis asistido por Groq o Gemini.
+- `news_json/`, `tags_json/`: datos JSON versionados que sirven de salida y fuente para el frontend.
+- `news_api_app.py` y `Flask_App/`: prototipos de API Flask; el frontend actual lee JSON estáticos de GitHub, no esta API.
 
-### 1. Instalación
+## Puesta en marcha
+
+Requiere Python compatible con las dependencias del repositorio. Desde la raíz:
 
 ```bash
-git clone https://github.com/Alfesito/ES-News-Topics.git
-cd ES-News-Topics
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 2. Configurar API
-
-```bash
-echo "GROQ_API_KEY=tu_clave_aqui" > .env
-```
-
-Obtén clave gratis en: https://console.groq.com
-
-### 3. Descargar noticias
+Los scrapers pueden necesitar acceso a Internet y dependen de la estructura cambiante de cada periódico. Ejecuta los scripts desde la raíz porque usan rutas relativas.
 
 ```bash
 python scraper_cron_lv1.py
-```
-
-### 4. Abrir interfaz web
-
-```bash
-cd "Objective View"
-streamlit run app.py
-```
-
-Abre navegador: http://localhost:8501
-
----
-
-## 📋 Comandos Principales
-
-| Comando | Qué hace | Tiempo |
-|---------|----------|--------|
-| `python scraper_cron_lv1.py` | Descarga noticias de hoy | 2-5 min |
-| `python trends_scraper.py` | Descarga tendencias Google + X | 3-5 min |
-| `python analyze_news_tags.py` | Analiza relaciones entre tags | 1-2 min |
-| `streamlit run Objective\ View/app.py` | Inicia interfaz web | Inmediato |
-| `python news_api_app.py` | Inicia API REST | Inmediato |
-
----
-
-## 🎯 Casos de Uso
-
-### Caso 1: Ver Noticias de Hoy
-```bash
-python scraper_cron_lv1.py
-# Abre: news_json/noticias_24h.json
-```
-
-### Caso 2: Analizar Sesgo de Medios
-```bash
-cd "Objective View"
-streamlit run app.py
-# 1. Selecciona tags
-# 2. Escribe tema
-# 3. Espera 2-3 min
-# 4. Visualiza análisis
-```
-
-### Caso 3: Enriquecer Tags Automáticamente
-```python
-from Newspapers.TagEnricher import TagEnricher
-
-enricher = TagEnricher()
-new_tags = enricher.enrich_tags(
-    ["política"],
-    "Título",
-    "Subtítulo",
-    "Contenido..."
-)
-```
-
-### Caso 4: Descargar Tendencias
-```bash
+python scraper_cron_lv2.py
 python trends_scraper.py
-# Genera: tags_json/trends_google&x.json
+python analyze_news_tags.py
 ```
 
-### Caso 5: Usar API REST
-```bash
-python news_api_app.py
-# GET http://localhost:5000/noticias
-# GET http://localhost:5000/tendencias
-```
-
----
-
-## 📊 Estructura Minimal Entender
-
-```
-ES-News-Topics/
-├── Newspapers/          ← Scrapers (descarga de medios)
-├── Objective View/      ← Análisis de sesgo (interfaz web)
-├── news_json/          ← Base de datos (noticias)
-├── tags_json/          ← Base de datos (tendencias y tags)
-└── *.py                ← Scripts de automation
-```
-
----
-
-## 🔑 Conceptos Clave
-
-### 1. Scraping
-**Qué es:** Descargar noticias de medios automáticamente
-
-**Archivos:**
-- `scraper_cron_lv1.py` - Descargar noticias nuevas
-- `scraper_cron_lv2.py` - Mantener histórico
-
-### 2. Enriquecimiento
-**Qué es:** Añadir más tags basado en contenido
-
-**Archivo:**
-- `Newspapers/TagEnricher.py` - Enriquecedor
-
-### 3. Tendencias
-**Qué es:** Qué está trending en Google + X
-
-**Archivo:**
-- `trends_scraper.py` - Descargador de tendencias
-
-### 4. Análisis de Objetividad
-**Qué es:** Detectar sesgo en artículos
-
-**Archivo:**
-- `Objective View/app.py` - Interfaz web
-- `advanced_analysis.py` - Motor de análisis
-
----
-
-## 📁 Archivos Importantes
-
-| Archivo | Propósito | Usar cuando... |
-|---------|-----------|----------------|
-| `news_json/noticias_24h.json` | BD de noticias | Necesitas acceder a noticias |
-| `tags_json/trends_google&x.json` | DB de tendencias | Necesitas saber qué está trending |
-| `tags_json/tag_relations.json` | Relaciones de tags | Necesitas expandir tags |
-| `.env` | Credenciales | Guardas API keys |
-| `Objective View/analisis_historico.json` | Histórico de análisis | Necesitas histórico de sesgos |
-
----
-
-## 🐛 Problemas Comunes
-
-### "No module named 'beautifulsoup4'"
-```bash
-pip install -r requirements.txt
-```
-
-### "GROQ_API_KEY not found"
-```bash
-# Crear .env
-echo "GROQ_API_KEY=tu_clave" > .env
-```
-
-### Noticias vacías
-```bash
-# Ejecutar scraper
-python scraper_cron_lv1.py
-# Esperar 2-5 minutos
-```
-
-### Streamlit muy lento
-```python
-# En config.py:
-MAX_ARTICULOS = 30  # Reducir
-GROQ_MODEL = "llama-3.1-8b-instant"  # Usar más rápido
-```
-
----
-
-## 📚 Próximos Pasos
-
-1. **Aprender más:**
-   - Lee `DOCUMENTACION_COMPLETA.md` para detalle
-   - Revisa `QUICK_REFERENCE.py` para API
-
-2. **Personalizar:**
-   - Edita `config.py` en Objective View
-   - Modifica `EXCLUDED_TERMS` en trends_scraper.py
-
-3. **Automatizar:**
-   - Usa cron para ejecutar scripts diarios
-   - Setup en servidor para obtener datos 24/7
-
-4. **Extender:**
-   - Añade nuevos medios en `Newspapers/`
-   - Crea nuevas métricas en `advanced_analysis.py`
-
----
-
-## 🎓 Aprender Más
-
-### Documentación General
-`DOCUMENTACION_COMPLETA.md` - Todo sobre el proyecto
-
-### Referencia de API
-`Objective View/QUICK_REFERENCE.py` - Funciones disponibles
-
-### Ejemplos de Código
-`Objective View/ejemplo_uso.py` - Demostración práctica
-
-### Novedades
-`Objective View/CHANGELOG.md` - Qué cambió en v2.0
-
----
-
-## ✅ Checklist de Setup
-
-- [ ] Python 3.9+ instalado
-- [ ] Git instalado
-- [ ] Repositorio clonado
-- [ ] requirements.txt instalado
-- [ ] .env creado con GROQ_API_KEY
-- [ ] scraper_cron_lv1.py ejecutado
-- [ ] noticias_24h.json no vacío
-- [ ] Streamlit abierto sin errores
-
----
-
-## 🆘 Necesito Ayuda
-
-1. **Error de código:** Revisa `DOCUMENTACION_COMPLETA.md` → Troubleshooting
-2. **Cómo usar función:** Abre `Objective View/QUICK_REFERENCE.py`
-3. **Ejemplo:** Ejecuta `python Objective\ View/ejemplo_uso.py`
-4. **Issue del repo:** Abre GitHub Issues
-
----
-
-## 🚀 Siguientes Pasos
+Para la interfaz de análisis, configura `GROQ_API_KEY` en un `.env` local (no lo subas) e instala sus dependencias si hace falta:
 
 ```bash
-# 1. Entender estructura
-cat DOCUMENTACION_COMPLETA.md
-
-# 2. Ver ejemplo en vivo
-python Objective\ View/ejemplo_uso.py
-
-# 3. Descargar primeras noticias
-python scraper_cron_lv1.py
-
-# 4. Analizar objetividad
-cd Objective\ View
-streamlit run app.py
-
-# 5. Explorar API
-python news_api_app.py
+pip install -r "Objective View/requirements.txt"
+streamlit run "Objective View/app.py"
 ```
 
----
+`Objective View/utils_groq.py` puede exigir la clave Groq al importarse. `utils_gemini.py` es una ruta alternativa; comprueba su configuración y dependencias antes de usarla.
 
-**¡Ya estás listo para usar ES-News-Topics!** 🎉
+## Flujo de datos
 
-Próximo: Leer `DOCUMENTACION_COMPLETA.md` para aprender más.
+1. Los scrapers de `scraper_cron_lv1.py` y `scraper_cron_lv2.py` extraen, normalizan y enriquecen noticias.
+2. Los scripts actualizan `news_json/noticias_completas.json` (ventana histórica de siete días) y `news_json/noticias_24h.json`.
+3. Las herramientas de tendencias y relaciones de tags producen archivos dentro de `tags_json/`.
+4. `Objective View/app.py` permite seleccionar noticias y pedir una síntesis comparativa a un modelo; los resultados se guardan en `Objective View/analisis_historico.json`.
+5. El frontend `elpanorama` consume desde GitHub `noticias_completas.json` y `trends_google&x.json`; su copia local de análisis se gestiona aparte.
+
+## Contrato de noticias
+
+El modelo de artículo se construye en `Utils/Article_Utils.py`. En general incluye identificador, medio, fecha, título, subtítulo, URL, autor, imagen, cuerpo y etiquetas; los scripts añaden `newspaper`, `scraped_at` y `hash`. Antes de modificarlo, comprueba consumidores y ejemplos de los JSON versionados. Conserva campos opcionales/manejo tolerante cuando un medio no los pueda extraer.
+
+## Trabajo seguro y reproducible
+
+- No afirmes que el análisis de un LLM es neutral, objetivo o un hecho verificado. Preséntalo como síntesis asistida y conserva enlaces/fuentes.
+- No registres ni publiques claves, cookies, cabeceras privadas o datos sensibles. Mantén `.env` local.
+- Evita ejecutar scrapers completos durante cambios de documentación o lógica: pueden escribir sobre los JSON versionados y dependen de terceros.
+- Las páginas de periódicos cambian con frecuencia; cuando un scraper falle, contrasta HTML/fixtures y limita el cambio a ese medio.
+- Los JSON de `news_json/` y `tags_json/` son datos de aplicación, no archivos temporales.
+
+## Más contexto
+
+- [`Objective View/`](Objective%20View/): código del análisis asistido por IA.
+- [`PROXIMOS_PASOS.md`](PROXIMOS_PASOS.md): prioridades recomendadas para este recolector y el frontend.
+- [`elpanorama/AGENTS.md`](../elpanorama/AGENTS.md): instrucciones del frontend (si ambos repos están en carpetas hermanas).

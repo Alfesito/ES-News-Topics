@@ -8,6 +8,44 @@ import hashlib
 from datetime import datetime, timedelta
 import time
 
+
+def load_article_history(path):
+    """Carga el histórico y normaliza listas u objetos contenedores a una lista."""
+    try:
+        with open(path, 'r', encoding='utf-8') as history_file:
+            data = json.load(history_file)
+    except FileNotFoundError:
+        return []
+    except json.JSONDecodeError as error:
+        raise ValueError(f"El histórico no contiene JSON válido: {path}") from error
+
+    if isinstance(data, list):
+        articles = data
+    elif isinstance(data, dict):
+        articles = next(
+            (
+                data[key]
+                for key in ('articles', 'news', 'noticias', 'data')
+                if isinstance(data.get(key), list)
+            ),
+            None,
+        )
+        if articles is None:
+            if not data:
+                return []
+            if any(key in data for key in ('title', 'url', 'hash')):
+                articles = [data]
+            else:
+                raise ValueError(f"Formato de histórico no reconocido: {path}")
+    else:
+        raise ValueError(f"Formato de histórico no reconocido: {path}")
+
+    invalid_items = sum(not isinstance(article, dict) for article in articles)
+    if invalid_items:
+        print(f"⚠️ Histórico: se omiten {invalid_items} entradas que no son artículos")
+    return [article for article in articles if isinstance(article, dict)]
+
+
 SCRAPERS = {
     'ABC': ABCScraper(),
     'El Mundo': ElMundoScraper(),
@@ -115,12 +153,8 @@ def scrape_all():
     print(f"\n📊 BRUTO: {len(all_articles)} artículos")
     
     # 📂 CARGAR HISTÓRICO ANTERIOR
-    try:
-        with open('./news_json/noticias_completas.json', 'r', encoding='utf-8') as f:
-            old_articles = json.load(f)
-        print(f"📂 Histórico: {len(old_articles)} artículos")
-    except:
-        old_articles = []
+    old_articles = load_article_history('./news_json/noticias_completas.json')
+    print(f"📂 Histórico: {len(old_articles)} artículos")
     
     # 🔄 DEDUP: nuevos vs histórico
     old_hashes = {art.get('hash') for art in old_articles}

@@ -210,15 +210,21 @@ def build_tag_graph(news_articles):
 
 def find_tag_clusters(tag_relations, tag_canonical, min_cluster_size=3):
     """
-    Encuentra clusters de tags altamente relacionados usando componentes conectados.
+    Encuentra componentes conectados de tags relacionados mediante DFS iterativa.
+
+    Usa una pila explícita para evitar RecursionError en grafos grandes.
     """
     print("\n🎯 Identificando clusters de tags relacionados...")
-
 
     visited = set()
     clusters = []
 
+    # Encontrar todos los componentes conectados sin recursión.
+    for start_tag in tag_relations:
+        if start_tag in visited:
+            continue
 
+<<<<<<< HEAD
     # Búsqueda iterativa para evitar límites de recursión en grafos grandes.
     for tag in tag_relations.keys():
         if tag not in visited:
@@ -237,18 +243,36 @@ def find_tag_clusters(tag_relations, tag_canonical, min_cluster_size=3):
 
 
     # Convertir a formato legible con tags capitalizados
+=======
+        cluster = set()
+        stack = [start_tag]
+        visited.add(start_tag)
+
+        while stack:
+            tag = stack.pop()
+            cluster.add(tag)
+
+            for related_tag in tag_relations.get(tag, set()):
+                if related_tag not in visited:
+                    # Marcar al añadirlo a la pila para no insertarlo varias veces.
+                    visited.add(related_tag)
+                    stack.append(related_tag)
+
+        if len(cluster) >= min_cluster_size:
+            clusters.append(cluster)
+
+    # Convertir a formato legible con tags capitalizados.
+>>>>>>> e08f7e26e24b5e4fa73ce39d184c298c0717a9c4
     clusters_formatted = []
     for cluster in sorted(clusters, key=len, reverse=True):
-        cluster_tags = sorted([tag_canonical[tag] for tag in cluster])
+        cluster_tags = sorted(tag_canonical[tag] for tag in cluster)
         clusters_formatted.append({
             'size': len(cluster_tags),
             'tags': cluster_tags
         })
 
-
     print(f"✅ {len(clusters_formatted)} clusters identificados")
     return clusters_formatted
-
 
 
 def analyze_tag_network(news_url):

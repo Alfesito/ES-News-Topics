@@ -12,6 +12,7 @@ from playwright.async_api import async_playwright
 import re
 import requests
 import math
+from pathlib import Path
 from difflib import SequenceMatcher
 from collections import Counter, defaultdict
 import unicodedata
@@ -931,7 +932,10 @@ async def main():
 
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
-    with open('./tags_json/trends_google&x.json', 'w', encoding='utf-8') as f:
+    output_dir = Path(__file__).resolve().parent / 'tags_json'
+    output_dir.mkdir(parents=True, exist_ok=True)
+    output_path = output_dir / 'trends_google&x.json'
+    with output_path.open('w', encoding='utf-8') as f:
         json.dump(result, f, indent=2, ensure_ascii=False)
 
     print("\n✅ Guardado: trends_google&x.json")

@@ -10,6 +10,7 @@ import re
 import requests
 from collections import defaultdict, Counter
 from itertools import combinations
+from pathlib import Path
 import unicodedata
 
 
@@ -316,8 +317,11 @@ def analyze_tag_network(news_url):
     }
 
 
-    # Guardar resultados
-    with open('./tags_json/tag_relations.json', 'w', encoding='utf-8') as f:
+    # Crear la carpeta de salida aunque el checkout no contenga JSON de tags.
+    output_dir = Path(__file__).resolve().parent / 'tags_json'
+    output_dir.mkdir(parents=True, exist_ok=True)
+    output_path = output_dir / 'tag_relations.json'
+    with output_path.open('w', encoding='utf-8') as f:
         json.dump(result, f, indent=2, ensure_ascii=False)
 
 

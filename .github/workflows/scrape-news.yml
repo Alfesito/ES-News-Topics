@@ -21,6 +21,9 @@ jobs:
         pip install --upgrade pip
         if [ -f requirements.txt ]; then pip install -r requirements.txt; else pip install requests beautifulsoup4 lxml unidecode; fi
         playwright install --with-deps chromium
+
+    - name: Create output directory
+      run: mkdir -p tags_json
     
     - name: 📰 Scrape → JSON
       run: |

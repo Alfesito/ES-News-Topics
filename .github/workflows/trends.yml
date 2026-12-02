@@ -27,6 +27,9 @@ jobs:
       run: |
         pip install playwright requests
         playwright install --with-deps chromium
+
+    - name: Create output directory
+      run: mkdir -p tags_json
     
     - name: Scrape Trends → JSON
       run: python trends_scraper.py

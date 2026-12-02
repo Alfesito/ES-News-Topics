@@ -1,13 +1,626 @@
 {
-  "timestamp": "",
+  "timestamp": "2026-12-02T20:33:00.348182",
   "summary": {
-    "google_total": 0,
-    "xtrends_total": 0,
+    "google_total": 30,
+    "xtrends_total": 15,
     "tags_total": 0,
-    "unique_total": 0,
+    "unique_total": 38,
     "unified_count": 0,
     "with_news": 0,
-    "without_news": 0
+    "without_news": 38
   },
-  "trends": []
+  "trends": [
+    {
+      "id": 4,
+      "title": "Warren Buffett",
+      "source": "google",
+      "volume": "50 mil+ búsquedas",
+      "timeframe": "hace 21 h (24h)",
+      "news_count": 0,
+      "merged_sources": [
+        "google",
+        "x_trends"
+      ],
+      "ranking_score": 5.0,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 5.0
+      }
+    },
+    {
+      "id": 1,
+      "title": "Real Sociedad - Real Madrid",
+      "source": "google",
+      "volume": "500 mil+ búsquedas",
+      "timeframe": "hace 3 h (24h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 2,
+      "title": "Barcelona - Atlético Madrid",
+      "source": "google",
+      "volume": "100 mil+ búsquedas",
+      "timeframe": "hace 50 min (24h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 3,
+      "title": "Presidente de la Corporación de Radio y Televisión Española",
+      "source": "google",
+      "volume": "100 mil+ búsquedas",
+      "timeframe": "hace 14 h (24h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 5,
+      "title": "Australia",
+      "source": "google",
+      "volume": "20 mil+ búsquedas",
+      "timeframe": "hace 12 h (24h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 6,
+      "title": "Portugalete - Deportivo",
+      "source": "google",
+      "volume": "20 mil+ búsquedas",
+      "timeframe": "hace 3 h (24h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 7,
+      "title": "Camión",
+      "source": "google",
+      "volume": "100 mil+ búsquedas",
+      "timeframe": "hace 9 h (24h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 8,
+      "title": "Uco",
+      "source": "google",
+      "volume": "50 mil+ búsquedas",
+      "timeframe": "hace 7 h (24h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 9,
+      "title": "Estelas Decoradas del Museo Arqueológico Provincial de Badajoz",
+      "source": "google",
+      "volume": "10 mil+ búsquedas",
+      "timeframe": "hace 8 h (24h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 10,
+      "title": "Isabel Díaz Ayuso",
+      "source": "google",
+      "volume": "20 mil+ búsquedas",
+      "timeframe": "hace 9 h (24h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 11,
+      "title": "Ingreso Mínimo Vital Pp",
+      "source": "google",
+      "volume": "20 mil+ búsquedas",
+      "timeframe": "hace 15 h (24h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 12,
+      "title": "Almería - Granada",
+      "source": "google",
+      "volume": "10 mil+ búsquedas",
+      "timeframe": "hace 2 h (24h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 13,
+      "title": "Roberto Soldado",
+      "source": "google",
+      "volume": "10 mil+ búsquedas",
+      "timeframe": "hace 11 h (24h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 14,
+      "title": "Manchester City - Leeds",
+      "source": "google",
+      "volume": "5 mil+ búsquedas",
+      "timeframe": "hace 1 h (24h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 15,
+      "title": "Rafael Delgado",
+      "source": "google",
+      "volume": "20 mil+ búsquedas",
+      "timeframe": "hace 6 h (24h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 25,
+      "title": "Arosa - Celta de Vigo",
+      "source": "google",
+      "volume": "5 mil+ búsquedas",
+      "timeframe": "hace 1 h (4h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 26,
+      "title": "Sestao River - Villarreal",
+      "source": "google",
+      "volume": "5 mil+ búsquedas",
+      "timeframe": "hace 1 h (4h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 27,
+      "title": "Ad Ceuta - Cádiz",
+      "source": "google",
+      "volume": "10 mil+ búsquedas",
+      "timeframe": "hace 3 h (4h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 28,
+      "title": "Fraude",
+      "source": "google",
+      "volume": "5 mil+ búsquedas",
+      "timeframe": "hace 2 h (4h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 29,
+      "title": "Cultural Leonesa - Castellón",
+      "source": "google",
+      "volume": "5 mil+ búsquedas",
+      "timeframe": "hace 1 h (4h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 30,
+      "title": "Mirandés - Leganés",
+      "source": "google",
+      "volume": "2 mil+ búsquedas",
+      "timeframe": "hace 1 h (4h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 31,
+      "title": "Sant Andreu - Eibar",
+      "source": "google",
+      "volume": "5 mil+ búsquedas",
+      "timeframe": "hace 2 h (4h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 32,
+      "title": "Zamora - Valladolid",
+      "source": "google",
+      "volume": "2 mil+ búsquedas",
+      "timeframe": "hace 2 h (4h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 33,
+      "title": "Liverpool - Sunderland Afc",
+      "source": "google",
+      "volume": "2 mil+ búsquedas",
+      "timeframe": "hace 1 h (4h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 34,
+      "title": "Newcastle - Manchester United",
+      "source": "google",
+      "volume": "2 mil+ búsquedas",
+      "timeframe": "hace 1 h (4h)",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 101,
+      "title": "Garamendi",
+      "source": "x_trends",
+      "volume": "N/A",
+      "timeframe": "24h trends",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 102,
+      "title": "Dimisión Ya",
+      "source": "x_trends",
+      "volume": "N/A",
+      "timeframe": "24h trends",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 104,
+      "title": "Xokas",
+      "source": "x_trends",
+      "volume": "N/A",
+      "timeframe": "24h trends",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 105,
+      "title": "Otegi",
+      "source": "x_trends",
+      "volume": "N/A",
+      "timeframe": "24h trends",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 111,
+      "title": "Michael Caine",
+      "source": "x_trends",
+      "volume": "8.1MM tweets",
+      "timeframe": "24h trends",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 113,
+      "title": "Israel",
+      "source": "x_trends",
+      "volume": "4.5MM tweets",
+      "timeframe": "24h trends",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 114,
+      "title": "España",
+      "source": "x_trends",
+      "volume": "4MM tweets",
+      "timeframe": "24h trends",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 115,
+      "title": "Spain",
+      "source": "x_trends",
+      "volume": "2MM tweets",
+      "timeframe": "24h trends",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 121,
+      "title": "Diomande",
+      "source": "x_trends",
+      "volume": "N/A",
+      "timeframe": "24h trends",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 122,
+      "title": "Arda Güler",
+      "source": "x_trends",
+      "volume": "N/A",
+      "timeframe": "24h trends",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 123,
+      "title": "Rudiger",
+      "source": "x_trends",
+      "volume": "N/A",
+      "timeframe": "24h trends",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 124,
+      "title": "Bernardo",
+      "source": "x_trends",
+      "volume": "N/A",
+      "timeframe": "24h trends",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    },
+    {
+      "id": 125,
+      "title": "Remiro",
+      "source": "x_trends",
+      "volume": "N/A",
+      "timeframe": "24h trends",
+      "news_count": 0,
+      "ranking_score": 2.5,
+      "ranking_factors": {
+        "article_prevalence": 0.0,
+        "mean_confidence": 0.0,
+        "outlet_diversity": 0.0,
+        "recency": 0.0,
+        "google_x_signal": 2.5
+      }
+    }
+  ]
 }

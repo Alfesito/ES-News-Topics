@@ -225,26 +225,6 @@ def find_tag_clusters(tag_relations, tag_canonical, min_cluster_size=3):
         if start_tag in visited:
             continue
 
-<<<<<<< HEAD
-    # Búsqueda iterativa para evitar límites de recursión en grafos grandes.
-    for tag in tag_relations.keys():
-        if tag not in visited:
-            cluster = set()
-            pending = [tag]
-            visited.add(tag)
-            while pending:
-                current = pending.pop()
-                cluster.add(current)
-                for related_tag in tag_relations.get(current, set()):
-                    if related_tag not in visited:
-                        visited.add(related_tag)
-                        pending.append(related_tag)
-            if len(cluster) >= min_cluster_size:
-                clusters.append(cluster)
-
-
-    # Convertir a formato legible con tags capitalizados
-=======
         cluster = set()
         stack = [start_tag]
         visited.add(start_tag)
@@ -263,7 +243,6 @@ def find_tag_clusters(tag_relations, tag_canonical, min_cluster_size=3):
             clusters.append(cluster)
 
     # Convertir a formato legible con tags capitalizados.
->>>>>>> e08f7e26e24b5e4fa73ce39d184c298c0717a9c4
     clusters_formatted = []
     for cluster in sorted(clusters, key=len, reverse=True):
         cluster_tags = sorted(tag_canonical[tag] for tag in cluster)

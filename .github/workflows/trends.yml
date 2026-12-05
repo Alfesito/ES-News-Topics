@@ -31,8 +31,8 @@ jobs:
     - name: Create output directory
       run: mkdir -p tags_json
     
-    - name: Scrape Trends → JSON
-      run: python trends_scraper.py
+     - name: Scrape Trends → JSON
+       run: python trends_tags/trends_scraper.py
     
     - name: Commit JSON
       uses: stefanzweifel/git-auto-commit-action@v5

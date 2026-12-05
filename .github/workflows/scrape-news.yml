@@ -19,17 +19,17 @@ jobs:
     - name: Install deps
       run: |
         pip install --upgrade pip
-        if [ -f requirements.txt ]; then pip install -r requirements.txt; else pip install requests beautifulsoup4 lxml unidecode; fi
+         if [ -f requirements.txt ]; then pip install -r requirements.txt; else pip install requests beautifulsoup4 unidecode; fi
         playwright install --with-deps chromium
     
     - name: 📰 Scrape → JSON
       run: |
-        python trends_scraper.py
-        python scraper_cron_lv1.py
-        python analyze_news_tags.py
-        python scraper_cron_lv2.py
-        python analyze_news_tags.py
-        python trends_scraper.py
+         python trends_tags/trends_scraper.py
+         python scraping/scraper_cron_lv1.py
+         python trends_tags/analyze_news_tags.py
+         python scraping/scraper_cron_lv2.py
+         python trends_tags/analyze_news_tags.py
+         python trends_tags/trends_scraper.py
 
 
     - name: Commit JSON

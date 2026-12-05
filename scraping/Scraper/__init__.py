@@ -1,0 +1,1 @@
+"""Abstracciones comunes para scrapers."""

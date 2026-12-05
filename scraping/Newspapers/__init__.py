@@ -1,0 +1,1 @@
+"""Scrapers específicos de periódicos."""

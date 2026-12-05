@@ -37,7 +37,7 @@ jobs:
 
     - name: Run tags analysis
       run: |
-        python analyze_news_tags.py
+         python trends_tags/analyze_news_tags.py
       continue-on-error: false
 
     - name: Commit JSON

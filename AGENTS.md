@@ -116,8 +116,8 @@ Ejecuta desde la raíz:
 ```bash
 python3 -m unittest discover -s tests -v
 python3 -m compileall -q scraping trends_tags objective_view tests
-python3 scraping/scraper_cron_lv1.py       # solo con autorización
-python3 scraping/scraper_cron_lv2.py       # solo con autorización
+python3 -m scraping.scraper_cron_lv1       # solo con autorización
+python3 -m scraping.scraper_cron_lv2       # solo con autorización
 python3 trends_tags/trends_scraper.py      # requiere red
 python3 trends_tags/analyze_news_tags.py   # puede escribir tags_json
 streamlit run objective_view/app.py        # requiere objective_view/.env

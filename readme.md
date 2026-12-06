@@ -27,8 +27,8 @@ pip install -r requirements.txt
 Los scrapers pueden necesitar acceso a Internet y dependen de la estructura cambiante de cada periódico. Ejecuta los scripts desde la raíz porque usan rutas relativas.
 
 ```bash
-python scraping/scraper_cron_lv1.py
-python scraping/scraper_cron_lv2.py
+python -m scraping.scraper_cron_lv1
+python -m scraping.scraper_cron_lv2
 python trends_tags/trends_scraper.py
 python trends_tags/analyze_news_tags.py
 ```

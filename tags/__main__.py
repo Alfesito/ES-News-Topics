@@ -1,4 +1,4 @@
-"""CLI: procesa JSON scrapeado y escribe salidas de tags sin tocar noticia base."""
+"""CLI de `001-tags-mvp`: procesa noticias 24 h sin modificar noticia base."""
 
 from __future__ import annotations
 
@@ -8,17 +8,27 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.request import urlopen
 
 from tags.tag_mvp import procesar_lote_tags
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 NEWS_JSON_DIR = PROJECT_ROOT / "news_json"
 TAGS_JSON_DIR = PROJECT_ROOT / "tags_json"
+NOTICIAS_24H_URL = (
+    "https://raw.githubusercontent.com/Alfesito/ES-News-Topics/"
+    "refs/heads/main/news_json/noticias_24h.json"
+)
 
 
-def _leer_json(ruta: Path, por_defecto: Any) -> Any:
+def _leer_json(ruta: str | Path, por_defecto: Any) -> Any:
+    """Lee JSON local o URL HTTP(S); los errores remotos no se silencian."""
+    if isinstance(ruta, str) and ruta.startswith(("http://", "https://")):
+        with urlopen(ruta, timeout=15) as archivo:
+            return json.loads(archivo.read().decode("utf-8"))
+
     try:
-        with ruta.open("r", encoding="utf-8") as archivo:
+        with Path(ruta).open("r", encoding="utf-8") as archivo:
             return json.load(archivo)
     except FileNotFoundError:
         return por_defecto
@@ -45,9 +55,9 @@ def _como_lista(datos: Any) -> list[dict[str, Any]]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Procesa tags de noticias ya scrapeadas.")
-    parser.add_argument("--entrada", type=Path, default=NEWS_JSON_DIR / "noticias_24h.json")
-    parser.add_argument("--diccionario-entrada", type=Path, default=NEWS_JSON_DIR / "noticias_completas.json")
+    parser = argparse.ArgumentParser(description="Procesa tags de noticias 24 h ya scrapeadas.")
+    parser.add_argument("--entrada", default=NOTICIAS_24H_URL)
+    parser.add_argument("--diccionario-entrada", default=NOTICIAS_24H_URL)
     parser.add_argument("--salida", type=Path, default=NEWS_JSON_DIR / "noticias_enriquecidas.json")
     parser.add_argument("--diccionario-salida", type=Path, default=TAGS_JSON_DIR / "diccionario_tags_24h.json")
     parser.add_argument("--tendencias-salida", type=Path, default=TAGS_JSON_DIR / "tendencias_tags.json")

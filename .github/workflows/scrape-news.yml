@@ -26,12 +26,9 @@ jobs:
     - name: 📰 Scrape → JSON (sin lógica de tags)
       run: python -m scraping.scraper_cron
 
-    - name: Tags → JSON enriquecido (etapa independiente sobre JSON scrapeado)
-      run: python -m tags
-
     - name: Commit JSON
       uses: stefanzweifel/git-auto-commit-action@v5
       with:
-        file_pattern: '*.json'
+        file_pattern: 'news_json/*.json'
         commit_message: "📰 Update ${{ github.event.head_commit.timestamp }}"
         skip_fetch: true

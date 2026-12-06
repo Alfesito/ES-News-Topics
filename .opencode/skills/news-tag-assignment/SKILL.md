@@ -8,12 +8,12 @@ description: Contexto, reglas y pruebas para normalizar y asignar tags a noticia
 ## Alcance
 
 Esta skill debe cargarse antes de modificar la asignación de tags, el
-enriquecimiento de artículos o el análisis de relaciones entre tags.
+enriquecimiento de artículos, tendencias o proximidad entre tags.
 
 El flujo de noticias está en este repositorio. Scraping y tags están
 **independientes**. Los scrapers de `scraping/Newspapers/api_*.py` solo extraen
 tags explícitos del medio y no llaman a ninguna lógica de tags, no consultan
-`tag_relations`, no infieren y no analizan tendencias. La etapa `tags` consume
+tendencias ni proximidad, no infieren y no analizan tendencias. La etapa `tags` consume
 JSON scrapeado y produce salida enriquecida sin modificar campos no-tag. El
 resultado mantiene `tags` como lista de strings compatible con
 `scraping/Utils/Article_Utils.py` y con los lectores de `elpanorama`.
@@ -25,11 +25,18 @@ resultado mantiene `tags` como lista de strings compatible con
 - La lógica de tags vive fuera de `scraping`, en `tags/tag_mvp.py`.
 - `specs/001-tags-mvp/spec.md` prevalece para tags. `specs/001-scraping-mvp`
   sigue vigente en lo no contradictorio; no silenciar conflictos.
-- `tags_json/tag_relations.json` se genera con `analyze_news_tags.py` y se usa
-  para tendencias e históricos; no es esquema de noticia.
-- Las relaciones de `tag_relations.json` son coapariciones, no sinónimos, y no
-  autorizan por sí solas a asignar un tag. En `001-tags-mvp`, proximidad no es
-  evidencia suficiente.
+- `tags_json/tendencias_tags.json` se genera con `python -m tags`, usando una
+  única instantánea `noticias_24h.json` raw `main` por defecto; no hace scraping
+  ni usa `noticias_completas`, y `peso_anterior=0` sin evidencia previa.
+- No se genera `tags_json/tag_relations.json`; no existe `analyze_news_tags.py`
+  ni `trends_tags/`.
+- `python -m tags` puede requerir red para obtener la instantánea, pero no usa
+  proveedores externos de tags; `--entrada` permite ruta local explícita.
+- `tags.trends_scraper`, ejecutado con `python -m tags.trends_scraper` después
+  de `python -m tags`, conserva `trends_google&x`, usa `tendencias_activas`, no
+  recalcula `peso_actual`, y publica `proximos` dentro de `tendencias_tags`.
+- Las relaciones `proximos` son coapariciones, no sinónimos, y no autorizan
+  por sí solas asignar un tag. Proximidad no es evidencia suficiente.
 - No existe `TagEnricher` dentro de `scraping`; no debe volver a insertarlo.
 - Las pruebas no deben depender de una descarga de red.
 
@@ -59,9 +66,13 @@ resultado mantiene `tags` como lista de strings compatible con
 
 - Scraping no infiere. La etapa `tags` puede inferencia conservadora desde
   diccionario de 24 h solo si tag existe no-ruido y hay match normalizado claro
-  en título/subtítulo/cuerpo; no substring, no negado/citado/código/URL, no
-  fuzzy, no sinónimo, no semántica, no peso extra, no proximidad, no tag fuera
-  diccionario, no scoring adicional.
+  en título/subtítulo; `body` se preserva pero no se usa como evidencia; no
+  substring, no negado/citado/código/URL, no fuzzy, no sinónimo, no semántica,
+  no peso extra, no proximidad, no tag fuera diccionario, no scoring adicional.
+- Eficiencia sin alterar semántica: misma instantánea/orden/`t_ref` produce
+  misma salida; no duplicados, noise, versiones, inferidos, scoring nuevo,
+  truncados, re-enriquecimiento en cascada, reprocesamiento histórico ni
+  contaminación; `body` no aporta evidencia.
 - Diccionario 24 h snapshot inicial `t_ref`; `(t-24h,t]` y `(t-48h,t-24h]`;
   `date` UTC; no `scraped_at` fallback; inválida/ausente/futura excluida.
 - Peso actual/anterior = noticias distintas; no contar inferidos, noise,
@@ -69,7 +80,7 @@ resultado mantiene `tags` como lista de strings compatible con
   subida/bajada/estable; bajada a cero; 0/0 no activa.
 - Noticia distinta por URL canónica o `id`; latest confirmed; no identidad no
   cuenta; periódico normalizado; no aliases.
-- Tags próximos: co-ocurrencia misma noticia, ≥5 periódicos distintos, solo
+- Tags próximos: co-ocurrencia misma noticia, ≥9 periódicos distintos, solo
   explícitos no-ruido, no self, reciproco, no sinónimo, no inferencia.
 - Salidas separadas `noticias_enriquecidas`, `diccionario`, `tendencias_activas`,
   `traza`, `noticias_mas_importantes`, `trazabilidad`, `avisos`, `errores`; no
@@ -102,14 +113,14 @@ Ejecutar desde la raíz:
 
 ```bash
 python3 -m unittest discover -s tests -v
-python3 -m compileall -q scraping tags trends_tags tests
+python3 -m compileall -q scraping tags tests
 git diff --check
 ```
 
 Pruebas deterministas locales sin scraping, HTTP, APIs externas ni proveedores
 LLM. No ejecutar recolección completa para validar; no sobrescribir JSON
-versionados. Si cambia contrato de tags, revisar `trends_tags/trends_scraper.py`,
-`trends_tags/analyze_news_tags.py`, lectores `elpanorama`, workflows `scrape-news`,
-`tags`, `trends`, spec `001-tags-mvp`, y esta skill + tests.
+versionados. Si cambia contrato de tags, revisar `tags/trends_scraper.py`, lectores
+`elpanorama`, workflows `scrape-news`, `tags`, `trends`, spec `001-tags-mvp`, y
+esta skill + tests.
 
 No añadir claves, secretos o nuevos campos sin migración coordinada.

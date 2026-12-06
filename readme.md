@@ -8,7 +8,7 @@ Recolector y procesador de noticias de medios españoles. Genera JSON de noticia
 
 - `scraping/`: scrapers específicos e infraestructura HTTP; solo extrae información de las webs.
 - `tags/`: lógica independiente de tags, diccionario 24 h y tendencias.
-- `trends_tags/`: recogida de tendencias externas y cálculo de relaciones entre etiquetas.
+- `tags.trends_scraper`: recogida de tendencias externas dentro del paquete `tags`.
 - `scraping/scraper_cron.py`: único orquestador de scraping; actualiza los JSON de noticias base.
 - `news_json/`, `tags_json/`: datos JSON versionados que sirven de salida y fuente para el frontend.
 - Los prototipos Flask se han retirado; el frontend actual lee JSON estáticos de GitHub.
@@ -28,16 +28,15 @@ Los scrapers pueden necesitar acceso a Internet y dependen de la estructura camb
 ```bash
 python -m scraping.scraper_cron
 python -m tags
-python trends_tags/trends_scraper.py
-python trends_tags/analyze_news_tags.py
+python -m tags.trends_scraper
 ```
 
 ## Flujo de datos
 
 1. `scraping/scraper_cron.py` extrae noticias sin lógica de tags.
 2. El scraping actualiza `news_json/noticias_completas.json` (ventana histórica de siete días) y `news_json/noticias_24h.json`.
-3. `tags/` consume JSON scrapeado y produce `news_json/noticias_enriquecidas.json`, `tags_json/diccionario_tags_24h.json` y `tags_json/tendencias_tags.json`.
-4. Las herramientas de tendencias y relaciones de tags producen archivos dentro de `tags_json/`.
+3. `python -m tags` consume `noticias_24h.json` de `main` (URL raw) por defecto, o una ruta local explícita; usa una única instantánea para noticias y diccionario, no hace scraping ni usa `noticias_completas`, y produce `news_json/noticias_enriquecidas.json`, `tags_json/diccionario_tags_24h.json` y `tags_json/tendencias_tags.json`. `peso_anterior` es 0 si la instantánea no incluye evidencia previa.
+4. `tags.trends_scraper`, ejecutado después de `python -m tags`, usa `tendencias_tags.json` y `proximos`, consume `noticias_24h.json` de `main` para contrastar noticias y produce `tags_json/trends_google&x.json`.
 5. El frontend `elpanorama` consume desde GitHub `noticias_completas.json` y `trends_google&x.json`.
 
 ## Contrato de noticias
@@ -48,7 +47,7 @@ El modelo de artículo se construye en `scraping/Utils/Article_Utils.py`. En gen
 
 `tags/tag_mvp.py` aplica `specs/001-tags-mvp/spec.md`: normalización Unicode, filtrado de ruido, deduplicación, inferencia conservadora, diccionario 24 h, peso, tags próximos, tendencias y noticias importantes, sin modificar campos no-tag. Scraping no conoce esta lógica.
 
-`trends_tags/analyze_news_tags.py` cuenta cada tag una vez por noticia, exige dos noticias para crear una relación y ordena tags relacionados por Jaccard con el soporte como desempate. `trends_tags/trends_scraper.py` cuenta noticias distintas y publica `ranking_score` y `ranking_factors`: cobertura 45%, confianza media 25%, diversidad de medios 15%, actualidad 10% y señal de Google/X 5%. La lista `tags` de cada noticia sigue siendo una lista de strings.
+No se genera `tag_relations.json`; las relaciones de proximidad están en `proximos` dentro de `tendencias_tags.json`, son coapariciones y no sinónimos ni evidencia para inferir tags. `tags/trends_scraper.py`, ejecutado con `python -m tags.trends_scraper`, conserva el schema `trends_google&x`, añade tendencias `news_tags` desde `tendencias_tags`, no recalcula `peso_actual`, cuenta noticias distintas para tendencias externas y publica `ranking_score`/`ranking_factors`: cobertura 45%, confianza media 25%, diversidad de medios 15%, actualidad 10% y señal de Google/X 5%. `python -m tags` puede requerir red para obtener la instantánea, pero no usa proveedores externos de tags. La lista `tags` de cada noticia sigue siendo una lista de strings.
 
 ## Trabajo seguro y reproducible
 

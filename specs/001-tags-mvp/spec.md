@@ -51,8 +51,10 @@ externos y no se infiere ante duda.
 - **Noticia**: registro con `id`, `newspaper`, `date`, `tags`, `title`,
   `subtitle`, `url`, `author`, `image`, `body`, `scraped_at`, `hash` y
   metadatos ya existentes. Esta funcionalidad usa especialmente `tags`,
-  `title`, `subtitle`, `body`, `newspaper`, `id`, `url`, `date`, `scraped_at`,
-  `hash` y `image`, sin cambiar su contrato.
+  `title`, `subtitle`, `newspaper`, `id`, `url`, `date`, `scraped_at`, `hash` y
+  `image`, sin cambiar su contrato. El campo `body` se preserva sin modificar,
+  pero no se usa como evidencia para asociar tags, construir diccionario,
+  inferir ni calcular tendencias.
 - **Campos contractuales:** `subtitle` es el nombre actual; no se crea ni
   renombra a `subtitles`. `image` no se toca; conserva su forma actual. No se
   usa `scrapped_at`; el campo de recolección es `scraped_at`. `tags` sigue
@@ -65,11 +67,18 @@ externos y no se infiere ante duda.
 - **Tags explícitos normalizados:** tags originales que sobreviven a limpieza,
   normalización y filtrado de ruido. Se conservan aunque no existan en ningún
   catálogo previo, no se traducen y no pierden su idioma.
-- **Contenido para verificar inferencia:** título, subtítulo y cuerpo de la
-  noticia, comparados con la misma normalización usada para tags. Campo
-  inválido, no texto, vacío, solo espacios o ausente se trata como ausente para
-  matching; no impide procesar tags explícitos ni rechazar la noticia por
-  tags.
+- **Contenido para verificar inferencia:** título y subtítulo de la noticia,
+  comparados con la misma normalización usada para tags. No se considera el
+  cuerpo (`body`) ni ningún otro campo para inferencia; `body` se preserva sin
+  modificar pero no aporta evidencia. Campo inválido, no texto, vacío, solo
+  espacios o ausente se trata como ausente para matching; no impide procesar
+  tags explícitos ni rechazar la noticia por tags.
+- **Entrada por defecto:** una única instantánea ya scrapeada de noticias de las
+  últimas 24 horas sirve tanto para procesar noticias como para construir el
+  diccionario; no se añade una segunda fuente histórica. Si la instantánea no
+  contiene evidencia de `(t-48h,t-24h]`, `peso_anterior=0`, sin inventar peso.
+  Puede requerirse red para obtener la instantánea, pero no para inferir tags;
+  no se hace scraping ni se consultan proveedores externos de tags.
 - **Diccionario de tags de 24 h:** conjunto de entradas construidas a partir de
   tags explícitos normalizados de noticias publicadas en la ventana actual.
   Cada entrada contiene al menos: `tag` o `forma_visible`, `clave`,
@@ -105,7 +114,7 @@ externos y no se infiere ante duda.
 - **Periódico:** `newspaper`, normalizado para contar periódicos distintos. Se
   recorta, colapsan espacios, se ignora caja/tildes y espacios no separables.
   No se inventan alias. Periódico ausente o sin nombre claro no suma para el
-  umbral de cinco periódicos, pero no impide procesar sus tags.
+  umbral de nueve periódicos, pero no impide procesar sus tags.
 - **Noticia distinta:** URL canónica si existe; si no, `id`. No se incluye
   `newspaper` en la identidad. Versiones de la misma noticia no suman varias
   veces. Noticia sin identidad clara no entra en peso, proximidad, tendencias
@@ -115,8 +124,9 @@ externos y no se infiere ante duda.
 - **Última versión confirmada:** versión de la misma noticia con `scraped_at`
   UTC válido más reciente; si `scraped_at` falta/es inválido, se usa orden de
   confirmación determinista. `scraped_at` se preserva pero no alimenta ventana
-  de publicación. No se inventa; no reescribe histórico. Solo cuerpo/subtítulo
-  siguen sus reglas externas de versionado; tags no crean versión.
+  de publicación. No se inventa; no reescribe histórico. Cualquier regla externa
+  de versionado sobre cuerpo/subtítulo no afecta a `body` como evidencia de
+  tags; tags no crean versión.
 
 ### Normalización
 
@@ -329,8 +339,8 @@ determinista, conservando primero los tags explícitos y después los inferidos.
 - **Cuando** se conserven tags explícitos, **el sistema deberá** mantener su
   orden original relativo.
 - **Cuando** se añadan tags inferidos, **el sistema deberá** colocarlos después
-  de los tags explícitos, por primera coincidencia en título, luego subtítulo,
-  luego cuerpo; empate por clave de comparación.
+  de los tags explícitos, por primera coincidencia en título, luego subtítulo;
+  empate por clave de comparación.
 - **Cuando** una coincidencia se repita, **el sistema deberá** usar la primera
   coincidencia para orden.
 - **Cuando** un tag inferido coincida con un tag explícito ya presente, **el
@@ -358,11 +368,13 @@ sus tags sean ausentes o estén malformados.
 - **Si** una noticia no trae tags explícitos válidos, **el sistema deberá**
   comprobar inferencia conservadora contra el diccionario de 24 h y, si no hay
   coincidencia clara, conservarla con `tags` vacío.
-- **Si** `title`, `subtitle` o `body` falta, es `null`, no es texto válido,
-  está vacío, es solo espacios, contiene Unicode inválido o no permite match,
-  **el sistema no deberá** inferir desde ese campo; podrá inferir desde los
-  otros campos válidos; los tags explícitos válidos se conservan.
-- **Si** cualquiera de esos campos inválidos, **el sistema no deberá** rechazar
+- **Si** `title` o `subtitle` falta, es `null`, no es texto válido, está
+  vacío, es solo espacios, contiene Unicode inválido o no permite match, **el
+  sistema no deberá** inferir desde ese campo; podrá inferir desde el otro
+  campo válido; los tags explícitos válidos se conservan. `body` no participa
+  en matching; `body` ausente, vacío, `null`, no texto o Unicode inválido no
+  impide inferir desde `title` o `subtitle`.
+- **Si** `title` o `subtitle` son inválidos, **el sistema no deberá** rechazar
   noticia por tags.
 - **Si** una noticia no tiene contenido suficiente para otros procesos, **este
   MVP no deberá** añadir un nuevo motivo de descarte por tags.
@@ -424,7 +436,7 @@ sinónimos ni como evidencia suficiente para añadir un tag.
 - **Cuando** dos tags distintos aparezcan juntos en la misma noticia, **el
   sistema deberá** registrar relación entre ambos en ambas direcciones.
 - **Cuando** un par de tags aparezca junto en la misma noticia en al menos
-  **cinco periódicos distintos** dentro del diccionario de 24 h, **el sistema
+  **nueve periódicos distintos** dentro del diccionario de 24 h, **el sistema
   deberá** marcar cada tag como próximo del otro.
 - **Cuando** se evalúe un par, **el sistema deberá** considerar solo tags
   explícitos normalizados no-ruido, no inferidos.
@@ -432,7 +444,7 @@ sinónimos ni como evidencia suficiente para añadir un tag.
   no contar tag consigo mismo, contar noticia una vez, contar periódico
   normalizado una vez y no contar versiones.
 - **Si** un par aparece varias veces en el mismo periódico pero en menos de
-  cinco periódicos distintos, **el sistema no deberá** marcarlo como próximo
+  nueve periódicos distintos, **el sistema no deberá** marcarlo como próximo
   para superar el umbral.
 - **Si** un par aparece en periódicos no normalizados o alias no autorizados,
   **el sistema no deberá** contarlos como periódicos distintos.
@@ -445,7 +457,7 @@ sinónimos ni como evidencia suficiente para añadir un tag.
   como sinónimos, eliminarlos como duplicados ni inferirlos por proximidad.
 - **Cuando** se listen tags próximos, **el sistema deberá** ordenar por número
   de periódicos coincidentes descendente; empate por clave de comparación.
-- **Si** no se alcanza el umbral de cinco periódicos, **el sistema deberá**
+- **Si** no se alcanza el umbral de nueve periódicos, **el sistema deberá**
   dejar lista de tags próximos vacía.
 - **Si** proximidad es transitiva, **el sistema no deberá** inferir; no se exige
   cierre transitivo.
@@ -463,7 +475,8 @@ con evidencia clara y sin crear tags arbitrarios.
 - **Cuando** se añada un tag no explícito, **el sistema deberá** verificar que
   ese tag exista en diccionario de 24 h no-ruido.
 - **Cuando** se añada un tag no explícito, **el sistema deberá** verificar
-  coincidencia normalizada clara en título, subtítulo o cuerpo.
+  coincidencia normalizada clara en título o subtítulo. `body` no cuenta como
+  evidencia.
 - **Cuando** se evalúe coincidencia, **el sistema deberá** aceptar tag o variante
   equivalente como mención completa, no como subcadena dentro de otra palabra.
 - **Cuando** se evalúe coincidencia, **el sistema deberá** aplicar misma
@@ -705,7 +718,7 @@ no debe duplicar conteos ante duplicados, reintentos o concurrencia.
 - **Cuando** haya última versión confirmada, **el sistema deberá** usar orden
   determinista; `scraped_at` UTC válido o confirmación; no aleatoriedad.
 - **Cuando** haya empate, **el sistema no deberá** depender de orden de
-  periódicos, orden de lectura inestable, concurrencia inestable, red ni
+  periódicos, orden de lectura inestable, concurrencia inestable ni
   aleatoriedad.
 - **Cuando** dos ejecuciones usen misma noticia/ventana/instantánea, **el
   sistema deberá** producir mismo resultado.
@@ -723,8 +736,8 @@ no debe duplicar conteos ante duplicados, reintentos o concurrencia.
 - **RNF-1 — Determinismo:** con misma instantánea, misma ventana temporal,
   mismos datos, mismo `t_ref`, mismo orden garantizado y sin concurrencia
   inestable, salida `tags`, diccionario, tendencias, trazabilidad y errores
-  debe ser idéntica. No usar aleatoriedad, red, orden inestable de fuentes ni
-  proveedor externo.
+  debe ser idéntica. No usar aleatoriedad, orden inestable de fuentes ni
+  proveedor externo para construir la instantánea.
 - **RNF-2 — Idempotencia práctica:** reprocesar misma noticia con misma
   instantánea no crea duplicados, nuevos campos, cambios acumulativos no
   justificados, doble conteo ni reescritura histórica.
@@ -767,9 +780,9 @@ no debe duplicar conteos ante duplicados, reintentos o concurrencia.
   IA, LLM, aleatoriedad ni red; criterios EARS verificables; implementación
   posterior incluye pruebas deterministas sin red.
 - **RNF-13 — Stack mínimo:** no añadir dependencias, servicios, capas ni
-  fuentes sin necesidad demostrable; no nueva capacidad externa; no contrato
-  de noticia nuevo; salidas separadas no añaden campo; no arquitectura en esta
-  spec; cualquier necesidad adicional requiere justificación.
+  fuentes sin necesidad demostrable; no contrato de noticia nuevo; salidas
+  separadas no añaden campo; no arquitectura en esta spec; cualquier necesidad
+  adicional requiere justificación.
 - **RNF-14 — Seguridad:** no registrar secretos, claves, datos sensibles ni
   contenido innecesario; errores no exponen contenido privado; no modificar
   datos no relacionados.
@@ -777,6 +790,18 @@ no debe duplicar conteos ante duplicados, reintentos o concurrencia.
   aprobar spec, cambio funcional debe reflejarse en código y tests deterministas
   sin red; spec aprobada no implica implementación inmediata; no migración sin
   compatibilidad y validación.
+- **RNF-16 — Eficiencia sin alterar semántica:** procesar un lote no debe
+  cambiar `tags`, diccionario, tendencias, proximidad, trazabilidad, avisos ni
+  errores por optimizar. Cuando haya mismos datos, misma instantánea, mismo
+  `t_ref` y mismo orden garantizado, resultado y desempates son idénticos.
+  Repetir normalización, matching, conteo o relaciones con los mismos datos no
+  crea duplicados, re-enriquecimiento en cascada, reprocesamiento histórico ni
+  contaminación con tags inferidos. No se sacrifica precisión conservadora,
+  conservación, aislamiento, robustez ni determinismo; no se añade scoring; no
+  se truncan tags ni listas; no se cuenta ruido, noise, duplicados, versiones
+  ni identidad no confirmada; no se usa `body` como evidencia. No se exige
+  objetivo numérico de tiempo o memoria; un límite de rendimiento requiere
+  criterio verificable sin red y sin evidencia adicional.
 
 ## Casos límite
 
@@ -829,7 +854,7 @@ no debe duplicar conteos ante duplicados, reintentos o concurrencia.
   autor, periódico, bloque entrecomillado; no inferir.
 - Tag próximo sin evidencia propia; proximidad no sinónimo; proximidad no
   inferencia; transitividad no inferida; reciprocidad; self no; noise no;
-  par en una noticia no alcanza; mismo periódico no alcanza; cinco periódicos
+  par en una noticia no alcanza; mismo periódico no alcanza; nueve periódicos
   sí; alias no suman; periódico ausente no suma; variantes visibles no duplican.
 - `peso_actual=0`, `peso_anterior=0`, `0/0`, bajada a cero, subida desde 0,
   estable con peso >0, estable 0/0, variación negativa/positiva, empates,
@@ -852,8 +877,10 @@ no debe duplicar conteos ante duplicados, reintentos o concurrencia.
   autorizado; no sumar periódico; no identidad.
 - `id` ausente/duplicado; `url` ausente; URL canónica; sin identidad clara no
   contar; no renombrar; no inventar.
-- `title`, `subtitle`, `body` ausentes, `null`, no texto, vacíos, espacios,
-  HTML, Unicode inválido; matching no infiere desde ausente; explícitos siguen.
+- `title`, `subtitle` ausentes, `null`, no texto, vacíos, espacios, HTML,
+  Unicode inválido; matching no infiere desde ausente; explícitos siguen.
+  `body` ausente, `null`, no texto, vacío, Unicode inválido o HTML no
+  participa en matching; se preserva; explícitos siguen.
 - Noticia no procesada; noticia repetida; misma `id`; misma URL; mismo contenido
   distinta URL; misma `id` distinto periódico; `id` null; repetida misma
   instantánea; repetida en lote; procesamiento concurrente; reintento.
@@ -878,8 +905,9 @@ no debe duplicar conteos ante duplicados, reintentos o concurrencia.
 - No escribir código como parte de esta tarea; entrega solo especificación.
 - No definir stack, arquitectura, nombres de módulos, formatos de transporte,
   persistencia concreta, plan de migración ni detalles de implementación; plan.
-- No añadir dependencias, servicios, capas, proveedores externos, red, LLM ni
-  nueva capacidad sin necesidad demostrable.
+- No añadir dependencias, servicios, capas, proveedores externos, LLM ni nueva
+  capacidad sin necesidad demostrable; leer la instantánea `noticias_24h` ya
+  scrapeada no es scraping ni proveedor de tags externo.
 - No modificar especificación de scraping ni sus contratos; conflicto resuelto
   por precedencia para tags sin editarla.
 - No reprocesar, migrar ni reescribir noticias históricas ya persistidas.
@@ -914,7 +942,7 @@ no debe duplicar conteos ante duplicados, reintentos o concurrencia.
   diccionario.
 - No exigir `peso>0`, tendencia, ventana anterior o proximidad para inferencia;
   no añadir scoring, ponderación, umbral adicional, denominador, límite
-  arbitrario de tags ni umbral distinto al de cinco periódicos.
+  arbitrario de tags ni umbral distinto al de nueve periódicos.
 - No implementar análisis de tendencias externas, temas no relacionados,
   ranking externo, importancia editorial subjetiva ni scoring complejo.
 - No inventar variación porcentual, porcentaje infinito, peso anterior, peso
@@ -960,12 +988,13 @@ no debe duplicar conteos ante duplicados, reintentos o concurrencia.
   actualizar solo confirmado explícito; no inferido; no parcial; preservar
   anterior.
 - Noticia distinta por URL canónica o `id`; versiones no suman; latest
-  confirmed; duplicados no; periódico normalizado; proximidad ≥5 periódicos;
+  confirmed; duplicados no; periódico normalizado; proximidad ≥9 periódicos;
   no self; reciproco; no sinónimo; no proximidad como evidencia.
 - Inferencia conservadora: tag en diccionario no-ruido + match completo
-  normalizado claro en título/subtítulo/cuerpo; no substring; no negado/citado/
-  código/URL/contradicho; no fuzzy/sinónimo/semántica; no peso extra; no
-  proximidad; no tag fuera diccionario; explicitos conservados; no duplicado.
+  normalizado claro en título/subtítulo; no `body`; no substring; no
+  negado/citado/código/URL/contradicho; no fuzzy/sinónimo/semántica; no peso
+  extra; no proximidad; no tag fuera diccionario; explicitos conservados; no
+  duplicado.
 - `tags` no se usa como evidencia inferida; dictionary solo explícitos; no
   scoring extra; no contaminación.
 - Tendencias: salida separada `tendencias_activas`, `traza`,
@@ -981,9 +1010,10 @@ no debe duplicar conteos ante duplicados, reintentos o concurrencia.
 - Trazabilidad separada; `origen`, `evidencia`, `ventana`, `instantanea`; no
   campo noticia; no sensible.
 - Determinismo; idempotencia; concurrencia no duplica; reintento no acumula;
-  no orden inestable; no aleatoriedad; no red.
-- No esquema nuevo; no stack; no deps; no servicios; no capas; no proveedor;
-  no red; no secretos; español.
+  no orden inestable; no aleatoriedad; misma instantánea produce misma salida;
+  obtener la instantánea puede requerir red.
+- No esquema nuevo; no stack; no deps; no servicios; no capas; no proveedor
+  externo para tags; no secretos; español.
 - Constitución respetada: no código ahora; tras aprobar, funcionalidad
   documentada + código + tests deterministas sin red; persistencia protegida;
   no migración sin compatibilidad y validación; no dependencias sin necesidad;

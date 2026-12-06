@@ -8,14 +8,14 @@ Campos: id, title, source, volume, timeframe, news_count
 import json
 from datetime import datetime, timezone
 import asyncio
-from playwright.async_api import async_playwright
 import re
-import requests
 import math
 from pathlib import Path
 from difflib import SequenceMatcher
-from collections import Counter, defaultdict
+from collections import defaultdict
 import unicodedata
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 # LISTA DE TÉRMINOS EXCLUIDOS
 EXCLUDED_TERMS = ['As', 'La 1', 'Marca', 'Sport', 'Internacional', 'B50m']
@@ -39,6 +39,8 @@ def similar(a, b):
 
 def fetch_news_24h(url):
     """Descarga y parsea el JSON de noticias 24h"""
+    import requests
+
     try:
         print(f"📰 Descargando noticias desde: {url}")
         response = requests.get(url, timeout=10)
@@ -380,110 +382,54 @@ def unify_related_trends(trends):
     return unified_trends
 
 
-def unify_tags(tag_counter):
-    """
-    Unifica variantes exactas por tildes y caja.
-    No fusiona por subcadena: 'Pedro' y 'Pedro Sánchez' son tags distintos.
-    """
-    print("\n🔗 Unificando tags similares...")
+def cargar_tendencias_tags(ruta):
+    """Carga `tendencias_tags.json`, ya calculado por la etapa `tags`."""
+    try:
+        with Path(ruta).open('r', encoding='utf-8') as archivo:
+            datos = json.load(archivo)
+    except FileNotFoundError:
+        print(f"⚠️ No existe {ruta}; ejecuta antes python -m tags")
+        return []
 
-    grouped = defaultdict(Counter)
-    for tag, count in tag_counter.items():
-        tag_key = normalized_key(tag)
-        if tag_key:
-            grouped[tag_key][tag.strip()] += count
+    if isinstance(datos, list):
+        entradas = datos
+    elif isinstance(datos, dict):
+        entradas = datos.get('tendencias_activas', [])
+    else:
+        raise ValueError(f"Formato no reconocido en {ruta}")
 
-    unified = {}
-    for variants in grouped.values():
-        display = max(
-            variants,
-            key=lambda tag: (
-                variants[tag],
-                sum(
-                    unicodedata.category(char) == 'Mn'
-                    for char in unicodedata.normalize('NFD', tag)
-                ),
-                int(tag == capitalize_title(tag)),
-                len(tag),
-                tag,
-            ),
-        )
-        tag_key = normalized_key(display)
-        display = TAG_DISPLAY_OVERRIDES.get(tag_key, capitalize_title(display))
-        unified[display] = sum(variants.values())
-
-    merged_count = len(tag_counter) - len(unified)
-    print(f"✅ {len(tag_counter)} variantes → {len(unified)} tags canónicos ({merged_count} fusionadas)")
-    return unified
+    if not isinstance(entradas, list):
+        raise ValueError(f"`tendencias_activas` no es una lista en {ruta}")
+    return entradas
 
 
-def extract_tags_as_trends(news_articles, base_id=200):
-    """
-    Extrae tags de las noticias y los convierte en trends.
-    Cuenta cuántas noticias tiene cada tag y unifica tags similares.
-    """
-    print("\n🏷️ Extrayendo tags de noticias como trends...")
-
-    tag_counter = Counter()
-    evidence_by_tag = defaultdict(dict)
-
-    for article_index, article in enumerate(news_articles):
-        tags = article.get('tags', [])
-        if not isinstance(tags, list):
+def tendencias_como_trends(tendencias, base_id=200):
+    """Mapea `001-tags-mvp` a schema `news_tags` sin recalcular ni inventar pesos."""
+    trends = []
+    for entrada in tendencias:
+        if not isinstance(entrada, dict):
             continue
-
-        seen_in_article = set()
-        article_tags = []
-        for tag_index, tag in enumerate(tags):
-            if not isinstance(tag, str) or not tag.strip():
-                continue
-            tag_key = normalized_key(tag)
-            if not tag_key or tag_key in seen_in_article:
-                continue
-            seen_in_article.add(tag_key)
-            article_tags.append((tag_key, tag.strip(), tag_index))
-
-        article_tags = [
-            item
-            for item in article_tags
-            if not any(
-                is_subphrase_tag(item[0], other[0])
-                for other in article_tags
-                if other[0] != item[0]
-            )
-        ]
-        for tag_key, tag, tag_index in article_tags:
-            tag_counter[tag.strip()] += 1
-            confidence = 1 / (1 + 0.25 * tag_index)
-            evidence = article_evidence(article, article_index, confidence)
-            previous = evidence_by_tag[tag_key].get(evidence['key'])
-            if previous is None or evidence['confidence'] > previous['confidence']:
-                evidence_by_tag[tag_key][evidence['key']] = evidence
-
-    unified_tags = unify_tags(tag_counter)
-
-    candidates = []
-    for tag, count in unified_tags.items():
-        tag_key = normalized_key(tag)
-        trend = {
-            'title': tag,
+        tag = entrada.get('tag', entrada.get('forma_visible', ''))
+        if not isinstance(tag, str) or not tag.strip():
+            continue
+        peso_actual = entrada.get('peso_actual', 0)
+        if isinstance(peso_actual, bool) or not isinstance(peso_actual, (int, float)):
+            peso_actual = 0
+        news_count = max(0, int(peso_actual))
+        idx = len(trends)
+        trends.append({
+            'id': base_id + idx,
+            'title': tag.strip(),
             'source': 'news_tags',
-            'volume': f'{count} artículos',
+            'volume': f'{news_count} artículos',
             'timeframe': '24h noticias',
-            'news_count': count,
-            '_article_evidence': list(evidence_by_tag.get(tag_key, {}).values()),
+            'news_count': news_count,
+            '_article_evidence': [],
             '_trend_signals': ['news_tags'],
-        }
-        candidates.append(trend)
-
-    ranked_candidates = sort_trends_by_news_count(candidates, news_articles)
-    tag_trends = []
-    for idx, trend in enumerate(ranked_candidates[:50]):
-        trend['id'] = base_id + idx
-        tag_trends.append(trend)
-
-    print(f"✅ {len(tag_trends)} tags extraídos como trends")
-    return tag_trends
+        })
+        if idx + 1 >= 50:
+            break
+    return trends
 
 
 def count_news_by_trend(trends, news_articles):
@@ -504,14 +450,12 @@ def count_news_by_trend(trends, news_articles):
             'index': article_index,
             'title_tokens': normalized_tokens(article.get('title', '')),
             'subtitle_tokens': normalized_tokens(subtitle),
-            'body_tokens': normalized_tokens(article.get('body', '')),
             'tag_tokens': [normalized_tokens(tag) for tag in tags if isinstance(tag, str)],
         })
 
     for trend in trends:
         if trend.get('source') == 'news_tags':
-            trend['_article_evidence'] = trend.get('_article_evidence', [])
-            trend['news_count'] = len(trend['_article_evidence'])
+            # `tendencias_tags` ya calculó `peso_actual`; no recalcular ni resetear.
             continue
 
         phrase_tokens = normalized_tokens(trend.get('title', ''))
@@ -535,8 +479,6 @@ def count_news_by_trend(trends, news_articles):
                 confidence = 0.95
             elif contains_phrase(prepared['subtitle_tokens'], phrase_tokens):
                 confidence = 0.85
-            elif contains_phrase(prepared['body_tokens'], phrase_tokens):
-                confidence = 0.45
 
             if confidence <= 0:
                 continue
@@ -693,6 +635,8 @@ def sort_trends_by_news_count(trends, news_articles=None):
 
 async def scrape_trends(hours):
     """Scrapea Google Trends"""
+    from playwright.async_api import async_playwright
+
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
         context = await browser.new_context(
@@ -774,6 +718,8 @@ async def scrape_xtrends():
 
 async def scrape_trends24(url, selector1, selector2, base_id):
     """Scraping específico para trends24.in"""
+    from playwright.async_api import async_playwright
+
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
         context = await browser.new_context(
@@ -837,6 +783,8 @@ async def scrape_trends24(url, selector1, selector2, base_id):
 
 async def scrape_getdaytrends(url, selector1, selector2, base_id):
     """Scraping específico para getdaytrends.com"""
+    from playwright.async_api import async_playwright
+
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
         context = await browser.new_context(
@@ -893,9 +841,10 @@ async def main():
     news_url = "https://raw.githubusercontent.com/Alfesito/ES-News-Topics/refs/heads/main/news_json/noticias_24h.json"
     news_articles = fetch_news_24h(news_url)
 
-    tag_trends = []
-    if news_articles:
-        tag_trends = extract_tags_as_trends(news_articles)
+    # Las tendencias de tags se calculan una sola vez por `python -m tags`.
+    tag_trends = tendencias_como_trends(
+        cargar_tendencias_tags(PROJECT_ROOT / 'tags_json' / 'tendencias_tags.json')
+    )
 
     all_trends = google_24h + google_4h + xtrends + tag_trends
 

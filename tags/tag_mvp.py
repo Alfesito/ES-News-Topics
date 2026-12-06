@@ -201,6 +201,9 @@ NOISE_REGEXES = (
 
 DISPLAY_OVERRIDES = {"eeuu": "EE. UU.", "ee uu": "EE. UU."}
 
+# Tags próximos: el par debe coaparecer en nueve periódicos distintos.
+UMBRAL_PROXIMOS_PERIODICOS = 9
+
 # Palabras funcionales que pueden ir en minúscula dentro de un tag.
 LOWERCASE_WORDS = {
     "a",
@@ -436,7 +439,6 @@ def _primera_coincidencia(
     campos = (
         (0, "titulo", noticia.get("title")),
         (1, "subtitulo", noticia.get("subtitle")),
-        (2, "cuerpo", noticia.get("body")),
     )
     for orden_campo, nombre_campo, texto in campos:
         for posicion in _coincidencias_en_texto(texto, clave):
@@ -627,7 +629,7 @@ def construir_diccionario_tags(
     peso_actual, periodicos_por_tag, variantes_actual = contar(actuales)
     peso_anterior, _, variantes_anterior = contar(anteriores)
 
-    # Tags próximos: co-ocurrencia en misma noticia, ≥5 periódicos distintos.
+    # Tags próximos: co-ocurrencia en misma noticia, ≥9 periódicos distintos.
     pares_por_periodico: dict[tuple[str, str], set[str]] = defaultdict(set)
     for _, noticia in actuales:
         periodico = _periodico_key(noticia)
@@ -645,7 +647,7 @@ def construir_diccionario_tags(
     for (tag, relacionado), periodicos in pares_por_periodico.items():
         if tag == relacionado:
             continue
-        if len(periodicos) >= 5:
+        if len(periodicos) >= UMBRAL_PROXIMOS_PERIODICOS:
             proximos[tag].append({"tag": variantes_actual.get(relacionado, relacionado), "periodicos": len(periodicos)})
 
     claves = sorted(set(peso_actual) | set(peso_anterior))

@@ -117,6 +117,16 @@ class TagMvpTests(unittest.TestCase):
                 resultado = procesar_noticia_tags(noticia(tags=[], title=title), diccionario, T_REF)
                 self.assertEqual(resultado["tags"], [])
 
+    def test_no_infiere_desde_body(self):
+        diccionario = {"entradas": [{"clave": "madrid", "forma_visible": "Madrid"}]}
+        resultado = procesar_noticia_tags(
+            noticia(tags=[], title="Crónica local", subtitle="", body="Madrid"),
+            diccionario,
+            T_REF,
+        )
+        self.assertEqual(resultado["tags"], [])
+        self.assertEqual(resultado["noticia"]["body"], "Madrid")
+
     def test_no_contamina_diccionario_con_inferidos(self):
         noticias = [
             noticia(id_="a", newspaper="El País", tags=["Madrid"], title="Madrid Barcelona"),
@@ -128,25 +138,55 @@ class TagMvpTests(unittest.TestCase):
         resultado = procesar_lote_tags(noticias, T_REF)
         # Solo hay una noticia con evidencia explícita.
         self.assertEqual(resultado["diccionario"]["entradas"][0]["peso_actual"], 1)
-        # No hay 5 periódicos con tag explícito; no proximidad inventada.
+        # No hay 9 periódicos con tag explícito; no proximidad inventada.
         self.assertEqual(resultado["diccionario"]["entradas"][0]["proximos"], [])
 
     def test_peso_proximidad_y_tendencias(self):
-        periodicos = ["El País", "El Mundo", "La Razón", "Público", "ABC"]
+        periodicos = [
+            "El País",
+            "El Mundo",
+            "La Razón",
+            "Público",
+            "El Diario",
+            "El Español",
+            "La Voz de Galicia",
+            "La Vanguardia",
+            "20 Minutos",
+        ]
         noticias = [
             noticia(id_=f"n{i}", newspaper=p, tags=["Madrid", "Barcelona"], title="Madrid Barcelona", date="2026-12-06T10:00:00+00:00")
             for i, p in enumerate(periodicos)
         ]
         diccionario = construir_diccionario_tags(noticias, T_REF)
         entradas = {e["clave"]: e for e in diccionario["entradas"]}
-        self.assertEqual(entradas["madrid"]["peso_actual"], 5)
-        self.assertEqual(entradas["barcelona"]["peso_actual"], 5)
+        self.assertEqual(entradas["madrid"]["peso_actual"], 9)
+        self.assertEqual(entradas["barcelona"]["peso_actual"], 9)
         self.assertEqual(entradas["madrid"]["peso_anterior"], 0)
-        self.assertEqual(entradas["madrid"]["variacion"], 5)
+        self.assertEqual(entradas["madrid"]["variacion"], 9)
         self.assertEqual(entradas["madrid"]["estado"], "subida")
-        self.assertTrue(any(p["tag"] == "Barcelona" for p in entradas["madrid"]["proximos"]))
+        self.assertTrue(any(p["tag"] == "Barcelona" and p["periodicos"] == 9 for p in entradas["madrid"]["proximos"]))
         self.assertTrue(diccionario["tendencias_activas"])
         self.assertTrue(diccionario["noticias_mas_importantes"])
+
+    def test_proximidad_no_se_marca_con_ocho_periodicos(self):
+        periodicos = [
+            "El País",
+            "El Mundo",
+            "La Razón",
+            "Público",
+            "El Diario",
+            "El Español",
+            "La Voz de Galicia",
+            "La Vanguardia",
+        ]
+        noticias = [
+            noticia(id_=f"n{i}", newspaper=p, tags=["Madrid", "Barcelona"], title="Madrid Barcelona", date="2026-12-06T10:00:00+00:00")
+            for i, p in enumerate(periodicos)
+        ]
+        diccionario = construir_diccionario_tags(noticias, T_REF)
+        entradas = {e["clave"]: e for e in diccionario["entradas"]}
+        self.assertEqual(entradas["madrid"]["peso_actual"], 8)
+        self.assertEqual(entradas["madrid"]["proximos"], [])
 
     def test_ventana_24h_y_48h(self):
         noticias = [

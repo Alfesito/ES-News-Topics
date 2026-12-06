@@ -2,8 +2,7 @@
 
 ## 1. Propósito y prioridad
 
-Este repositorio extrae noticias españolas, calcula tendencias y relaciones
-entre tags.
+Este repositorio extrae noticias españolas, calcula tendencias de tags.
 El frontend `elpanorama` es otro repositorio y consume los JSON publicados.
 
 Antes de cambiar código:
@@ -29,15 +28,15 @@ reglas, detente y pide confirmación explícita.
   documenta la diferencia y pide confirmación cuando el cambio afecte al
   contrato o al alcance.
 - Las especificaciones se mantienen separadas de las carpetas de
-  implementación. No las muevas a `scraping/` ni `trends_tags/`.
+  implementación. No las muevas a `scraping/` ni `tags/`.
 
 ## 3. Mapa y límites del proyecto
 
 ```text
-scraping/       extracción de artículos y enriquecimiento de tags
-trends_tags/    tendencias, ranking y relaciones entre tags
+scraping/       extracción de artículos
+tags/           tags, tendencias, ranking y diccionario
 news_json/      noticias persistidas y versionadas
-tags_json/      tendencias y relaciones persistidas y versionadas
+tags_json/      tendencias persistidas y versionadas
 tests/          pruebas deterministas sin red
 ```
 
@@ -57,13 +56,15 @@ El orquestador escribe `news_json/noticias_completas.json` y
 
 ### Tendencias y tags
 
-- `tags/` contiene la lógica independiente de tags `001-tags-mvp`; consume JSON
-  scrapeado y produce `noticias_enriquecidas.json`, diccionario 24 h y tendencias.
-- `trends_tags/trends_scraper.py` genera `tags_json/trends_google&x.json`.
-- `trends_tags/analyze_news_tags.py` genera `tags_json/tag_relations.json`.
-- Las relaciones de tags son coapariciones, no sinónimos.
-- `tag_relations.json` sirve como fuente estadística/catálogo para tendencias,
-  pero una relación no autoriza por sí sola a asignar un tag.
+- `tags/` contiene la lógica independiente de tags `001-tags-mvp`; consume una
+  única instantánea `noticias_24h.json`, por defecto raw `main`, y produce
+  `noticias_enriquecidas.json`, diccionario 24 h y tendencias.
+- `tags/trends_scraper.py` genera `tags_json/trends_google&x.json`; se ejecuta
+  con `python3 -m tags.trends_scraper`, separado y con red.
+- La etapa `python3 -m tags` genera `tags_json/tendencias_tags.json`;
+  `tags.trends_scraper` usa `tendencias_activas` ya calculados y `proximos`.
+- No se genera `tags_json/tag_relations.json`; no se crea
+  `tags/analyze_news_tags.py` ni `trends_tags/`.
 
 Scraping, tags y tendencias no deben importar Streamlit.
 
@@ -101,11 +102,10 @@ Ejecuta desde la raíz:
 
 ```bash
 python3 -m unittest discover -s tests -v
-python3 -m compileall -q scraping tags trends_tags tests
+python3 -m compileall -q scraping tags tests
 python3 -m scraping.scraper_cron            # solo con autorización
-python3 -m tags                            # lee JSON scrapeado, no hace scraping
-python3 trends_tags/trends_scraper.py      # requiere red
-python3 trends_tags/analyze_news_tags.py   # puede escribir tags_json
+python3 -m tags                            # raw main noticias_24h; no hace scraping; usa red por defecto
+python3 -m tags.trends_scraper             # requiere red; ejecutar python3 -m tags antes
 ```
 
 Las pruebas deben ser deterministas, locales y sin llamadas a periódicos,

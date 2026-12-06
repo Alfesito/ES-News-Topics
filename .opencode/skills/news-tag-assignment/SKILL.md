@@ -80,7 +80,7 @@ red.
 No ejecutar una recolección completa para validar cambios: puede sobrescribir
 los JSON versionados. Primero ejecutar las pruebas unitarias, revisar casos
 representativos y usar fixtures locales. Si cambia el contrato de tags,
- revisar también `objective_view`, `trends_tags/trends_scraper.py`,
+revisar también `trends_tags/trends_scraper.py`,
 `trends_tags/analyze_news_tags.py` y los lectores de `elpanorama`.
 
 No añadir claves, secretos o nuevos campos al esquema de artículos sin una

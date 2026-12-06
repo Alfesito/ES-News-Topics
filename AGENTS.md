@@ -3,7 +3,7 @@
 ## 1. Propósito y prioridad
 
 Este repositorio extrae noticias españolas, calcula tendencias y relaciones
-entre tags, y permite generar síntesis comparativas asistidas por Groq.
+entre tags.
 El frontend `elpanorama` es otro repositorio y consume los JSON publicados.
 
 Antes de cambiar código:
@@ -29,15 +29,13 @@ reglas, detente y pide confirmación explícita.
   documenta la diferencia y pide confirmación cuando el cambio afecte al
   contrato o al alcance.
 - Las especificaciones se mantienen separadas de las carpetas de
-  implementación. No las muevas a `scraping/`, `trends_tags/` u
-  `objective_view/`.
+  implementación. No las muevas a `scraping/` ni `trends_tags/`.
 
 ## 3. Mapa y límites del proyecto
 
 ```text
 scraping/       extracción de artículos y enriquecimiento de tags
 trends_tags/    tendencias, ranking y relaciones entre tags
-objective_view/ UI Streamlit, Groq y contexto Topic
 news_json/      noticias persistidas y versionadas
 tags_json/      tendencias y relaciones persistidas y versionadas
 tests/          pruebas deterministas sin red
@@ -68,18 +66,7 @@ Los dos orquestadores escriben `news_json/noticias_completas.json` y
 - `tag_relations.json` sirve como fuente estadística/catálogo del
   `TagEnricher`, pero una relación no autoriza por sí sola a asignar un tag.
 
-### Objective View
-
-- `objective_view/app.py` contiene la interfaz Streamlit.
-- `objective_view/utils_groq.py` contiene carga, filtrado, estadísticas,
-  prompt, llamada a Groq y persistencia del histórico.
-- `objective_view/visualization_utils.py` contiene solo visualización.
-- `objective_view/topic.py` define `Topic`, que agrupa título, tags, artículos,
-  fuentes derivadas, prompt y resultado.
-- `objective_view/analisis_historico.json` es persistencia local del histórico.
-
-Scraping y tendencias no deben importar Streamlit. Objective View no debe
-scrapear ni modificar directamente la lógica de extracción.
+Scraping y tendencias no deben importar Streamlit.
 
 ## 4. Contrato de datos
 
@@ -115,12 +102,11 @@ Ejecuta desde la raíz:
 
 ```bash
 python3 -m unittest discover -s tests -v
-python3 -m compileall -q scraping trends_tags objective_view tests
+python3 -m compileall -q scraping trends_tags tests
 python3 -m scraping.scraper_cron_lv1       # solo con autorización
 python3 -m scraping.scraper_cron_lv2       # solo con autorización
 python3 trends_tags/trends_scraper.py      # requiere red
 python3 trends_tags/analyze_news_tags.py   # puede escribir tags_json
-streamlit run objective_view/app.py        # requiere objective_view/.env
 ```
 
 Las pruebas deben ser deterministas, locales y sin llamadas a periódicos,
@@ -130,11 +116,8 @@ versionados y depende de servicios externos.
 
 ## 7. Seguridad, idioma y estilo
 
-- No leas, muestres, registres ni confirmes secretos de `objective_view/.env`.
 - No añadas claves a código, prompts, logs o JSON.
 - Escribe código, nombres públicos, documentación, logs y errores en español.
-- Presenta las salidas de Groq como análisis o síntesis asistidos, nunca como
-  objetividad garantizada ni como hechos no presentes en las fuentes.
 - Usa timeouts, errores explícitos y aislamiento por periódico o fuente.
 - Mantén el stack mínimo y separa lógica de interfaz.
 - Tras cada cambio ejecuta tests, revisa `git diff --check` y resume los

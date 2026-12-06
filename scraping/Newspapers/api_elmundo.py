@@ -1,13 +1,10 @@
 from scraping.Scraper.Base_Scraper import NewsScraperBase
-from .TagEnricher import TagEnricher
 import re
 
 
 class ElMundoScraper(NewsScraperBase):
     def __init__(self):
         super().__init__('El Mundo')
-        # Inicializar el enriquecedor de tags
-        self.tag_enricher = TagEnricher()
 
     def _scrape_list_articles(self, soup, base_url):
         results = []
@@ -40,10 +37,10 @@ class ElMundoScraper(NewsScraperBase):
             # Tags / kicker - LIMPIEZA DEL PUNTO FINAL
             kicker = article.find(class_=re.compile(r'ue-c-cover-content__kicker'))
             if kicker:
-                tag_text = self.text.cleantext(kicker).rstrip('.')  # Eliminar punto final
-                tags = [tag_text] if tag_text else ['General']
+                tag_text = kicker.get_text(' ', strip=True).rstrip('.')  # Eliminar punto final
+                tags = [tag_text] if tag_text else []
             else:
-                tags = ['General']
+                tags = []
 
             # Intentar subtítulo desde la tarjeta de portada (si existe)
             subtitle = ''
@@ -168,14 +165,11 @@ class ElMundoScraper(NewsScraperBase):
                     paragraphs.append(text)
             body = '\n\n'.join(paragraphs)
 
-        # ENRIQUECER TAGS con TagEnricher
-        enriched_tags = self.tag_enricher.enrich_tags(tags, title, subtitle, body)
-
         return {
             'title': title,
             'subtitle': subtitle,
             'author': author,
-            'tags': enriched_tags,  # Usar los tags enriquecidos
+            'tags': tags,
             'body': body,
             'image': image
         }

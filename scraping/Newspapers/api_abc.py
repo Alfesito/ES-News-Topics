@@ -1,12 +1,10 @@
 from scraping.Scraper.Base_Scraper import NewsScraperBase
 from urllib.parse import urljoin
-from .TagEnricher import TagEnricher
 
 
 class ABCScraper(NewsScraperBase):
     def __init__(self):
         super().__init__('abc.es')
-        self.tag_enricher = TagEnricher()
     
     def _scrape_list_articles(self, soup, base_url):
         results = []
@@ -89,9 +87,8 @@ class ABCScraper(NewsScraperBase):
                 body_parts.append(ptext)
         body = ' '.join(body_parts)[:3000]
         
-        # ENRIQUECER TAGS con el TagEnricher
-        enriched_tags = self.tag_enricher.enrich_tags(tags, title, subtitle, body)
-        
+        # Los tags explícitos se entregan sin enriquecer; la etapa `tags` los procesa.
+
         # IMAGE
         image = self.image.extract_image(soup, [
             'figure.voc-img-figure img.voc-img[src]',
@@ -129,7 +126,7 @@ class ABCScraper(NewsScraperBase):
             'title': title, 
             'subtitle': subtitle, 
             'author': author,
-            'tags': enriched_tags,  # ✅ CORREGIDO: usar enriched_tags
+            'tags': tags,
             'body': body, 
             'image': image
         }

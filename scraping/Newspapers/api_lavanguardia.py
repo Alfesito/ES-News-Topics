@@ -1,5 +1,4 @@
 from scraping.Scraper.Base_Scraper import NewsScraperBase
-from .TagEnricher import TagEnricher
 from urllib.parse import urljoin
 import re
 
@@ -7,8 +6,6 @@ import re
 class LaVanguardiaScraper(NewsScraperBase):
     def __init__(self):
         super().__init__('lavanguardia.com')
-        # Inicializar el enriquecedor de tags
-        self.tag_enricher = TagEnricher()
 
     def _scrape_list_articles(self, soup, base_url):
         results = []
@@ -81,7 +78,7 @@ class LaVanguardiaScraper(NewsScraperBase):
             # Buscar todos los enlaces con clase 'tag-name'
             tag_links = tags_container.find_all('a', class_='tag-name')
             for a in tag_links:
-                tag_text = self.text.cleantext(a).lower()
+                tag_text = a.get_text(' ', strip=True)
                 if tag_text and tag_text.lower() != 'etiquetas':
                     tags.append(tag_text)
         
@@ -117,8 +114,7 @@ class LaVanguardiaScraper(NewsScraperBase):
             body_parts.append(t)
         body = ' '.join(body_parts)[:5000]
 
-        # ENRIQUECER TAGS con TagEnricher
-        enriched_tags = self.tag_enricher.enrich_tags(tags, title, subtitle, body)
+        # Los tags explícitos se entregan sin enriquecer; la etapa `tags` los procesa.
 
         # IMAGE
         image = self.image.extract_image(soup, [
@@ -157,7 +153,7 @@ class LaVanguardiaScraper(NewsScraperBase):
             'title': title,
             'subtitle': subtitle,
             'author': author,
-            'tags': enriched_tags,  # Usar los tags enriquecidos
+            'tags': tags,
             'body': body,
             'image': image
         }

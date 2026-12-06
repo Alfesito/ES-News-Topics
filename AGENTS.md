@@ -47,26 +47,25 @@ tests/          pruebas deterministas sin red
 - `scraping/Scraper/Base_Scraper.py`: comportamiento común.
 - `scraping/Http_Client/`: transporte HTTP.
 - `scraping/Utils/`: fechas, texto, imágenes, IDs y artículos.
-- `scraping/Newspapers/TagEnricher.py`: normalización, filtrado e inferencia
-  determinista de tags.
-- `scraping/scraper_cron_lv1.py`: El Diario, El País, La Razón, Público,
-  El Español y La Voz de Galicia.
-- `scraping/scraper_cron_lv2.py`: ABC, El Mundo, La Vanguardia y 20 Minutos.
+- `scraping/scraper_cron.py`: único orquestador de scraping; solo extrae
+  información de las webs y persiste noticias base, sin lógica de tags.
 - Para el MVP definido en `specs/001-scraping-mvp/spec.md`, ABC queda fuera de alcance y
   su corrección se considera trabajo futuro.
 
-Los dos orquestadores escriben `news_json/noticias_completas.json` y
-`news_json/noticias_24h.json`. No los ejecutes durante una validación normal.
+El orquestador escribe `news_json/noticias_completas.json` y
+`news_json/noticias_24h.json`. No lo ejecutes durante una validación normal.
 
 ### Tendencias y tags
 
+- `tags/` contiene la lógica independiente de tags `001-tags-mvp`; consume JSON
+  scrapeado y produce `noticias_enriquecidas.json`, diccionario 24 h y tendencias.
 - `trends_tags/trends_scraper.py` genera `tags_json/trends_google&x.json`.
 - `trends_tags/analyze_news_tags.py` genera `tags_json/tag_relations.json`.
 - Las relaciones de tags son coapariciones, no sinónimos.
-- `tag_relations.json` sirve como fuente estadística/catálogo del
-  `TagEnricher`, pero una relación no autoriza por sí sola a asignar un tag.
+- `tag_relations.json` sirve como fuente estadística/catálogo para tendencias,
+  pero una relación no autoriza por sí sola a asignar un tag.
 
-Scraping y tendencias no deben importar Streamlit.
+Scraping, tags y tendencias no deben importar Streamlit.
 
 ## 4. Contrato de datos
 
@@ -84,13 +83,13 @@ mínimo: `id`, `newspaper`, `date`, `tags`, `title`, `subtitle`, `url`,
 
 ## 5. Reglas de tags
 
-- Todos los scrapers deben conservar las etiquetas explícitas del periódico
-  después de normalizarlas y filtrarlas.
-- Para el MVP de scraping, la normalización de etiquetas es obligatoria y la
-  inferencia de etiquetas nuevas no forma parte del contrato funcional.
-- La lógica histórica de inferencia, si existe en la implementación, no debe
-  ampliarse ni convertirse en requisito del MVP sin una especificación
-  aprobada.
+- Todos los scrapers deben conservar las etiquetas explícitas del periódico;
+  no normalizar/filtrar tags ni inferir dentro del scraper.
+- Scraping y tags están separados. La etapa `tags` aplica `001-tags-mvp`.
+- Para el MVP de scraping, la salida scrapeada no usa inferencia; la inferencia
+  conservadora solo existe en la etapa independiente `tags`.
+- `specs/001-tags-mvp/spec.md` prevalece para tags; `001-scraping-mvp` sigue
+  vigente en lo no contradictorio; no silenciar conflictos.
 - Los tags de ruido, newsletters, placeholders y duplicados normalizados se
   descartan.
 - Los cambios de reglas deben actualizar
@@ -102,15 +101,15 @@ Ejecuta desde la raíz:
 
 ```bash
 python3 -m unittest discover -s tests -v
-python3 -m compileall -q scraping trends_tags tests
-python3 -m scraping.scraper_cron_lv1       # solo con autorización
-python3 -m scraping.scraper_cron_lv2       # solo con autorización
+python3 -m compileall -q scraping tags trends_tags tests
+python3 -m scraping.scraper_cron            # solo con autorización
+python3 -m tags                            # lee JSON scrapeado, no hace scraping
 python3 trends_tags/trends_scraper.py      # requiere red
 python3 trends_tags/analyze_news_tags.py   # puede escribir tags_json
 ```
 
 Las pruebas deben ser deterministas, locales y sin llamadas a periódicos,
-GitHub, Playwright ni proveedores LLM. Usa fixtures y `relations_path` temporal.
+GitHub, Playwright ni proveedores LLM. Usa fixtures y datos temporales.
 No hagas una recolección completa para validar código: sobrescribe JSON
 versionados y depende de servicios externos.
 

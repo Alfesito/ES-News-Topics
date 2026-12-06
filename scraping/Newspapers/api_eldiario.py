@@ -1,12 +1,9 @@
 from scraping.Scraper.Base_Scraper import NewsScraperBase
-from .TagEnricher import TagEnricher
 import re
 
 class ElDiarioScraper(NewsScraperBase):
     def __init__(self):
         super().__init__('eldiario.es')
-        # Inicializar el enriquecedor de tags
-        self.tag_enricher = TagEnricher()
     
     def _scrape_list_articles(self, soup, base_url):
         """TU CÓDIGO ORIGINAL scrape_all_articles EXACTO"""
@@ -83,14 +80,13 @@ class ElDiarioScraper(NewsScraperBase):
                 author = self.text.cleantext(author_links[0])
         
         # TAGS
-        tags = [self.text.cleantext(tag).lower() for tag in soup.select('ul.tags-wrapper li a.tag-link')]
+        tags = [tag.get_text(' ', strip=True) for tag in soup.select('ul.tags-wrapper li a.tag-link')]
         
         # BODY
         body_paragraphs = soup.find_all('p', class_='article-text')[:12]
         body = ' '.join([self.text.cleantext(p) for p in body_paragraphs if len(self.text.cleantext(p)) > 30])[:3000]
         
-        # ENRIQUECER TAGS con TagEnricher
-        enriched_tags = self.tag_enricher.enrich_tags(tags, title, subtitle, body)
+        # Los tags explícitos se entregan sin enriquecer; la etapa `tags` los procesa.
 
         # IMAGEN ROBUSTA
         image = {'url': '', 'credits': ''}
@@ -118,7 +114,7 @@ class ElDiarioScraper(NewsScraperBase):
             'title': title,
             'subtitle': subtitle,
             'author': author or 'Redacción',
-            'tags': enriched_tags,
+            'tags': tags,
             'body': body,
             'image': image
         }

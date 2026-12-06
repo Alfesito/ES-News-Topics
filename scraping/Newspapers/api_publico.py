@@ -1,13 +1,10 @@
 from scraping.Scraper.Base_Scraper import NewsScraperBase
 from urllib.parse import urljoin
-from .TagEnricher import TagEnricher
 import re
 
 class PublicoScraper(NewsScraperBase):
     def __init__(self):
         super().__init__('publico.es')
-        # Inicializar el enriquecedor de tags
-        self.tag_enricher = TagEnricher()
 
     def _scrape_list_articles(self, soup, base_url):
         results = []
@@ -83,7 +80,7 @@ class PublicoScraper(NewsScraperBase):
         tags = []
         tag_cont = soup.select_one('ul.tags, ul.etiquetas, .tags, .etiquetas')
         if tag_cont:
-            tags = [self.text.cleantext(a).lower() for a in tag_cont.find_all('a')]
+            tags = [a.get_text(' ', strip=True) for a in tag_cont.find_all('a')]
 
         # BODY: buscar contenedores comunes
         body_container = (soup.find('div', itemprop='articleBody') or
@@ -148,14 +145,13 @@ class PublicoScraper(NewsScraperBase):
 
             image['credits'] = self.image.format_credits(caption_text, caption_author)
 
-        # ENRIQUECER TAGS con TagEnricher
-        enriched_tags = self.tag_enricher.enrich_tags(tags, title, subtitle, body)
+        # Los tags explícitos se entregan sin enriquecer; la etapa `tags` los procesa.
 
         return {
             'title': title,
             'subtitle': subtitle,
             'author': author,
-            'tags': enriched_tags,
+            'tags': tags,
             'body': body,
             'image': image
         }

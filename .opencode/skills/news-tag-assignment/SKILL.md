@@ -10,59 +10,91 @@ description: Contexto, reglas y pruebas para normalizar y asignar tags a noticia
 Esta skill debe cargarse antes de modificar la asignación de tags, el
 enriquecimiento de artículos o el análisis de relaciones entre tags.
 
-El flujo de noticias está en este repositorio. Los scrapers de
-`scraping/Newspapers/api_*.py` extraen los tags explícitos del medio y llaman a
-`TagEnricher.enrich_tags(tags, title, subtitle, body)` por compatibilidad con
-la firma histórica. El resultado debe ser una lista de strings compatible con
+El flujo de noticias está en este repositorio. Scraping y tags están
+**independientes**. Los scrapers de `scraping/Newspapers/api_*.py` solo extraen
+tags explícitos del medio y no llaman a ninguna lógica de tags, no consultan
+`tag_relations`, no infieren y no analizan tendencias. La etapa `tags` consume
+JSON scrapeado y produce salida enriquecida sin modificar campos no-tag. El
+resultado mantiene `tags` como lista de strings compatible con
 `scraping/Utils/Article_Utils.py` y con los lectores de `elpanorama`.
 
-## Fuente de verdad de la normalización
+## Fuente de verdad
 
-- La implementación está en `scraping/Newspapers/TagEnricher.py`.
+- Scraping unicamente obtiene información de las webs y persiste noticias base.
+- `scrape-news` usa `scraper_cron.py`, el único orquestador de scraping.
+- La lógica de tags vive fuera de `scraping`, en `tags/tag_mvp.py`.
+- `specs/001-tags-mvp/spec.md` prevalece para tags. `specs/001-scraping-mvp`
+  sigue vigente en lo no contradictorio; no silenciar conflictos.
 - `tags_json/tag_relations.json` se genera con `analyze_news_tags.py` y se usa
-  para tendencias y análisis históricos.
+  para tendencias e históricos; no es esquema de noticia.
 - Las relaciones de `tag_relations.json` son coapariciones, no sinónimos, y no
-  autorizan por sí solas a asignar un tag.
-- En el MVP de scraping, `TagEnricher.enrich_tags` solo normaliza y filtra los
-  tags explícitos. No consulta relaciones ni infiere etiquetas nuevas.
+  autorizan por sí solas a asignar un tag. En `001-tags-mvp`, proximidad no es
+  evidencia suficiente.
+- No existe `TagEnricher` dentro de `scraping`; no debe volver a insertarlo.
 - Las pruebas no deben depender de una descarga de red.
 
 ## Contrato de normalización
 
-1. Se comparan tags sin diferencias de caja, tildes, puntuación o espacios.
-2. `eeuu` se normaliza como `EE. UU.`.
-3. Las variantes equivalentes deben producir un único tag.
-4. Se conserva la mejor representación visible disponible, preferentemente
-   con tildes y capitalización correcta.
-5. Se descartan tags de poco valor editorial, como newsletters, tags
-   destacados, suscripciones, números aislados y placeholders como
-   `General` o `Noticias`.
-6. Los tags explícitos del periódico se conservan aunque no aparezcan en el
-   catálogo histórico; se limpian y deduplican.
-7. Si una noticia no trae tags, se conserva con una lista vacía.
+1. Se comparan tags con Unicode válido NFC, `casefold`, sin tildes para clave,
+   sin puntuación no editorial, sin espacios sobrantes ni caracteres invisibles.
+2. No fundir puntuación editorial que cambia significado: `C` vs `C++`, `C#`,
+   `.NET`, `R&D`, `COVID-19` vs `COVID-20`.
+3. `eeuu`, `EE UU`, `EE. UU`, `EE. UU.` se normalizan como `EE. UU.`.
+4. Variantes equivalentes producen un único tag; orden determinista.
+5. Se conserva la mejor representación visible, preferentemente con tildes,
+   capitalización correcta y puntuación editorial; no forzar minúsculas ni
+   `unidecode` sobre tags.
+6. Se descartan vacíos, puntuación-only, Unicode inválido, noise, placeholders,
+   palabras funcionales (`Como`, `Cómo`, `Sobre`, `De`, artículos,
+   preposiciones, conjunciones...), números aislados, newsletters, suscripciones,
+   promocionados/destacados, duplicados normalizados, `General`, `Noticias`.
+7. Tags explícitos válidos se conservan aunque no estén en diccionario; no se
+   pierden por inferidos; no se traducen.
+8. Noticia sin tags se conserva; si no hay tag válido ni inferencia, `tags=[]`.
+9. No añadir campos; no renombrar; `subtitle`, no `subtitles`; `scraped_at`, no
+   `scrapped_at`; `image` intacto; `tags` lista de strings.
+10. No cambio de identidad/versionado por tags; no `hash` por tags.
 
-## Límites del MVP
+## MVP `001-tags-mvp`
 
-- No se infieren etiquetas a partir del título, subtítulo, cuerpo ni del
-  catálogo de relaciones.
-- Los cambios en el texto de una noticia no añaden tags por sí mismos.
-- La infraestructura histórica de inferencia no forma parte del contrato del
-  MVP y no debe ampliarse sin una especificación aprobada.
-- Los tags no determinan la identidad ni el versionado de una noticia; solo el
-  cuerpo y el subtítulo lo hacen.
+- Scraping no infiere. La etapa `tags` puede inferencia conservadora desde
+  diccionario de 24 h solo si tag existe no-ruido y hay match normalizado claro
+  en título/subtítulo/cuerpo; no substring, no negado/citado/código/URL, no
+  fuzzy, no sinónimo, no semántica, no peso extra, no proximidad, no tag fuera
+  diccionario, no scoring adicional.
+- Diccionario 24 h snapshot inicial `t_ref`; `(t-24h,t]` y `(t-48h,t-24h]`;
+  `date` UTC; no `scraped_at` fallback; inválida/ausente/futura excluida.
+- Peso actual/anterior = noticias distintas; no contar inferidos, noise,
+  duplicados ni versiones; `peso_anterior=0`; variación `peso_actual-peso_anterior`;
+  subida/bajada/estable; bajada a cero; 0/0 no activa.
+- Noticia distinta por URL canónica o `id`; latest confirmed; no identidad no
+  cuenta; periódico normalizado; no aliases.
+- Tags próximos: co-ocurrencia misma noticia, ≥5 periódicos distintos, solo
+  explícitos no-ruido, no self, reciproco, no sinónimo, no inferencia.
+- Salidas separadas `noticias_enriquecidas`, `diccionario`, `tendencias_activas`,
+  `traza`, `noticias_mas_importantes`, `trazabilidad`, `avisos`, `errores`; no
+  añadir a noticia.
+- No reprocesamiento histórico; no migración; no partial update; preservar
+  anterior; no datos no confirmados; errores aislados; determinismo; no concurrencia
+  duplicada; no reintento acumulativo.
+- No noise/catálogo usado como evidencia inferida; no contar inferidos.
 
 ## Integración de periódicos
 
-Todos los scrapers de `scraping/Newspapers/api_*.py` deben:
+Todos los scrapers `scraping/Newspapers/api_*.py` deben:
 
-1. Extraer sus tags originales.
-2. Construir título, subtítulo y cuerpo antes de normalizar.
-3. Llamar a `self.tag_enricher.enrich_tags(tags, title, subtitle, body)`.
-4. Devolver el resultado en el campo `tags`.
+1. Extraer tags originales explícitos, sin `.lower()`, sin `unidecode`, sin
+   noise artificial `General`.
+2. Construir título, subtítulo y cuerpo antes de la etapa de tags.
+3. No llamar `enrich_tags`.
+4. No volver a scrapear para tags.
+5. Devolver tags explícitos en `tags`; final etapa `tags` devuelve `tags`.
+6. No modificar campos no-tag por tags.
 
-No se debe dejar ningún scraper con una firma de tres argumentos. La prueba AST
-de `tests/test_tag_enricher.py` verifica este contrato. El cuerpo se pasa por
-compatibilidad, pero el MVP no lo usa para inferir etiquetas.
+Prueba AST `tests/test_tag_separation.py` verifica no `enrich_tags`, no
+`TagEnricher`, `'tags': tags`, no `enriched_tags`. `tests/test_tag_mvp.py`
+cubre normalización, noise, matching, inferencia, diccionario, proximidad,
+tendencias, idempotencia, errores, conservación y no contaminación.
 
 ## Pruebas y validación
 
@@ -70,18 +102,14 @@ Ejecutar desde la raíz:
 
 ```bash
 python3 -m unittest discover -s tests -v
+python3 -m compileall -q scraping tags trends_tags tests
+git diff --check
 ```
 
-Las pruebas deben ser deterministas y no hacer scraping ni llamadas HTTP.
-Las pruebas de normalización del MVP no necesitan catálogo; si se conserva
-`relations_path` en una prueba, debe apuntar a un fichero temporal y no a la
-red.
+Pruebas deterministas locales sin scraping, HTTP, APIs externas ni proveedores
+LLM. No ejecutar recolección completa para validar; no sobrescribir JSON
+versionados. Si cambia contrato de tags, revisar `trends_tags/trends_scraper.py`,
+`trends_tags/analyze_news_tags.py`, lectores `elpanorama`, workflows `scrape-news`,
+`tags`, `trends`, spec `001-tags-mvp`, y esta skill + tests.
 
-No ejecutar una recolección completa para validar cambios: puede sobrescribir
-los JSON versionados. Primero ejecutar las pruebas unitarias, revisar casos
-representativos y usar fixtures locales. Si cambia el contrato de tags,
-revisar también `trends_tags/trends_scraper.py`,
-`trends_tags/analyze_news_tags.py` y los lectores de `elpanorama`.
-
-No añadir claves, secretos o nuevos campos al esquema de artículos sin una
-migración coordinada.
+No añadir claves, secretos o nuevos campos sin migración coordinada.

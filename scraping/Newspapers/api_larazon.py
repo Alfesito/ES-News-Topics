@@ -1,12 +1,9 @@
 from scraping.Scraper.Base_Scraper import NewsScraperBase
-from .TagEnricher import TagEnricher
 import re
 
 class LaRazonScraper(NewsScraperBase):
     def __init__(self):
         super().__init__('larazon.es')
-        # Inicializar el enriquecedor de tags
-        self.tag_enricher = TagEnricher()
     
     def _scrape_list_articles(self, soup, base_url):
         """TU CÓDIGO ORIGINAL scrape_all_articles_larazon EXACTO"""
@@ -76,7 +73,7 @@ class LaRazonScraper(NewsScraperBase):
         tag_list = soup.find('ul', class_='article-tags-list')
         tags = []
         if tag_list:
-            tags = [self.text.cleantext(li.find('a').text.strip()).lower() 
+            tags = [li.find('a').get_text(' ', strip=True)
                    for li in tag_list.find_all('li') if li.find('a')]
         
         # BODY: múltiples fallbacks para capturar párrafos del artículo
@@ -125,14 +122,13 @@ class LaRazonScraper(NewsScraperBase):
         if meta_image and not image['url']:
             image = {'url': meta_image.get('content', ''), 'credits': ''}
 
-        # ENRIQUECER TAGS con TagEnricher
-        enriched_tags = self.tag_enricher.enrich_tags(tags, title, subtitle, body)
-        
+        # Los tags explícitos se entregan sin enriquecer; la etapa `tags` los procesa.
+
         return {
             'title': title,
             'subtitle': subtitle,
             'author': author,
-            'tags': enriched_tags,
+            'tags': tags,
             'body': body,
             'image': image
         }

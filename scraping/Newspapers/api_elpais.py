@@ -1,11 +1,8 @@
 from scraping.Scraper.Base_Scraper import NewsScraperBase
-from .TagEnricher import TagEnricher
 
 class ElPaisScraper(NewsScraperBase):
     def __init__(self):
         super().__init__('El País')
-        # Inicializar el enriquecedor de tags
-        self.tag_enricher = TagEnricher()
     
     def _scrape_list_articles(self, soup, base_url):
         """TU CÓDIGO ORIGINAL scrape_all_articles EXACTO"""
@@ -77,7 +74,7 @@ class ElPaisScraper(NewsScraperBase):
         tags = []
         archived_section = soup.find('section', {'data-dtm-region': 'articulo_archivado-en'})
         if archived_section:
-            tags = [self.text.cleantext(li).lower() for li in archived_section.find_all('li')]
+            tags = [li.get_text(' ', strip=True) for li in archived_section.find_all('li')]
         
         # BODY: div[data-dtm-region="articulo/cuerpo"] p[:15]
         body_paragraphs = []
@@ -90,9 +87,8 @@ class ElPaisScraper(NewsScraperBase):
         body = ' '.join([self.text.cleantext(p) for p in body_paragraphs 
                         if len(self.text.cleantext(p)) > 30])[:3000]
         
-        # ENRIQUECER TAGS con TagEnricher
-        enriched_tags = self.tag_enricher.enrich_tags(tags, title, subtitle, body)
-        
+        # Los tags explícitos se entregan sin enriquecer; la etapa `tags` los procesa.
+
         # IMAGEN ROBUSTA
         image = {'url': '', 'credits': ''}
         main_figure = soup.find('figure', class_='am am-h')
@@ -126,7 +122,7 @@ class ElPaisScraper(NewsScraperBase):
             'title': title,
             'subtitle': subtitle,
             'author': author,
-            'tags': enriched_tags,
+            'tags': tags,
             'body': body,
             'image': image
         }

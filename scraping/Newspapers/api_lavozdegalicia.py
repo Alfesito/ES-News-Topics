@@ -1,13 +1,10 @@
 from scraping.Scraper.Base_Scraper import NewsScraperBase
 from urllib.parse import urljoin
-from .TagEnricher import TagEnricher
 import re
 
 class LaVozDeGaliciaScraper(NewsScraperBase):
     def __init__(self):
         super().__init__('lavozdegalicia.es')
-        # Inicializar el enriquecedor de tags
-        self.tag_enricher = TagEnricher()
 
     def _scrape_list_articles(self, soup, base_url):
         results = []
@@ -74,10 +71,10 @@ class LaVozDeGaliciaScraper(NewsScraperBase):
         tags = []
         tag_container = soup.select_one('.tags, .etiquetas, ul.tags')
         if tag_container:
-            tags = [self.text.cleantext(a).lower() for a in tag_container.find_all('a')]
+            tags = [a.get_text(' ', strip=True) for a in tag_container.find_all('a')]
         else:
             meta_tags = soup.find_all('meta', attrs={'property': 'article:tag'})
-            tags = [t.get('content', '').strip().lower() for t in meta_tags if t.get('content')]
+            tags = [t.get('content', '').strip() for t in meta_tags if t.get('content')]
 
         # BODY: fallbacks robustos para La Voz de Galicia
         body_container = (soup.find('div', class_=re.compile(r'(article-body|article__body|cuerpo|articulo|content|article-body__content|articleText)'))
@@ -105,8 +102,7 @@ class LaVozDeGaliciaScraper(NewsScraperBase):
             body_parts.append(t)
         body = ' '.join(body_parts)[:5000]
 
-        # ENRIQUECER TAGS con título, subtítulo y cuerpo
-        enriched_tags = self.tag_enricher.enrich_tags(tags, title, subtitle, body)
+        # Los tags explícitos se entregan sin enriquecer; la etapa `tags` los procesa.
 
         # IMAGE: usar helper y completar credits
         image = self.image.extract_image(soup, [
@@ -145,7 +141,7 @@ class LaVozDeGaliciaScraper(NewsScraperBase):
             'title': title,
             'subtitle': subtitle,
             'author': author,
-            'tags': enriched_tags,
+            'tags': tags,
             'body': body,
             'image': image
         }

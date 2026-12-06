@@ -1,7 +1,8 @@
 name: 📰 Scrape Noticias Update
+
 on:
   schedule:
-    - cron: '17 * * * *'     # Cada 60min
+    - cron: '17 * * * *'     # Cada 60 min
   workflow_dispatch:        # Botón manual
 
 jobs:
@@ -10,27 +11,23 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@v5
-    
+
     - name: Python 3.11
       uses: actions/setup-python@v6
       with:
         python-version: '3.11'
-    
+
     - name: Install deps
       run: |
         pip install --upgrade pip
-         if [ -f requirements.txt ]; then pip install -r requirements.txt; else pip install requests beautifulsoup4 unidecode; fi
+        if [ -f requirements.txt ]; then pip install -r requirements.txt; else pip install requests beautifulsoup4 unidecode; fi
         playwright install --with-deps chromium
-    
-    - name: 📰 Scrape → JSON
-      run: |
-         python trends_tags/trends_scraper.py
-         python -m scraping.scraper_cron_lv1
-         python trends_tags/analyze_news_tags.py
-         python -m scraping.scraper_cron_lv2
-         python trends_tags/analyze_news_tags.py
-         python trends_tags/trends_scraper.py
 
+    - name: 📰 Scrape → JSON (sin lógica de tags)
+      run: python -m scraping.scraper_cron
+
+    - name: Tags → JSON enriquecido (etapa independiente sobre JSON scrapeado)
+      run: python -m tags
 
     - name: Commit JSON
       uses: stefanzweifel/git-auto-commit-action@v5

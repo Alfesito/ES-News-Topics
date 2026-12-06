@@ -3,7 +3,7 @@ name: 🌐 Trends ES Update
 on:
   workflow_dispatch:       # Botón manual
 
-# ← AÑADIDO: Prevenir ejecuciones paralelas
+# Prevenir ejecuciones paralelas
 concurrency:
   group: trends-update
   cancel-in-progress: false
@@ -16,13 +16,13 @@ jobs:
       uses: actions/checkout@v5
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
-        fetch-depth: 0  # ← AÑADIDO: necesario para rebase
-    
+        fetch-depth: 0  # necesario para rebase
+
     - name: Setup Python
       uses: actions/setup-python@v6
       with:
         python-version: '3.11'
-    
+
     - name: Install deps
       run: |
         pip install playwright requests
@@ -30,10 +30,10 @@ jobs:
 
     - name: Create output directory
       run: mkdir -p tags_json
-    
-     - name: Scrape Trends → JSON
-       run: python trends_tags/trends_scraper.py
-    
+
+    - name: Scrape Trends → JSON
+      run: python trends_tags/trends_scraper.py
+
     - name: Commit JSON
       uses: stefanzweifel/git-auto-commit-action@v5
       with:
@@ -41,7 +41,6 @@ jobs:
         commit_message: "Update trends"
         commit_user_name: github-actions[bot]
         commit_user_email: 41898282+github-actions[bot]@users.noreply.github.com
-        # ← CAMBIOS IMPORTANTES
-        skip_fetch: false  # ← CAMBIADO de true a false
-        pull_options: '--rebase --autostash'  # ← AÑADIDO
-        push_options: '--force-with-lease'  # ← AÑADIDO: push seguro
+        skip_fetch: false
+        pull_options: '--rebase --autostash'
+        push_options: '--force-with-lease'

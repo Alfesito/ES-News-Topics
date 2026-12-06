@@ -1,5 +1,4 @@
 from scraping.Scraper.Base_Scraper import NewsScraperBase
-from .TagEnricher import TagEnricher
 from urllib.parse import urljoin
 import re
 
@@ -7,8 +6,6 @@ import re
 class VeinteMinutosScraper(NewsScraperBase):
     def __init__(self):
         super().__init__('20minutos.es')
-        # Inicializar el enriquecedor de tags
-        self.tag_enricher = TagEnricher()
 
     def _scrape_list_articles(self, soup, base_url):
         results = []
@@ -95,11 +92,11 @@ class VeinteMinutosScraper(NewsScraperBase):
         tags = []
         tag_container = soup.select_one('.tags, ul.tags, .etiquetas')
         if tag_container:
-            tags = [self.text.cleantext(a).lower() for a in tag_container.find_all('a')]
+            tags = [a.get_text(' ', strip=True) for a in tag_container.find_all('a')]
             tags = [t for t in tags if t.strip()]  # Filtrar vacíos
         else:
             meta_tags = soup.find_all('meta', attrs={'property': 'article:tag'})
-            tags = [self.text.cleantext(t).lower() for t in meta_tags if t.get('content')]
+            tags = [t.get('content', '').strip() for t in meta_tags if t.get('content')]
             tags = [t for t in tags if t.strip()]  # Filtrar vacíos
 
         # BODY: 20minutos suele usar .article__body o .entry-content
@@ -124,8 +121,7 @@ class VeinteMinutosScraper(NewsScraperBase):
             body_parts.append(t)
         body = ' '.join(body_parts)[:6000]
 
-        # ENRIQUECER TAGS con TagEnricher
-        enriched_tags = self.tag_enricher.enrich_tags(tags, title, subtitle, body)
+        # Los tags explícitos se entregan sin enriquecer; la etapa `tags` los procesa.
 
         # IMAGE
         image = self.image.extract_image(soup, [
@@ -165,7 +161,7 @@ class VeinteMinutosScraper(NewsScraperBase):
             'title': title,
             'subtitle': subtitle,
             'author': author,
-            'tags': enriched_tags,  # Usar los tags enriquecidos
+            'tags': tags,
             'body': body,
             'image': image
         }

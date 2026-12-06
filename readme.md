@@ -57,5 +57,4 @@ El modelo de artículo se construye en `scraping/Utils/Article_Utils.py`. En gen
 
 ## Más contexto
 
-- [`PROXIMOS_PASOS.md`](PROXIMOS_PASOS.md): prioridades recomendadas para este recolector y el frontend.
 - [`elpanorama/AGENTS.md`](../elpanorama/AGENTS.md): instrucciones del frontend (si ambos repos están en carpetas hermanas).

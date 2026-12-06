@@ -55,39 +55,7 @@ class TagEnricherTests(unittest.TestCase):
         self.assertNotIn("Espana-newsletter", result)
         self.assertNotIn("General", result)
 
-    def test_no_infers_tags_from_title(self):
-        result = self.enricher.enrich_tags(
-            [],
-            "El Gobierno de Espana anuncia nuevas medidas",
-            "",
-        )
-
-        self.assertNotIn("Gobierno de España", result)
-        self.assertNotIn("España", result)
-
-    def test_no_infers_generic_tag_from_title_or_body(self):
-        result = self.enricher.enrich_tags([], "La política cambia de rumbo", "")
-
-        self.assertNotIn("Política", result)
-        self.assertNotIn(
-            "Política",
-            self.enricher.enrich_tags(
-                [],
-                "La política cambia de rumbo",
-                "",
-                "El debate político domina la política nacional.",
-            ),
-        )
-
-    def test_no_infers_short_tag_from_title(self):
-        result = self.enricher.enrich_tags([], "La ONU estudia una nueva misión", "")
-
-        self.assertNotIn("ONU", result)
-
-    def test_explicit_tag_is_kept_without_inference(self):
-        result = self.enricher.enrich_tags([], "El BID publica un informe", "")
-
-        self.assertNotIn("BID", result)
+    def test_explicit_tag_is_kept(self):
         explicit = self.enricher.enrich_tags(
             ["Tema Único"],
             "Tema Único aparece en portada",

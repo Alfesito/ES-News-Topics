@@ -11,20 +11,21 @@ Esta skill debe cargarse antes de modificar la asignación de tags, el
 enriquecimiento de artículos o el análisis de relaciones entre tags.
 
 El flujo de noticias está en este repositorio. Los scrapers de
-`scraping/Newspapers/api_*.py` extraen tags del medio y deben llamar a
-`TagEnricher.enrich_tags(tags, title, subtitle, body)`. El resultado debe ser
-una lista de strings compatible con `scraping/Utils/Article_Utils.py` y con los lectores
-de `elpanorama`.
+`scraping/Newspapers/api_*.py` extraen los tags explícitos del medio y llaman a
+`TagEnricher.enrich_tags(tags, title, subtitle, body)` por compatibilidad con
+la firma histórica. El resultado debe ser una lista de strings compatible con
+`scraping/Utils/Article_Utils.py` y con los lectores de `elpanorama`.
 
-## Fuente de verdad del enriquecimiento
+## Fuente de verdad de la normalización
 
 - La implementación está en `scraping/Newspapers/TagEnricher.py`.
-- `tags_json/tag_relations.json` se genera con `analyze_news_tags.py`.
-- Las relaciones de `tag_relations.json` son coapariciones, no sinónimos.
-- Por eso las relaciones sirven para construir candidatos frecuentes, pero no
-  deben convertir automáticamente todos los tags relacionados en candidatos.
-- El enriquecedor prioriza el fichero local y solo usa la URL remota como
-  fallback. No se debe depender de una descarga de red en las pruebas.
+- `tags_json/tag_relations.json` se genera con `analyze_news_tags.py` y se usa
+  para tendencias y análisis históricos.
+- Las relaciones de `tag_relations.json` son coapariciones, no sinónimos, y no
+  autorizan por sí solas a asignar un tag.
+- En el MVP de scraping, `TagEnricher.enrich_tags` solo normaliza y filtra los
+  tags explícitos. No consulta relaciones ni infiere etiquetas nuevas.
+- Las pruebas no deben depender de una descarga de red.
 
 ## Contrato de normalización
 
@@ -36,39 +37,32 @@ de `elpanorama`.
 5. Se descartan tags de poco valor editorial, como newsletters, tags
    destacados, suscripciones, números aislados y placeholders como
    `General` o `Noticias`.
-6. Los tags explícitos del periódico tienen prioridad, incluso si no aparecen
-   en el catálogo inferible; no obstante, se limpian y deduplican.
+6. Los tags explícitos del periódico se conservan aunque no aparezcan en el
+   catálogo histórico; se limpian y deduplican.
+7. Si una noticia no trae tags, se conserva con una lista vacía.
 
-## Inferencia textual
+## Límites del MVP
 
-- El catálogo inferible solo usa tags con frecuencia mínima 2 cuando el JSON
-  proporciona estadísticas.
-- Se buscan frases completas por tokens; no se usan subcadenas parciales.
-- Una frase larga oculta la coincidencia de su subfrase cuando ambas aparecen
-  en el mismo texto. Por ejemplo, `Gobierno de España` prevalece sobre
-  `España`.
-- El título aporta la evidencia más fuerte; subtítulo y cuerpo aportan
-  evidencia adicional.
-- Los tags genéricos (`Política`, `España`, `Internacional`, etc.) requieren
-  evidencia en al menos dos campos.
-- Las abreviaturas de tres caracteres o menos requieren más de un campo,
-  salvo las abreviaturas explícitamente permitidas como `ONU`, `IA`, `PP`,
-  `PSOE`, `UE` y `OTAN`.
-- Los tags inferidos están limitados para evitar que una noticia reciba todo
-  el catálogo.
+- No se infieren etiquetas a partir del título, subtítulo, cuerpo ni del
+  catálogo de relaciones.
+- Los cambios en el texto de una noticia no añaden tags por sí mismos.
+- La infraestructura histórica de inferencia no forma parte del contrato del
+  MVP y no debe ampliarse sin una especificación aprobada.
+- Los tags no determinan la identidad ni el versionado de una noticia; solo el
+  cuerpo y el subtítulo lo hacen.
 
 ## Integración de periódicos
 
 Todos los scrapers de `scraping/Newspapers/api_*.py` deben:
 
 1. Extraer sus tags originales.
-2. Construir título, subtítulo y cuerpo antes de enriquecer.
+2. Construir título, subtítulo y cuerpo antes de normalizar.
 3. Llamar a `self.tag_enricher.enrich_tags(tags, title, subtitle, body)`.
-4. Devolver `enriched_tags` en el campo `tags`.
+4. Devolver el resultado en el campo `tags`.
 
-No se debe dejar ningún scraper con una firma de tres argumentos ni devolver
-los tags sin enriquecer. La prueba AST de
-`tests/test_tag_enricher.py` verifica este contrato.
+No se debe dejar ningún scraper con una firma de tres argumentos. La prueba AST
+de `tests/test_tag_enricher.py` verifica este contrato. El cuerpo se pasa por
+compatibilidad, pero el MVP no lo usa para inferir etiquetas.
 
 ## Pruebas y validación
 
@@ -79,8 +73,9 @@ python3 -m unittest discover -s tests -v
 ```
 
 Las pruebas deben ser deterministas y no hacer scraping ni llamadas HTTP.
-Para probar vocabularios pequeños se debe usar un `tag_relations.json`
-temporal mediante `relations_path`.
+Las pruebas de normalización del MVP no necesitan catálogo; si se conserva
+`relations_path` en una prueba, debe apuntar a un fichero temporal y no a la
+red.
 
 No ejecutar una recolección completa para validar cambios: puede sobrescribir
 los JSON versionados. Primero ejecutar las pruebas unitarias, revisar casos

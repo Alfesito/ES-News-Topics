@@ -1,0 +1,34 @@
+{
+  "completada": [
+    {
+      "title": "Noticia válida",
+      "subtitle": "Subtítulo válido",
+      "url": "https://ejemplo.test/valida",
+      "author": "Autor",
+      "body": "Contenido válido",
+      "tags": ["España"]
+    }
+  ],
+  "invalida": [
+    {
+      "title": "",
+      "subtitle": "Subtítulo",
+      "url": "https://ejemplo.test/invalida",
+      "author": "Autor",
+      "body": "Contenido"
+    }
+  ],
+  "vacia": [],
+  "parcial": {
+    "validas": [
+      {
+        "title": "Resultado parcial",
+        "subtitle": "Subtítulo",
+        "url": "https://ejemplo.test/parcial",
+        "author": "Autor",
+        "body": "Contenido"
+      }
+    ],
+    "error": "La segunda respuesta no está disponible"
+  }
+}

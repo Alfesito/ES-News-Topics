@@ -55,96 +55,46 @@ class TagEnricherTests(unittest.TestCase):
         self.assertNotIn("Espana-newsletter", result)
         self.assertNotIn("General", result)
 
-    def test_infers_longest_phrase_and_not_its_subphrase(self):
+    def test_no_infers_tags_from_title(self):
         result = self.enricher.enrich_tags(
             [],
             "El Gobierno de Espana anuncia nuevas medidas",
             "",
         )
 
-        self.assertIn("Gobierno de España", result)
+        self.assertNotIn("Gobierno de España", result)
         self.assertNotIn("España", result)
 
-    def test_does_not_infer_generic_tag_from_one_title_match(self):
+    def test_no_infers_generic_tag_from_title_or_body(self):
         result = self.enricher.enrich_tags([], "La política cambia de rumbo", "")
 
         self.assertNotIn("Política", result)
-
-    def test_generic_tag_needs_evidence_in_two_fields(self):
-        result = self.enricher.enrich_tags(
-            [],
-            "La política cambia de rumbo",
-            "",
-            "El debate político domina la política nacional.",
-        )
-
-        self.assertIn("Política", result)
-
-    def test_body_can_infer_repeated_specific_tag(self):
-        result = self.enricher.enrich_tags(
-            [],
-            "Nuevas medidas anunciadas",
-            "",
-            (
-                "La situación en Rusia preocupa a los aliados. "
-                "Rusia ha respondido al anuncio. "
-                "El Gobierno mantiene contactos con Rusia."
+        self.assertNotIn(
+            "Política",
+            self.enricher.enrich_tags(
+                [],
+                "La política cambia de rumbo",
+                "",
+                "El debate político domina la política nacional.",
             ),
         )
 
-        self.assertIn("Rusia", result)
-
-    def test_allowlisted_short_tag_can_be_inferred_from_title(self):
+    def test_no_infers_short_tag_from_title(self):
         result = self.enricher.enrich_tags([], "La ONU estudia una nueva misión", "")
 
-        self.assertIn("ONU", result)
+        self.assertNotIn("ONU", result)
 
-    def test_ambiguous_short_tag_needs_more_than_one_field(self):
+    def test_explicit_tag_is_kept_without_inference(self):
         result = self.enricher.enrich_tags([], "El BID publica un informe", "")
 
         self.assertNotIn("BID", result)
-
-    def test_singleton_catalog_tag_is_not_inferred_but_explicit_tag_is_kept(self):
-        inferred = self.enricher.enrich_tags([], "Tema Único aparece en portada", "")
         explicit = self.enricher.enrich_tags(
             ["Tema Único"],
             "Tema Único aparece en portada",
             "",
         )
 
-        self.assertNotIn("Tema Único", inferred)
         self.assertIn("Tema Único", explicit)
-
-    def test_inferred_tags_are_bounded(self):
-        tags = [
-            "Gobierno de España",
-            "Pedro Sánchez",
-            "ONU",
-            "IA",
-            "Rusia",
-            "Política",
-            "España",
-            "BID",
-            "Tema Uno",
-            "Tema Dos",
-        ]
-        self.enricher.tag_catalog.update(
-            {
-                "tema uno": "Tema Uno",
-                "tema dos": "Tema Dos",
-            }
-        )
-        self.enricher.candidates_by_first_token["tema"].extend(
-            [
-                (("tema", "uno"), "tema uno"),
-                (("tema", "dos"), "tema dos"),
-            ]
-        )
-        title = " ".join(tags)
-
-        result = self.enricher.enrich_tags([], title, "")
-
-        self.assertLessEqual(len(result), self.enricher.MAX_INFERRED_TAGS)
 
 
 class NewspaperTagIntegrationTests(unittest.TestCase):

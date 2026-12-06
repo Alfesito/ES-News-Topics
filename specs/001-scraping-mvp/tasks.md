@@ -11,7 +11,7 @@ tarea.
   - Hecho cuando: existe una referencia de los campos, tipos, valores por
     defecto y metadatos que no pueden cambiar.
 
-- [ ] **T002 — Preparar fixtures de artículos válidos** (≤ 1 h)
+- [x] **T002 — Preparar fixtures de artículos válidos** (≤ 1 h)
   - RF: RF-2, RF-3, RF-4, RF-8.
   - Hecho cuando: hay fixtures locales con una noticia completa, una noticia
     con campos opcionales ausentes y dos versiones de la misma URL.
@@ -120,7 +120,7 @@ tarea.
   - Hecho cuando: una noticia válida con un campo opcional ausente se conserva
     sin cambiar tipos ni nombres del contrato.
 
-- [ ] **T023 — Normalizar etiquetas explícitas** (≤ 1 h)
+- [x] **T023 — Normalizar etiquetas explícitas** (≤ 1 h)
   - RF: RF-4.
   - Hecho cuando: etiquetas con diferencias de mayúsculas, tildes, espacios o
     formato quedan unificadas y sin duplicados.

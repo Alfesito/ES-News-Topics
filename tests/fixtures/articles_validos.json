@@ -1,0 +1,51 @@
+{
+  "completa": {
+    "id": "abc123",
+    "newspaper": "El País",
+    "date": "2026-12-06T10:00:00Z",
+    "tags": ["Política", "España"],
+    "title": "Título de prueba",
+    "subtitle": "Subtítulo de prueba",
+    "url": "https://ejemplo.test/noticia/1#fragmento",
+    "author": "Autora de prueba",
+    "image": {"url": "https://ejemplo.test/imagen.jpg", "credits": "Medio"},
+    "body": "Cuerpo completo de prueba.",
+    "hash": "hash-existente",
+    "scraped_at": "2026-12-06T10:00:01Z"
+  },
+  "sin_opcionales": {
+    "title": "Título mínimo",
+    "subtitle": "Subtítulo mínimo",
+    "url": "https://ejemplo.test/noticia/2",
+    "author": "Autor mínimo",
+    "body": "Cuerpo mínimo"
+  },
+  "version_anterior": {
+    "id": "version1",
+    "newspaper": "El País",
+    "date": "2026-12-05T10:00:00Z",
+    "tags": ["Política"],
+    "title": "Título anterior",
+    "subtitle": "Subtítulo anterior",
+    "url": "https://ejemplo.test/noticia/3",
+    "author": "Autora",
+    "image": {"url": "", "credits": ""},
+    "body": "Cuerpo anterior",
+    "hash": "hash-anterior",
+    "scraped_at": "2026-12-05T10:00:01Z"
+  },
+  "version_nueva": {
+    "id": "version1",
+    "newspaper": "El País",
+    "date": "2026-12-06T10:00:00Z",
+    "tags": ["Política"],
+    "title": "Título actualizado",
+    "subtitle": "Subtítulo actualizado",
+    "url": "https://ejemplo.test/noticia/3",
+    "author": "Autora",
+    "image": {"url": "", "credits": ""},
+    "body": "Cuerpo actualizado",
+    "hash": "hash-nuevo",
+    "scraped_at": "2026-12-06T10:00:01Z"
+  }
+}

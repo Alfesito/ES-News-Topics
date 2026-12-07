@@ -79,17 +79,30 @@ class ElEspanolScraper(NewsScraperBase):
             meta_tags = soup.find_all('meta', attrs={'property': 'article:tag'})
             tags = [t.get('content', '') for t in meta_tags if t.get('content')]
 
-        # BODY: buscar contenedores comunes y párrafos
-        body_container = (soup.find('div', class_=re.compile(r'(article-body|contenido|cuerpo|article-content|article__body)')) or
-                          soup.find('article') or soup.find('main'))
-        paragraphs = []
+        # BODY: preferir el contenedor real del artículo sobre navegación y publicidad.
+        body_container = (
+            soup.select_one('.article-body__content')
+            or soup.select_one('.article-body__container')
+            or soup.find('div', class_=re.compile(r'(article-body|contenido|cuerpo|article-content|article__body)'))
+            or soup.find('article')
+            or soup.find('main')
+        )
         if body_container:
-            paragraphs = body_container.find_all('p')[:30]
+            paragraphs = body_container.find_all('p')
         else:
             paragraphs = soup.find_all('p')[:30]
 
         body_parts = []
         for p in paragraphs:
+            if p.find_parent(class_='article-media'):
+                continue
+            if p.find_parent(class_='article-media__caption'):
+                continue
+            if p.find_parent(class_='container--widgets'):
+                continue
+            if p.find_parent('figure'):
+                continue
+
             t = self.text.cleantext(p)
             if not t:
                 continue
@@ -103,39 +116,58 @@ class ElEspanolScraper(NewsScraperBase):
 
         # Las etiquetas originales se entregan sin procesar.
 
-        # IMAGE: usar helper y completar créditos desde figcaption o alt
+        # IMAGE: imagen principal de El Español, sin confundirla con fotos de autor.
         image = self.image.extract_image(soup, [
-            'figure img[src]', 'img[src].foto, img[src].imagen', 'meta[property="og:image"]'
+            '.article-media img',
+            '.article-media picture source',
+            'img[src].foto, img[src].imagen',
+            'meta[property="og:image"]',
+            'meta[name="twitter:image"]',
         ])
 
         if not image.get('credits'):
             caption_text = ''
             caption_author = ''
-            fig = soup.find('figure')
-            figcap = None
+            caption_provider = ''
+            fig = soup.select_one('.article-media')
+
             if fig:
-                figcap = fig.find('figcaption') or fig.find_next_sibling('figcaption')
-            if not figcap:
-                figcap = soup.select_one('figcaption')
+                if fig.select_one('img, picture'):
+                    description = fig.select_one('.article-media__caption-description')
+                    author = fig.select_one('.article-media__caption-author')
+                    provider = fig.select_one('.article-media__caption-provider')
+                    caption_text = self.text.cleantext(description) if description else ''
+                    caption_author = self.text.cleantext(author) if author else ''
+                    caption_provider = self.text.cleantext(provider) if provider else ''
 
-            if figcap:
-                txt = figcap.get_text(separator=' ').strip()
-                if '—' in txt:
-                    parts = [p.strip() for p in txt.split('—', 1)]
-                    caption_text = parts[0]
-                    caption_author = parts[1] if len(parts) > 1 else ''
-                else:
-                    caption_text = txt
-                    sp = figcap.select_one('.autor, .author')
-                    if sp:
-                        caption_author = self.text.cleantext(sp)
+            if not fig:
+                fig = soup.select_one('figure:not(.art__media--author)')
+                figcap = None
+                if fig:
+                    figcap = fig.find('figcaption') or fig.find_next_sibling('figcaption')
+                if not figcap:
+                    figcap = soup.select_one('figure:not(.art__media--author) figcaption')
 
-            if not caption_text:
-                img_elem = soup.select_one('figure img') or soup.select_one('img')
+                if figcap:
+                    txt = figcap.get_text(separator=' ').strip()
+                    if '—' in txt:
+                        parts = [p.strip() for p in txt.split('—', 1)]
+                        caption_text = parts[0]
+                        caption_author = parts[1] if len(parts) > 1 else ''
+                    else:
+                        caption_text = txt
+                        sp = figcap.select_one('.autor, .author')
+                        if sp:
+                            caption_author = self.text.cleantext(sp)
+
+            if not any((caption_text, caption_author, caption_provider)) and fig:
+                img_elem = fig.select_one('img')
                 if img_elem:
                     caption_text = (img_elem.get('alt') or '').strip()
 
-            image['credits'] = self.image.format_credits(caption_text, caption_author)
+            image['credits'] = self.image.format_credits(
+                caption_text, caption_author, caption_provider
+            )
 
         return {
             'title': title,

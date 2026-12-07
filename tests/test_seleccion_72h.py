@@ -14,17 +14,39 @@ def articulo(identificador: str, scraped_at: datetime) -> dict:
         "date": scraped_at.isoformat(),
         "tags": [],
         "title": f"Título {identificador}",
-        "subtitle": "",
+        "subtitle": "Subtítulo",
         "url": f"https://ejemplo.test/{identificador}",
         "author": "Autora",
         "image": {"url": "", "credits": ""},
-        "body": "",
+        "body": "Cuerpo completo de la noticia.",
         "scraped_at": scraped_at.isoformat(),
         "hash": identificador,
     }
 
 
 class Seleccion72HorasTests(unittest.TestCase):
+    def test_no_excluye_noticias_recolectadas_despues_de_iniciar_ejecucion(self):
+        class FuenteConNoticiaNueva:
+            def scrape_list_page(self, url):
+                return [articulo("nueva", datetime.now(timezone.utc))]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            salida = Path(tmp)
+            (salida / "noticias_completas.json").write_text("[]", encoding="utf-8")
+
+            scrape_all(
+                scrapers={"Medio": FuenteConNoticiaNueva},
+                urls={"Medio": ["https://ejemplo.test"]},
+                news_json_dir=salida,
+                ahora=None,
+                sleep_seconds=0,
+            )
+
+            seleccion_72h = json.loads((salida / "noticias_24h.json").read_text(encoding="utf-8"))
+
+        ids = {noticia["id"] for noticia in seleccion_72h}
+        self.assertIn("nueva", ids)
+
     def test_seleccion_72h(self):
         ahora = datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc)
         historico = [

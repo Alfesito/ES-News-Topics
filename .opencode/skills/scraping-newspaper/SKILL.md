@@ -214,8 +214,9 @@ Cubrir:
 1. lista: al menos dos noticias, URLs correctas, no URLs relacionadas.
 2. artículo completo: `title`, `subtitle`, `body`, `author`, `date`, `tags`,
    `image`.
-3. artículo con campos opcionales ausentes: no romper; `tags=[]`, `subtitle=""`,
-   `body=""`, imagen compatible.
+3. artículo con campos opcionales ausentes: no romper; `tags=[]`, imagen
+   compatible. Si falta algún campo esencial (`url`, `title`, `subtitle`,
+   `body`, `author`) o `body` no es accesible, `scrape_all` no lo persiste.
 4. `tags` original conservado sin `.lower`, `.strip`, `.rstrip`, `unidecode`,
    normalización, filtrado, deduplicación, inferencia, traducción.
 5. tildes y tipografía española: `áéíóú`, `ñ`, `ü`, `¿¡`, `«»`, `“”`, `‘’`,

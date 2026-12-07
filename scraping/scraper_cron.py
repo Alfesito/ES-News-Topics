@@ -131,6 +131,93 @@ def load_article_history(path: Path) -> list[dict[str, Any]]:
     return [article for article in articles if isinstance(article, dict)]
 
 
+def _a_utc(valor: datetime) -> datetime:
+    """Convierte una fecha a UTC, tratando las fechas sin zona como UTC."""
+    if valor.tzinfo is None:
+        valor = valor.replace(tzinfo=timezone.utc)
+    return valor.astimezone(timezone.utc)
+
+
+CAMPOS_ESENCIALES = ("url", "title", "subtitle", "body", "author")
+
+FRASES_ACCESO_RESTRINGIDO = (
+    "suscríbete para leer",
+    "suscribete para leer",
+    "suscríbete para leer el artículo",
+    "suscribete para leer el artículo",
+    "suscríbete para ver",
+    "suscribete para ver",
+    "suscribirse para acceder",
+    "suscribirse para leer",
+    "suscripción para leer",
+    "suscripcion para leer",
+    "para leer esta noticia, suscríbete",
+    "para leer esta noticia, suscribete",
+    "para leer el artículo completo",
+    "para ver el resto de la noticia",
+    "para seguir leyendo",
+    "para seguir leyendo, suscríbete",
+    "para seguir leyendo, suscribete",
+    "solo para suscriptores",
+    "sólo para suscriptores",
+    "contenido exclusivo para suscriptores",
+    "este contenido es exclusivo para suscriptores",
+    "este artículo es para suscriptores",
+    "este artículo es exclusivo para suscriptores",
+    "contenido exclusivo. suscríbete",
+    "contenido exclusivo. suscribete",
+    "estamos trabajando en la ampliación de esta información",
+)
+
+MARCADORES_SIN_CONTENIDO = {
+    "",
+    "none",
+    "null",
+    "n/a",
+    "nan",
+    "no disponible",
+    "contenido no disponible",
+    "sin contenido",
+    "síguenos",
+    "para suscriptores",
+    "solo para suscriptores",
+    "sólo para suscriptores",
+    "suscríbete para leer",
+    "suscribete para leer",
+    "suscríbete para leer el artículo",
+    "suscribete para leer el artículo",
+    "para leer esta noticia, suscríbete",
+    "para leer esta noticia, suscribete",
+    "para seguir leyendo",
+    "contenido exclusivo para suscriptores",
+    "este contenido es exclusivo para suscriptores",
+}
+
+
+def _tiene_contenido(valor: Any) -> bool:
+    return isinstance(valor, str) and bool(valor.strip())
+
+
+def _noticia_valida(articulo: Any) -> bool:
+    """Comprueba los campos esenciales sin alterar la noticia conservada."""
+    if not isinstance(articulo, dict):
+        return False
+    if not all(_tiene_contenido(articulo.get(campo)) for campo in CAMPOS_ESENCIALES):
+        return False
+
+    cuerpo_normalizado = " ".join(articulo["body"].split()).strip().casefold()
+    if cuerpo_normalizado in MARCADORES_SIN_CONTENIDO:
+        return False
+    if any(frase in cuerpo_normalizado for frase in FRASES_ACCESO_RESTRINGIDO):
+        return False
+
+    titulo = articulo["title"].strip().casefold()
+    if cuerpo_normalizado == titulo:
+        return False
+
+    return True
+
+
 def _scrape_scrapers(
     scrapers: dict[str, type],
     urls_base: dict[str, list[str]],
@@ -199,7 +286,8 @@ def scrape_all(
     """Scrapea, persiste noticias base y devuelve histórico reciente."""
     output_dir = news_json_dir or NEWS_JSON_DIR
     output_dir.mkdir(parents=True, exist_ok=True)
-    ahora = ahora or datetime.now(timezone.utc)
+    ahora_proporcionado = ahora
+    ahora = _a_utc(ahora or datetime.now(timezone.utc))
 
     if scrapers is None:
         scrapers = SCRAPERS
@@ -208,11 +296,15 @@ def scrape_all(
         base_urls = {}
 
     print("🚀 INICIO SCRAPING (unificado, solo extracción)")
-    all_articles = _scrape_scrapers(scrapers, base_urls, urls, sleep_seconds)
-    print(f"\n📊 BRUTO: {len(all_articles)} artículos")
+    articulos_extraidos = _scrape_scrapers(scrapers, base_urls, urls, sleep_seconds)
+    all_articles = [art for art in articulos_extraidos if _noticia_valida(art)]
+    print(f"\n📊 BRUTO: {len(articulos_extraidos)} artículos")
+    print(f"⚠️ Descartadas por no ser válidas: {len(articulos_extraidos) - len(all_articles)}")
 
-    old_articles = load_article_history(output_dir / "noticias_completas.json")
+    historico_anterior = load_article_history(output_dir / "noticias_completas.json")
+    old_articles = [art for art in historico_anterior if _noticia_valida(art)]
     print(f"📂 Histórico: {len(old_articles)} artículos")
+    print(f"⚠️ Histórico inválido descartado: {len(historico_anterior) - len(old_articles)}")
 
     old_hashes = {art.get("hash") for art in old_articles}
     new_articles = [art for art in all_articles if art["hash"] not in old_hashes]
@@ -240,18 +332,16 @@ def scrape_all(
     with (output_dir / "noticias_completas.json").open("w", encoding="utf-8") as file:
         json.dump(recent_articles, file, ensure_ascii=False, indent=2)
 
-    cutoff_72h = ahora - timedelta(hours=72)
+    ahora_seleccion = _a_utc(
+        ahora_proporcionado or datetime.now(timezone.utc)
+    )
+    cutoff_72h = ahora_seleccion - timedelta(hours=72)
     articles_72h: list[dict[str, Any]] = []
     for art in recent_articles:
         try:
             art_date = datetime.fromisoformat(str(art["scraped_at"]).replace("Z", "+00:00"))
-            if art_date.tzinfo is None:
-                art_date = art_date.replace(tzinfo=timezone.utc)
-            art_date = art_date.astimezone(timezone.utc)
-            if (
-                art_date >= cutoff_72h.astimezone(timezone.utc)
-                and art_date <= ahora.astimezone(timezone.utc)
-            ):
+            art_date = _a_utc(art_date)
+            if art_date >= cutoff_72h and art_date <= ahora_seleccion:
                 articles_72h.append(art)
         except Exception:
             continue

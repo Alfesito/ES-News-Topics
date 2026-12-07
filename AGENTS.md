@@ -48,8 +48,8 @@ specs/          especificaciones del producto
 - `scraping/Utils/`: fechas, texto, imágenes, IDs y artículos.
 - `scraping/scraper_cron.py`: único orquestador de scraping; solo extrae
   información de las webs y persiste noticias base.
-- Para el MVP definido en `specs/001-scraping-mvp/spec.md`, ABC queda fuera de
-  alcance y su corrección se considera trabajo futuro.
+- Para el MVP definido en `specs/001-scraping-mvp/spec.md`, ABC forma parte de
+  las diez fuentes incluidas.
 
 El orquestador escribe `news_json/noticias_completas.json` y
 `news_json/noticias_24h.json`. No lo ejecutes durante una validación normal.

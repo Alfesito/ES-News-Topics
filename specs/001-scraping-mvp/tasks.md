@@ -21,9 +21,9 @@ tarea.
   - Hecho cuando: existen respuestas controladas para éxito, respuesta vacía,
     respuesta inválida, fallo parcial y fallo completo.
 
-- [ ] **T004 — Definir el registro de fuentes del MVP** (≤ 1 h)
+- [x] **T004 — Definir el registro de fuentes del MVP** (≤ 1 h)
   - RF: RF-1, RF-11.
-  - Hecho cuando: las nueve fuentes del MVP están identificadas y ABC no puede
+  - Hecho cuando: las diez fuentes del MVP están identificadas y ABC puede
     ejecutarse como fuente activa.
 
 - [ ] **T005 — Definir estados y resultado de una fuente** (≤ 1 h)
@@ -101,7 +101,7 @@ tarea.
 - [ ] **T019 — Crear el coordinador de ejecución por fuente** (≤ 1 h)
   - RF: RF-1, RF-5, RF-6, RF-11.
   - Hecho cuando: un fallo de una fuente no evita que se procesen las otras
-    ocho y se conservan los resultados válidos obtenidos antes del fallo.
+    nueve y se conservan los resultados válidos obtenidos antes del fallo.
 
 ## 3. Validación y normalización
 
@@ -201,7 +201,7 @@ tarea.
 
 - [ ] **T038 — Definir el comando de ejecución completa** (≤ 1 h)
   - RF: RF-1, RF-5, RF-6, RF-7, RF-9, RF-10, RF-11.
-  - Hecho cuando: `scraping ejecutar` procesa las nueve fuentes y emite el
+  - Hecho cuando: `scraping ejecutar` procesa las diez fuentes y emite el
     resumen final.
 
 - [ ] **T039 — Definir ejecución de una fuente** (≤ 1 h)
@@ -211,7 +211,7 @@ tarea.
 
 - [ ] **T040 — Añadir listado de fuentes y ayuda** (≤ 1 h)
   - RF: RF-1, RF-11.
-  - Hecho cuando: `scraping fuentes` lista las nueve fuentes y `scraping ayuda`
+  - Hecho cuando: `scraping fuentes` lista las diez fuentes y `scraping ayuda`
     explica comandos, opciones y códigos sin modificar datos.
 
 - [ ] **T041 — Aplicar códigos de salida** (≤ 1 h)
@@ -228,7 +228,7 @@ tarea.
 
 - [ ] **T043 — Probar extracción y aislamiento de fuentes** (≤ 1 h)
   - RF: RF-1, RF-5, RF-6.
-  - Hecho cuando: las pruebas cubren nueve fuentes, paginación, fuente vacía,
+  - Hecho cuando: las pruebas cubren diez fuentes, paginación, fuente vacía,
     fallo parcial, fallo completo y continuidad de las demás.
 
 - [ ] **T044 — Probar validación y contrato de artículos** (≤ 1 h)
@@ -273,6 +273,34 @@ tarea.
 
 - [ ] **T052 — Validar documentación y límites del MVP** (≤ 1 h)
   - RF: RF-1 a RF-12.
-  - Hecho cuando: la documentación coincide con spec y plan, ABC sigue fuera
+  - Hecho cuando: la documentación coincide con spec y plan, ABC forma parte
     del MVP, no se han añadido dependencias innecesarias y `git diff --check`
     no muestra errores.
+
+- [x] **T053 — Validar adaptador ABC** (≤ 1 h)
+  - RF: RF-1, RF-2, RF-4.
+  - Hecho cuando: `test_abc_extrae_noticias`, `test_abc_conserva_etiquetas_originales`
+    y el adaptador incluido en `test_los_diez_adaptadores_extraen_dos_noticias_de_la_lista`
+    pasan con fixture local; se detecta la estructura `article`, `h2`, `.v-a-s-t`,
+    `.v-d-p`, `.v-op`, `article:tag`, imagen vigente y `article:tag` sin
+    filtrar ni normalizar etiquetas.
+  - Implementación: `scraping/Newspapers/api_abc.py`; `ABC` permanece registrado
+    en `scraping/scraper_cron.py`.
+
+- [x] **T054 — Conservar tildes y tipografía española** (≤ 1 h)
+  - RF: RF-3, RF-4.
+  - Hecho cuando: `test_conserva_tildes_y_tipografia_espanola`,
+    `test_conserva_tildes_y_tipografia_espanola_en_noticias`,
+    `test_unicode_nfc_pero_no_ascii` pasan; no se usa `unidecode`; no se
+    convierte a ASCII; se conservan `á`, `é`, `í`, `ó`, `ú`, `ñ`, `ü`, `¿`, `¡`,
+    `«`, `»`, `“`, `”`, `‘`, `’`, `—`, `–`, `…`; `cleantext` solo recorta
+    bordes, colapsa espacios y aplica Unicode NFC; `unidecode==1.3.8` no está en
+    `requirements.txt`.
+
+- [x] **T055 — Conservar tags originales sin normalización** (≤ 1 h)
+  - RF: RF-4.
+  - Hecho cuando: `test_tags_se_conservan_tal_como_aparecen`,
+    `test_no_normaliza_etiquetas_en_ningun_scraper`, `test_abc_conserva_etiquetas_originales`
+    pasan; `tags` no se `.lower()`, `.casefold()`, `.strip()`, `.rstrip()`,
+    `.strip(...)`, `unidecode`, reemplaza, filtra, unifica, deduplica ni infiere;
+    `get_text(..., strip=...)` usa `strip=False` en extracción de etiquetas.

@@ -74,7 +74,7 @@ class ElPaisScraper(NewsScraperBase):
         tags = []
         archived_section = soup.find('section', {'data-dtm-region': 'articulo_archivado-en'})
         if archived_section:
-            tags = [li.get_text(' ', strip=True) for li in archived_section.find_all('li')]
+            tags = [li.get_text(' ', strip=False) for li in archived_section.find_all('li')]
         
         # BODY: div[data-dtm-region="articulo/cuerpo"] p[:15]
         body_paragraphs = []

@@ -27,6 +27,60 @@ class ScrapingContractTests(unittest.TestCase):
         self.assertEqual(noticia["tags"], etiquetas)
         self.assertTrue(all(isinstance(tag, str) for tag in noticia["tags"]))
 
+    def test_tags_se_conservan_tal_como_aparecen(self):
+        etiquetas = [
+            "Cómo",
+            "¿Qué?",
+            "¡Sí!",
+            "año",
+            "Año",
+            "  espacios iniciales y finales  ",
+            "«Cita»",
+            "“Tipografía”",
+            "niño",
+            "nino",
+            "puntuación...",
+            "A--B",
+            "A-B",
+            "A B",
+            "tag",
+            "Tag",
+            "tag",
+        ]
+
+        noticia = ArticleUtils.create_ordered_article(
+            "Medio",
+            "noticia-2",
+            "2026-12-07T10:00:00+00:00",
+            etiquetas,
+            "Título",
+            "Subtítulo",
+            "https://ejemplo.test/noticia-2",
+            "Autora",
+            {"url": "", "credits": ""},
+            "Cuerpo",
+        )
+
+        self.assertEqual(noticia["tags"], etiquetas)
+
+    def test_no_normaliza_etiquetas_en_ningun_scraper(self):
+        transformaciones_prohibidas = (
+            ".lower()",
+            ".casefold()",
+            ".rstrip(",
+            "unidecode(",
+        )
+        scraper_files = sorted((ROOT / "scraping" / "Newspapers").glob("api_*.py"))
+
+        for scraper_file in scraper_files:
+            source = scraper_file.read_text(encoding="utf-8")
+            with self.subTest(scraper=scraper_file.name):
+                for numero, linea in enumerate(source.splitlines(), start=1):
+                    if not any(palabra in linea.casefold() for palabra in ("tag", "etiqueta")):
+                        continue
+                    for transformacion in transformaciones_prohibidas:
+                        self.assertNotIn(transformacion, linea, f"{numero}: {linea}")
+
     def test_scrapers_only_transport_explicit_tags(self):
         scraper_files = sorted((ROOT / "scraping" / "Newspapers").glob("api_*.py"))
         self.assertTrue(scraper_files)

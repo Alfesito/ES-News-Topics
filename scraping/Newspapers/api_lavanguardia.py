@@ -78,14 +78,14 @@ class LaVanguardiaScraper(NewsScraperBase):
             # Buscar todos los enlaces con clase 'tag-name'
             tag_links = tags_container.find_all('a', class_='tag-name')
             for a in tag_links:
-                tag_text = a.get_text(' ', strip=True)
+                tag_text = a.get_text(' ', strip=False)
                 if tag_text:
                     tags.append(tag_text)
         
         # Fallback: meta tags
         if not tags:
             meta_tags = soup.find_all('meta', attrs={'property': 'article:tag'})
-            tags = [t.get('content', '').strip() for t in meta_tags if t.get('content')]
+            tags = [t.get('content', '') for t in meta_tags if t.get('content')]
 
         # BODY: buscar contenedores habituales y el bloque específico de La Vanguardia
         body_container = (soup.find('div', class_='article-modules') or

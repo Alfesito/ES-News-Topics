@@ -12,6 +12,13 @@ ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "tests" / "fixtures" / "newspapers"
 
 ADAPTADORES = {
+    "ABC": {
+        "modulo": "scraping.Newspapers.api_abc",
+        "clase": "ABCScraper",
+        "slug": "abc",
+        "url_lista": "https://www.abc.es/",
+        "newspaper": "abc.es",
+    },
     "El Diario": {
         "modulo": "scraping.Newspapers.api_eldiario",
         "clase": "ElDiarioScraper",
@@ -101,7 +108,7 @@ class NewspaperAdapterTests(unittest.TestCase):
         scraper.get_page = get_page
         return scraper, llamadas
 
-    def test_los_nueve_adaptadores_extraen_dos_noticias_de_la_lista(self):
+    def test_los_diez_adaptadores_extraen_dos_noticias_de_la_lista(self):
         for nombre, config in ADAPTADORES.items():
             with self.subTest(fuente=nombre):
                 scraper, llamadas = self._scraper_con_paginas(config)
@@ -122,7 +129,7 @@ class NewspaperAdapterTests(unittest.TestCase):
                     self.assertTrue(noticia["id"])
                     self.assertEqual(set(noticia["image"]), {"url", "credits"})
 
-    def test_los_nueve_adaptadores_extraen_los_detalles_del_articulo(self):
+    def test_los_diez_adaptadores_extraen_los_detalles_del_articulo(self):
         for nombre, config in ADAPTADORES.items():
             with self.subTest(fuente=nombre):
                 scraper, llamadas = self._scraper_con_paginas(config)

@@ -8,8 +8,9 @@ verificables.
 
 - Se reutilizarán los scrapers y utilidades existentes antes de crear módulos
   nuevos.
-- La lógica de extracción, validación, normalización, persistencia y
-  notificación será independiente de Streamlit.
+- La lógica de extracción, validación, normalización estructural, persistencia
+  y notificación será independiente de Streamlit. No se normalizarán letras,
+  tildes, `ñ`, tipografía española, puntuación editorial ni etiquetas a ASCII.
 - La ejecución será independiente por periódico y no se detendrá por un fallo
   aislado.
 - La persistencia conservará el contrato JSON actual y no introducirá una base
@@ -31,8 +32,10 @@ scraping. Cada adaptador será responsable únicamente de:
 - indicar si la extracción terminó, fue parcial o falló;
 - no decidir sobre el histórico global ni sobre los códigos de salida.
 
-La configuración del MVP incluirá nueve periódicos. ABC permanecerá fuera del
-registro activo hasta que su extracción sea corregida.
+La configuración del MVP incluirá diez periódicos. ABC forma parte del
+registro activo; su adaptador deberá detectar la estructura vigente, extraer
+todas las noticias accesibles y transportar sus etiquetas explícitas sin
+procesarlas.
 
 **Cubre:** RF-1, RF-2, RF-5 y RF-11.
 
@@ -69,6 +72,11 @@ Este módulo aplicará las reglas comunes:
 - valores compatibles para campos opcionales ausentes;
 - etiquetas explícitas conservadas sin normalización, filtrado ni duplicados
   eliminados;
+- contenido español conservado con tildes, `ñ`, `¿`, `¡`, `«`, `»`, comillas
+  tipográficas, guiones, puntos suspensivos y puntuación original; no se pasa
+  por `unidecode`, `.lower()`, conversión ASCII ni correcciones ortográficas;
+  `tags` tampoco se `.strip()`, `.rstrip()`, `.lower()`, `unidecode`, unifica,
+  filtra ni reemplaza;
 - ninguna inferencia de etiquetas en este MVP.
 
 Las reglas de una fuente no podrán relajar las reglas comunes de validez.
@@ -261,7 +269,7 @@ devuelve un resultado fatal sin reemplazar los datos válidos.
 
 `scraping ejecutar`
 
-- Ejecuta las nueve fuentes del MVP.
+- Ejecuta las diez fuentes del MVP.
 - Conserva resultados válidos aunque una fuente falle.
 - Actualiza el histórico de siete días y la selección de 24 horas.
 - Emite el resumen final.
@@ -275,7 +283,7 @@ devuelve un resultado fatal sin reemplazar los datos válidos.
 - Ejecuta únicamente la fuente indicada.
 - No elimina ni sustituye datos de las demás fuentes.
 - Sirve para diagnóstico y ejecución manual controlada.
-- ABC se rechaza mientras permanezca fuera del MVP.
+- ABC puede ejecutarse como fuente activa.
 
 **Cubre:** RF-5, RF-6, RF-7, RF-8 y RF-11.
 
@@ -283,7 +291,7 @@ devuelve un resultado fatal sin reemplazar los datos válidos.
 
 `scraping fuentes`
 
-- Muestra las nueve fuentes activas del MVP.
+- Muestra las diez fuentes activas del MVP.
 - No realiza llamadas web ni modifica datos.
 
 **Cubre:** RF-1 y RF-11.
@@ -324,13 +332,13 @@ se indicará la fuente, el motivo y el número de registros afectados.
 - `64`: comando, opción o nombre de fuente inválido; no se realizan cambios.
 
 Una ejecución programada usará el mismo contrato que una ejecución bajo
-demanda. La frecuencia concreta de programación queda fuera de este plan.
+demanda. La ejecución programada recurrente es **cada hora**.
 
 **Cubre:** RF-5, RF-6, RF-7, RF-11 y RF-12.
 
 ## 6. Decisiones técnicas
 
-### 6.1. Un coordinador común para las nueve fuentes
+### 6.1. Un coordinador común para las diez fuentes
 
 **Decisión:** centralizar el ciclo de ejecución, validación, persistencia y
 notificación en un coordinador común, manteniendo adaptadores separados por
@@ -460,15 +468,18 @@ pérdida de datos.
 
 ### 7.2. Pruebas por requisito
 
-- **RF-1:** nueve fuentes ejecutadas; paginación completa; fuente ABC excluida;
-  fuente individual seleccionada.
+- **RF-1:** diez fuentes ejecutadas; paginación completa; ABC incluida; fuente
+  individual seleccionada.
 - **RF-2:** URL ausente; cada campo esencial ausente, nulo, vacío o con
   placeholder; noticia válida.
 - **RF-3:** campos opcionales ausentes y presentes; tipos y nombres
-  conservados; metadatos existentes conservados.
+  conservados; metadatos existentes conservados; noticias españolas con tildes,
+  `ñ`, `¿`, `¡`, `«`, `»`, comillas tipográficas, `—`, `–`, `…`, mayúsculas,
+  puntuación y Unicode NFC/NFD conservados sin convertir a ASCII.
 - **RF-4:** mayúsculas, tildes, espacios, duplicados, etiquetas vacías y
   ausencia total de etiquetas; no se crean etiquetas nuevas; no se normalizan,
-  filtran ni deduplican etiquetas originales.
+  filtran ni deduplican etiquetas originales; se conserva toda tipografía
+  española y puntuación original.
 - **RF-5:** fallo de transporte, respuesta inválida, cambio de estructura,
   resultados válidos antes de fallar y varias fuentes fallidas.
 - **RF-6:** fallo parcial sin borrado; fuente sin resultados válidos; histórico

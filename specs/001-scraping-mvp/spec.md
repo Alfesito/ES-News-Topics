@@ -7,16 +7,14 @@ proporcionar datos estructurados, conservar su evolución y alimentar análisis
 posteriores de actualidad y tendencias.
 
 El objetivo del MVP es obtener, en cada ejecución, todas las noticias
-accesibles mediante llamadas web de nueve periódicos, validar los datos
+accesibles mediante llamadas web de diez periódicos, validar los datos
 esenciales, conservar sus etiquetas explícitas, conservar versiones relevantes y
 notificar los resultados sin impedir la extracción de las demás fuentes.
 
-ABC queda fuera del MVP. Su implementación correcta es trabajo futuro.
-
 ## Datos utilizados
 
-- Fuentes incluidas: El Diario, El País, La Razón, Público, El Español, La Voz
-  de Galicia, El Mundo, La Vanguardia y 20 Minutos.
+- Fuentes incluidas: ABC, El Diario, El País, La Razón, Público, El Español,
+  La Voz de Galicia, El Mundo, La Vanguardia y 20 Minutos.
 - Cada noticia puede contener `id`, `newspaper`, `date`, `tags`, `title`,
   `subtitle`, `url`, `author`, `image` y `body`, además de metadatos ya
   existentes en el contrato.
@@ -37,14 +35,14 @@ ABC queda fuera del MVP. Su implementación correcta es trabajo futuro.
 
 ### RF-1 — Extracción de las fuentes incluidas
 
-El sistema deberá procesar de forma independiente las nueve fuentes incluidas
+El sistema deberá procesar de forma independiente las diez fuentes incluidas
 en el MVP y obtener todas las noticias que cada fuente exponga durante la
 ejecución.
 
 **Criterios de aceptación (EARS):**
 
 - **Cuando** se solicite una ejecución, **el sistema deberá** intentar obtener
-  noticias de cada una de las nueve fuentes incluidas.
+  noticias de cada una de las diez fuentes incluidas.
 - **Cuando** una fuente exponga resultados paginados o distribuidos en varias
   respuestas accesibles durante la ejecución, **el sistema deberá** procesar
   todos esos resultados accesibles.
@@ -70,7 +68,13 @@ los campos necesarios para conservarla.
 ### RF-3 — Conservación de la información disponible
 
 El sistema deberá conservar toda la información disponible que forme parte del
-contrato vigente, sin renombrar campos ni cambiar sus tipos.
+contrato vigente, sin renombrar campos ni cambiar sus tipos. Las noticias en
+español se conservan con tildes, `ñ`, `ü`, `¿`, `¡`, `«`, `»`, comillas
+tipográficas, guiones, puntos suspensivos y demás tipografía española; no se
+normalizan a ASCII ni se eliminan signos diacríticos. Salvo los `tags`, que se
+transportan sin procesar, se puede aplicar normalización Unicode NFC, recorte
+de bordes y colapso de espacios, sin cambiar letras, signos ni puntuación
+editorial.
 
 **Criterios de aceptación (EARS):**
 
@@ -78,6 +82,9 @@ contrato vigente, sin renombrar campos ni cambiar sus tipos.
   conservar su valor.
 - **Cuando** una noticia válida no contenga un campo opcional, **el sistema
   deberá** conservar el registro con el valor vacío o por defecto compatible.
+- **Cuando** una noticia contenga tildes o tipografía española, **el sistema no
+  deberá** convertirla a ASCII, quitar tildes, cambiar `ñ`, `¿`, `¡`, `«`, `»`,
+  comillas tipográficas, `—`, `–`, `…` ni traducirla.
 - **El sistema no deberá** añadir campos nuevos únicamente para resolver una
   ausencia de información.
 
@@ -214,6 +221,8 @@ automáticas programadas.
   notificación.
 - **Cuando** se active una ejecución programada, **el sistema deberá** aplicar
   las mismas reglas que en una ejecución bajo demanda.
+- **Cuando** se use programación recurrente, **el sistema deberá** iniciar una
+  ejecución cada hora; no se pierde la ejecución bajo demanda.
 - **Si** se inicia una ejecución mientras otra sigue activa, **el sistema
   deberá** evitar que una ejecución incompleta elimine o sustituya datos
   válidos de la otra.
@@ -266,6 +275,10 @@ El sistema deberá conservar la compatibilidad con el formato JSON existente.
 - Falta uno o más campos esenciales.
 - Un campo opcional falta, es nulo o tiene un valor vacío.
 - Un campo esencial contiene solo espacios o un placeholder.
+- Una noticia en español contiene tildes, `ñ`, `ü`, `¿`, `¡`, `«`, `»`, comillas
+  tipográficas, `—`, `–`, `…`, mayúsculas, signos y puntuación editorial.
+- Una etiqueta contiene tildes, typografía española, mayúsculas, espacios,
+  puntuación, duplicados o formato original que no debe alterar.
 - La misma noticia aparece varias veces en una ejecución.
 - La misma URL aparece sin cambios en cuerpo y subtítulo.
 - La misma URL aparece con cambios en cuerpo, subtítulo o ambos.
@@ -286,8 +299,7 @@ El sistema deberá conservar la compatibilidad con el formato JSON existente.
 
 ## Fuera de alcance
 
-- Implementar correctamente ABC en este MVP.
-- Definir la frecuencia concreta de las ejecuciones programadas.
+- Añadir periódicos adicionales más allá de las diez fuentes incluidas.
 - Establecer un límite global de duración de una ejecución.
 - Calcular importancia, ranking o tendencias.
 - Procesar etiquetas, inferir etiquetas nuevas o establecer relaciones entre
@@ -302,8 +314,9 @@ El sistema deberá conservar la compatibilidad con el formato JSON existente.
 
 ## Criterios de finalización
 
-- Las nueve fuentes incluidas intentan obtener todos sus resultados accesibles.
-- ABC no se considera necesario para completar el MVP.
+- Las diez fuentes incluidas intentan obtener todos sus resultados accesibles.
+- ABC debe obtener sus noticias y etiquetas explícitas sin impedir la extracción
+  de las demás.
 - Las noticias sin URL, título, subtítulo, cuerpo o autor se descartan y
   notifican.
 - Los campos opcionales ausentes se conservan con valores compatibles.
@@ -327,6 +340,6 @@ El sistema deberá conservar la compatibilidad con el formato JSON existente.
 
 ## Dudas abiertas
 
-No quedan dudas funcionales abiertas para el alcance de este MVP. La frecuencia
-de ejecución y el límite global de duración pertenecen al plan operativo, no a
-esta especificación.
+No quedan dudas funcionales abiertas para el alcance de este MVP. La ejecución
+programada es cada hora. El límite global de duración pertenece al plan
+operativo, no a esta especificación.

@@ -37,7 +37,7 @@ class ElMundoScraper(NewsScraperBase):
             # Tags / kicker
             kicker = article.find(class_=re.compile(r'ue-c-cover-content__kicker'))
             if kicker:
-                tag_text = kicker.get_text(' ', strip=True)
+                tag_text = kicker.get_text(' ', strip=False)
                 tags = [tag_text] if tag_text else []
             else:
                 tags = []
@@ -138,7 +138,7 @@ class ElMundoScraper(NewsScraperBase):
         tags = []
         kicker = False
         if kicker:
-            tag_text = kicker.get_text(' ', strip=True)
+            tag_text = kicker.get_text(' ', strip=False)
             if tag_text:
                 tags = [tag_text]
 

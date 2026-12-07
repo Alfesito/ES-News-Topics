@@ -73,7 +73,7 @@ class LaRazonScraper(NewsScraperBase):
         tag_list = soup.find('ul', class_='article-tags-list')
         tags = []
         if tag_list:
-            tags = [li.find('a').get_text(' ', strip=True)
+            tags = [li.find('a').get_text(' ', strip=False)
                    for li in tag_list.find_all('li') if li.find('a')]
         
         # BODY: múltiples fallbacks para capturar párrafos del artículo

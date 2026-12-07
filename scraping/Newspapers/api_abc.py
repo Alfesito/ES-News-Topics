@@ -1,3 +1,4 @@
+import re
 from scraping.Scraper.Base_Scraper import NewsScraperBase
 from urllib.parse import urljoin
 
@@ -8,42 +9,48 @@ class ABCScraper(NewsScraperBase):
     
     def _scrape_list_articles(self, soup, base_url):
         results = []
-        mainwrapper = soup.find('div', class_='voc-wrapper')
-        if not mainwrapper:
-            return []  # Cambiado de error dict a lista vacía
-        
-        articles = mainwrapper.find_all('article')[:25]
+        articles = soup.find_all('article')[:25]
         for article in articles:
             h2tag = article.find('h2')
-            if not h2tag: continue
+            if not h2tag:
+                continue
             atag = h2tag.find('a')
-            if not atag: continue
-            
+            if not atag:
+                continue
+
             title = self.text.cleantext(atag.get('title') or atag.text)
-            if len(title) < 10: continue
-            
+            if not title:
+                continue
+
             link = atag.get('href', '')
-            if link.startswith('/'): 
+            if link.startswith('/'):
                 link = urljoin('https://www.abc.es', link)
             elif not link.startswith('http'):
                 continue
-            
-            authortag = article.find('span', class_='voc-onplus__author')
+
+            authortag = (
+                article.select_one('p.v-op span.v-op__t a')
+                or article.find('span', class_='voc-onplus__author')
+            )
             listauthor = self.text.cleantext(authortag) if authortag else 'Redacción'
-            
+
             timetag = article.find('time')
             dateraw = timetag.get('datetime') if timetag else None
             datetimestr = self.date.normalizedatetime(dateraw)
-            
+
             details = self.scrape_article_details(link)
             finaltitle = details.get('title', title) or title
-            finalauthor = details.get('author', listauthor)
-            
-            articleid = self.idgen.generate_id_from_url(link) if link else self.idgen.generateshortid('ABC', datetimestr, finaltitle)
-            
+            finalauthor = details.get('author') or listauthor
+
+            articleid = (
+                self.idgen.generate_id_from_url(link)
+                if link
+                else self.idgen.generateshortid('ABC', datetimestr, finaltitle)
+            )
+
             orderedarticle = self.article.create_ordered_article(
                 'abc.es', articleid, datetimestr, details.get('tags', []),
-                finaltitle, details.get('subtitle', ''), link, 
+                finaltitle, details.get('subtitle', ''), link,
                 finalauthor, details.get('image', {'url': '', 'credits': ''}),
                 details.get('body', '')
             )
@@ -51,48 +58,60 @@ class ABCScraper(NewsScraperBase):
         return results[:25]
     
     def _scrape_article_details(self, soup):
-        # TITLE
-        title_elem = soup.find('h1', class_='voc-title')
+        # TÍTULO
+        title_elem = soup.find('h1')
         title = self.text.cleantext(title_elem) if title_elem else ''
-        
-        # SUBTITLE
-        subtitle_elem = soup.find('h2', class_='voc-subtitle')
+
+        # SUBTÍTULO
+        subtitle_elem = (
+            soup.select_one('h1 + h2.v-a-s-t')
+            or soup.select_one('.v-a-s-t')
+            or soup.find(class_='voc-subtitle')
+        )
         subtitle = self.text.cleantext(subtitle_elem) if subtitle_elem else ''
-        
-        # AUTHOR
+
+        # AUTOR
         authorsection = soup.find('section', class_='voc-author')
         author = ''
         if authorsection:
             authorlink = authorsection.select_one('p.voc-author__name a')
             author = self.text.cleantext(authorlink) if authorlink else ''
-        
-        # TAGS
+        if not author:
+            authortag = soup.select_one('p.v-op span.v-op__t a')
+            author = self.text.cleantext(authortag) if authortag else ''
+
+        # TAGS: `article:tag` marca etiquetas; no se sustituyen por secciones.
         tags = []
-        #navtopics = soup.find('nav', class_='voc-topics__header')
-        navtopics = False
-        if navtopics:
-            taglinks = navtopics.find_all('a', class_='voc-topics__link')
-            for a in taglinks:
-                tag_text = a.get('title') or a.get_text(strip=True)
-                tag_clean = str(tag_text)
-                if tag_clean:
-                    tags.append(tag_clean)
-        
-        # BODY
-        bodyparagraphs = soup.find_all('p', class_='voc-p')[:12]
+        article_tags = soup.find('meta', attrs={'property': 'article:tag'})
+        if article_tags and article_tags.get('content'):
+            tags = re.split(r',\s*', str(article_tags.get('content')))
+        else:
+            tag_container = soup.select_one('ul.tags, ul.etiquetas, .tags, .etiquetas')
+            if tag_container:
+                tags = [
+                    a.get_text(' ', strip=False)
+                    for a in tag_container.find_all('a')
+                ]
+
+        # CUERPO
+        bodyparagraphs = soup.find_all('p', class_='v-d-p')[:12]
+        if not bodyparagraphs:
+            bodyparagraphs = soup.find_all('p', class_='voc-p')[:12]
         body_parts = []
         for p in bodyparagraphs:
             ptext = self.text.cleantext(p)
             if len(ptext) > 30:
                 body_parts.append(ptext)
         body = ' '.join(body_parts)[:3000]
-        
+
         # Las etiquetas originales se entregan sin procesar.
 
         # IMAGE
         image = self.image.extract_image(soup, [
             'figure.voc-img-figure img.voc-img[src]',
             'img.voc-img[src]',
+            'figure.v-a-img-c img.v-a-img[src]',
+            'img.v-a-img[src]',
             'meta[property="og:image"]'
         ])
 

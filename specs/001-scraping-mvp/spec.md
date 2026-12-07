@@ -27,8 +27,7 @@ notificar los resultados sin impedir la extracción de las demás fuentes.
   detectada. Las fechas se interpretan en UTC.
 - Se conserva un histórico activo de siete días.
 - Se produce una selección independiente con las noticias detectadas en las
-  últimas 72 horas. El nombre `noticias_24h.json` se mantiene por
-  compatibilidad; el nombre no cambia la ventana.
+  últimas 72 horas. La salida se escribe en `noticias_72h.json`.
 - El formato, los campos y los tipos del JSON existente deben mantenerse
   compatibles con sus consumidores actuales.
 
@@ -198,8 +197,8 @@ cuya fecha de detección esté dentro de los últimos siete días.
 ### RF-10 — Selección de las últimas 72 horas
 
 El sistema deberá producir una selección independiente de las noticias y
-versiones detectadas durante las últimas 72 horas. El archivo sigue llamándose
-`noticias_24h.json` por compatibilidad; el nombre no cambia la ventana.
+versiones detectadas durante las últimas 72 horas. La salida se escribe en
+`noticias_72h.json`.
 
 **Criterios de aceptación (EARS):**
 

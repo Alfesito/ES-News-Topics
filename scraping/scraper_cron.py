@@ -346,8 +346,8 @@ def scrape_all(
         except Exception:
             continue
 
-    # `noticias_24h` conserva su nombre por compatibilidad; la ventana es de 72 horas.
-    with (output_dir / "noticias_24h.json").open("w", encoding="utf-8") as file:
+    # Selección independiente de las noticias detectadas en las últimas 72 horas.
+    with (output_dir / "noticias_72h.json").open("w", encoding="utf-8") as file:
         json.dump(articles_72h, file, ensure_ascii=False, indent=2)
 
     print(f"\n⏰ ÚLTIMAS 72H: {len(articles_72h)} noticias")

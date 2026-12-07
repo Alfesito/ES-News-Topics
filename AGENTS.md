@@ -52,9 +52,8 @@ specs/          especificaciones del producto
   las diez fuentes incluidas.
 
 El orquestador escribe `news_json/noticias_completas.json` y
-`news_json/noticias_24h.json`. La salida `noticias_24h`, cuyo nombre se conserva
-por compatibilidad, contiene la selección de las últimas 72 horas. No lo
-ejecutes durante una validación normal.
+`news_json/noticias_72h.json`. La salida `noticias_72h` contiene la selección
+de las últimas 72 horas. No lo ejecutes durante una validación normal.
 
 No añadir lógica de procesamiento, tendencias, ranking, diccionario, inferencia,
 ni integraciones con otros repositorios. No importar Streamlit.

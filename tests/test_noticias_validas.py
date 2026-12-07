@@ -39,7 +39,7 @@ def ejecutar_con_historico(historico: list[dict], salida: Path) -> tuple[list[di
         sleep_seconds=0,
     )
     completas = json.loads((salida / "noticias_completas.json").read_text(encoding="utf-8"))
-    seleccion = json.loads((salida / "noticias_24h.json").read_text(encoding="utf-8"))
+    seleccion = json.loads((salida / "noticias_72h.json").read_text(encoding="utf-8"))
     return completas, seleccion
 
 
@@ -89,7 +89,7 @@ class NoticiasValidasTests(unittest.TestCase):
                 sleep_seconds=0,
             )
             completas = json.loads((salida / "noticias_completas.json").read_text(encoding="utf-8"))
-            seleccion = json.loads((salida / "noticias_24h.json").read_text(encoding="utf-8"))
+            seleccion = json.loads((salida / "noticias_72h.json").read_text(encoding="utf-8"))
 
         self.assertEqual([articulo["id"] for articulo in completas], ["abierta"])
         self.assertEqual([articulo["id"] for articulo in seleccion], ["abierta"])

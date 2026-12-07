@@ -42,9 +42,8 @@ python -m scraping.scraper_cron
 1. `scraping/scraper_cron.py` extrae noticias sin procesamiento adicional.
 2. El scraping actualiza `news_json/noticias_completas.json`, histórico activo
    de siete días.
-3. El scraping actualiza `news_json/noticias_24h.json`, selección independiente
-   de noticias detectadas en las últimas 72 horas. El nombre `noticias_24h`
-   se conserva por compatibilidad.
+3. El scraping actualiza `news_json/noticias_72h.json`, selección independiente
+   de noticias detectadas en las últimas 72 horas.
 4. No se generan salidas de diagnóstico, tendencias, ni archivos de relaciones.
 
 ## Contrato de noticias

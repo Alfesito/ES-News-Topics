@@ -42,7 +42,7 @@ class Seleccion72HorasTests(unittest.TestCase):
                 sleep_seconds=0,
             )
 
-            seleccion_72h = json.loads((salida / "noticias_24h.json").read_text(encoding="utf-8"))
+            seleccion_72h = json.loads((salida / "noticias_72h.json").read_text(encoding="utf-8"))
 
         ids = {noticia["id"] for noticia in seleccion_72h}
         self.assertIn("nueva", ids)
@@ -72,7 +72,7 @@ class Seleccion72HorasTests(unittest.TestCase):
                 sleep_seconds=0,
             )
 
-            seleccion_72h = json.loads((salida / "noticias_24h.json").read_text(encoding="utf-8"))
+            seleccion_72h = json.loads((salida / "noticias_72h.json").read_text(encoding="utf-8"))
 
         ids = {noticia["id"] for noticia in seleccion_72h}
         self.assertIn("dentro-24h", ids)

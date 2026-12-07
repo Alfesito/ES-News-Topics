@@ -44,6 +44,46 @@ class ABCTests(unittest.TestCase):
         self.assertIn("¿y las garantías?", noticias[0]["title"] + detalles["title"])
         self.assertEqual(noticias[0]["tags"], detalles["tags"])
 
+    def test_abc_no_fuerza_un_autor_unico(self):
+        html = """
+        <article><h2><a href="https://ejemplo.test/1">Primera noticia</a></h2></article>
+        <article><h2><a href="https://ejemplo.test/2">Segunda noticia</a></h2></article>
+        """
+        scraper = ABCScraper()
+        autores = iter(["Ainhoa Martínez", "Miguel López"])
+        scraper.scrape_article_details = lambda link: {"author": next(autores)}
+
+        noticias = scraper._scrape_list_articles(BeautifulSoup(html, "html.parser"), "https://www.abc.es")
+
+        self.assertEqual([n["author"] for n in noticias], ["Ainhoa Martínez", "Miguel López"])
+
+    def test_abc_autor_desde_metadatos_del_articulo(self):
+        html = """
+        <html><head>
+          <meta name="author" content="Ainhoa Martínez">
+          <meta property="article:author" content="Otra persona">
+        </head><body>
+          <h1>Título</h1>
+          <p class="v-op"><span class="v-op__t"><a href="...">Ana Beatriz Micó</a></span></p>
+        </body></html>
+        """
+        scraper = ABCScraper()
+
+        detalles = scraper._scrape_article_details(BeautifulSoup(html, "html.parser"))
+
+        self.assertEqual(detalles["author"], "Ainhoa Martínez")
+
+    def test_abc_autor_desde_article_author(self):
+        html = """
+        <html><head><meta property="article:author" content="Miguel López"></head>
+        <body><h1>Título</h1></body></html>
+        """
+        scraper = ABCScraper()
+
+        detalles = scraper._scrape_article_details(BeautifulSoup(html, "html.parser"))
+
+        self.assertEqual(detalles["author"], "Miguel López")
+
     def test_abc_conserva_etiquetas_originales(self):
         html = """
         <html><body>

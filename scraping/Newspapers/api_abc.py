@@ -70,12 +70,26 @@ class ABCScraper(NewsScraperBase):
         )
         subtitle = self.text.cleantext(subtitle_elem) if subtitle_elem else ''
 
-        # AUTOR
-        authorsection = soup.find('section', class_='voc-author')
+        # AUTOR: los metadatos del artículo son más fiables que `p.v-op`,
+        # que también se reutiliza para firmas, notas relacionadas o créditos.
         author = ''
-        if authorsection:
-            authorlink = authorsection.select_one('p.voc-author__name a')
-            author = self.text.cleantext(authorlink) if authorlink else ''
+        for atributos in (
+            {'name': 'author'},
+            {'property': 'article:author'},
+            {'name': 'dc.creator'},
+        ):
+            meta_author = soup.find('meta', attrs=atributos)
+            if meta_author and meta_author.get('content'):
+                valor = str(meta_author.get('content'))
+                if not valor.startswith(('http://', 'https://')):
+                    author = self.text.cleantext(valor)
+                    break
+
+        if not author:
+            authorsection = soup.find('section', class_='voc-author')
+            if authorsection:
+                authorlink = authorsection.select_one('p.voc-author__name a')
+                author = self.text.cleantext(authorlink) if authorlink else ''
         if not author:
             authortag = soup.select_one('p.v-op span.v-op__t a')
             author = self.text.cleantext(authortag) if authortag else ''

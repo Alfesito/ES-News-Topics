@@ -79,7 +79,7 @@ class LaVanguardiaScraper(NewsScraperBase):
             tag_links = tags_container.find_all('a', class_='tag-name')
             for a in tag_links:
                 tag_text = a.get_text(' ', strip=True)
-                if tag_text and tag_text.lower() != 'etiquetas':
+                if tag_text:
                     tags.append(tag_text)
         
         # Fallback: meta tags
@@ -114,7 +114,7 @@ class LaVanguardiaScraper(NewsScraperBase):
             body_parts.append(t)
         body = ' '.join(body_parts)[:5000]
 
-        # Los tags explícitos se entregan sin enriquecer; la etapa `tags` los procesa.
+        # Las etiquetas originales se entregan sin procesar.
 
         # IMAGE
         image = self.image.extract_image(soup, [

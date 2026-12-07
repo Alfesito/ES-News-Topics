@@ -8,7 +8,7 @@ posteriores de actualidad y tendencias.
 
 El objetivo del MVP es obtener, en cada ejecución, todas las noticias
 accesibles mediante llamadas web de nueve periódicos, validar los datos
-esenciales, normalizar sus etiquetas, conservar versiones relevantes y
+esenciales, conservar sus etiquetas explícitas, conservar versiones relevantes y
 notificar los resultados sin impedir la extracción de las demás fuentes.
 
 ABC queda fuera del MVP. Su implementación correcta es trabajo futuro.
@@ -22,8 +22,9 @@ ABC queda fuera del MVP. Su implementación correcta es trabajo futuro.
   existentes en el contrato.
 - Los campos de contenido esenciales son título, subtítulo, cuerpo y autor.
 - La URL canónica es obligatoria para identificar y conservar una noticia.
-- Las etiquetas proporcionadas por cada periódico se normalizan y se eliminan
-  sus duplicados.
+- Las etiquetas proporcionadas por cada periódico se conservan sin
+  normalizar, filtrar, deduplicar, inferir ni traducir; `tags` siempre contiene
+  strings.
 - La fecha de una versión representa el momento en que esa versión fue
   detectada. Las fechas se interpretan en UTC.
 - Se conserva un histórico activo de siete días.
@@ -80,20 +81,21 @@ contrato vigente, sin renombrar campos ni cambiar sus tipos.
 - **El sistema no deberá** añadir campos nuevos únicamente para resolver una
   ausencia de información.
 
-### RF-4 — Normalización de etiquetas
+### RF-4 — Conservación de etiquetas explícitas
 
-El sistema deberá normalizar las etiquetas proporcionadas por cada periódico y
-eliminar sus duplicados.
+El sistema deberá transportar las etiquetas proporcionadas por cada periódico
+sin procesarlas.
 
 **Criterios de aceptación (EARS):**
 
 - **Cuando** una noticia contenga etiquetas, **el sistema deberá** devolverlas
-  normalizadas, unificadas y sin duplicados.
+  como lista de strings sin normalizar, filtrar, unificar, deduplicar, inferir
+  ni traducir.
 - **Si** una noticia no contiene etiquetas, **el sistema deberá** conservarla
-  sin descartarla.
-- **Si** dos etiquetas representan el mismo valor después de normalizarse, **el
-  sistema deberá** conservar una sola.
-- **El sistema no deberá** inferir etiquetas nuevas como parte de este MVP.
+  sin descartarla con `tags=[]`.
+- **Si** dos etiquetas representan el mismo valor, **el sistema no deberá**
+  eliminar duplicados.
+- **El sistema no deberá** añadir etiquetas nuevas como parte de este MVP.
 
 ### RF-5 — Aislamiento de fallos entre fuentes
 
@@ -288,7 +290,8 @@ El sistema deberá conservar la compatibilidad con el formato JSON existente.
 - Definir la frecuencia concreta de las ejecuciones programadas.
 - Establecer un límite global de duración de una ejecución.
 - Calcular importancia, ranking o tendencias.
-- Inferir etiquetas nuevas o establecer relaciones semánticas entre etiquetas.
+- Procesar etiquetas, inferir etiquetas nuevas o establecer relaciones entre
+  etiquetas.
 - Reintentar automáticamente llamadas web fallidas.
 - Añadir, renombrar o migrar campos del contrato JSON.
 - Crear una interfaz de usuario específica para visualizar los resultados.
@@ -304,7 +307,8 @@ El sistema deberá conservar la compatibilidad con el formato JSON existente.
 - Las noticias sin URL, título, subtítulo, cuerpo o autor se descartan y
   notifican.
 - Los campos opcionales ausentes se conservan con valores compatibles.
-- Las etiquetas se normalizan y se eliminan sus duplicados.
+- Las etiquetas explícitas se conservan sin normalización, filtrado,
+  deduplicación, inferencia ni traducción.
 - Un fallo de una fuente no detiene las demás.
 - Los resultados válidos obtenidos antes de un fallo se conservan.
 - Los datos anteriores se conservan cuando una fuente falla o queda sin

@@ -102,7 +102,7 @@ class LaVozDeGaliciaScraper(NewsScraperBase):
             body_parts.append(t)
         body = ' '.join(body_parts)[:5000]
 
-        # Los tags explícitos se entregan sin enriquecer; la etapa `tags` los procesa.
+        # Las etiquetas originales se entregan sin procesar.
 
         # IMAGE: usar helper y completar credits
         image = self.image.extract_image(soup, [

@@ -86,7 +86,7 @@ class ElDiarioScraper(NewsScraperBase):
         body_paragraphs = soup.find_all('p', class_='article-text')[:12]
         body = ' '.join([self.text.cleantext(p) for p in body_paragraphs if len(self.text.cleantext(p)) > 30])[:3000]
         
-        # Los tags explícitos se entregan sin enriquecer; la etapa `tags` los procesa.
+        # Las etiquetas originales se entregan sin procesar.
 
         # IMAGEN ROBUSTA
         image = {'url': '', 'credits': ''}

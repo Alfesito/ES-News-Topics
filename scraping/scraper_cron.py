@@ -1,8 +1,8 @@
 """Orquestador único de scraping.
 
 Scraping solo obtiene información de las webs y persiste noticias base.
-No construye diccionario de tags, no infiere, no analiza tendencias y no llama
-a ninguna lógica de tags. La etapa `tags` consume el JSON resultante.
+No construye diccionario, no infiere, no analiza tendencias ni llama a ninguna
+lógica de procesamiento; las etiquetas originales se transportan sin alterar.
 """
 
 from __future__ import annotations
@@ -207,7 +207,7 @@ def scrape_all(
     else:
         base_urls = {}
 
-    print("🚀 INICIO SCRAPING (unificado, sin lógica de tags)")
+    print("🚀 INICIO SCRAPING (unificado, solo extracción)")
     all_articles = _scrape_scrapers(scrapers, base_urls, urls, sleep_seconds)
     print(f"\n📊 BRUTO: {len(all_articles)} artículos")
 

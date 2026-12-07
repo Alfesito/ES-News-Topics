@@ -34,10 +34,10 @@ class ElMundoScraper(NewsScraperBase):
             author_links = article.find_all('a', href=re.compile(r'autores?'))
             author = self.text.cleantext(author_links[0]) if author_links else 'Redacción'
 
-            # Tags / kicker - LIMPIEZA DEL PUNTO FINAL
+            # Tags / kicker
             kicker = article.find(class_=re.compile(r'ue-c-cover-content__kicker'))
             if kicker:
-                tag_text = kicker.get_text(' ', strip=True).rstrip('.')  # Eliminar punto final
+                tag_text = kicker.get_text(' ', strip=True)
                 tags = [tag_text] if tag_text else []
             else:
                 tags = []
@@ -134,13 +134,13 @@ class ElMundoScraper(NewsScraperBase):
 
             image['credits'] = self.image.format_credits(cap_text, alt_text, desc_text)
 
-        # Tags: kicker si existe - LIMPIEZA DEL PUNTO FINAL
+        # Tags: kicker si existe
         tags = []
         kicker = False
         if kicker:
-            tag_text = self.text.cleantext(kicker).rstrip('.').lower()  # Eliminar punto final
+            tag_text = kicker.get_text(' ', strip=True)
             if tag_text:
-                tags = [tag_text.lower()]
+                tags = [tag_text]
 
         # Title
         title_h1 = soup.find('h1', class_='ue-c-article__headline')

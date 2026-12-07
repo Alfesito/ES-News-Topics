@@ -74,8 +74,8 @@ class ABCScraper(NewsScraperBase):
             taglinks = navtopics.find_all('a', class_='voc-topics__link')
             for a in taglinks:
                 tag_text = a.get('title') or a.get_text(strip=True)
-                tag_clean = self.text.cleantext(tag_text).lower()
-                if tag_clean and tag_clean.lower() != 'más temas':
+                tag_clean = str(tag_text)
+                if tag_clean:
                     tags.append(tag_clean)
         
         # BODY
@@ -87,7 +87,7 @@ class ABCScraper(NewsScraperBase):
                 body_parts.append(ptext)
         body = ' '.join(body_parts)[:3000]
         
-        # Los tags explícitos se entregan sin enriquecer; la etapa `tags` los procesa.
+        # Las etiquetas originales se entregan sin procesar.
 
         # IMAGE
         image = self.image.extract_image(soup, [

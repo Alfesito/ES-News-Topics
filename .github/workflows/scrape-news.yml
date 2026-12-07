@@ -20,15 +20,14 @@ jobs:
     - name: Install deps
       run: |
         pip install --upgrade pip
-        if [ -f requirements.txt ]; then pip install -r requirements.txt; else pip install requests beautifulsoup4 unidecode; fi
-        playwright install --with-deps chromium
+        pip install -r requirements.txt
 
-    - name: 📰 Scrape → JSON (sin lógica de tags)
+    - name: 📰 Scrape → JSON (solo extracción)
       run: python -m scraping.scraper_cron
 
     - name: Commit JSON
       uses: stefanzweifel/git-auto-commit-action@v5
       with:
-        file_pattern: 'news_json/*.json'
+        file_pattern: 'news_json/noticias_completas.json news_json/noticias_24h.json'
         commit_message: "📰 Update ${{ github.event.head_commit.timestamp }}"
         skip_fetch: true

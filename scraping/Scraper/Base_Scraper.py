@@ -38,7 +38,7 @@ class NewsScraperBase(ABC):
         return self._scrape_article_details(soup)
 
     def enrich_article(self, article):
-        """Implementación por defecto para enriquecer un artículo de lista.
+        """Implementación por defecto para completar un artículo de lista.
 
         - Si `article` no tiene `url`, devuelve el artículo sin cambios.
         - Llama a `scrape_article_details` y fusiona los campos relevantes.

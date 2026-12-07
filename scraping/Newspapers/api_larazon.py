@@ -122,7 +122,7 @@ class LaRazonScraper(NewsScraperBase):
         if meta_image and not image['url']:
             image = {'url': meta_image.get('content', ''), 'credits': ''}
 
-        # Los tags explícitos se entregan sin enriquecer; la etapa `tags` los procesa.
+        # Las etiquetas originales se entregan sin procesar.
 
         return {
             'title': title,

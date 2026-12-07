@@ -93,11 +93,9 @@ class VeinteMinutosScraper(NewsScraperBase):
         tag_container = soup.select_one('.tags, ul.tags, .etiquetas')
         if tag_container:
             tags = [a.get_text(' ', strip=True) for a in tag_container.find_all('a')]
-            tags = [t for t in tags if t.strip()]  # Filtrar vacíos
         else:
             meta_tags = soup.find_all('meta', attrs={'property': 'article:tag'})
-            tags = [t.get('content', '').strip() for t in meta_tags if t.get('content')]
-            tags = [t for t in tags if t.strip()]  # Filtrar vacíos
+            tags = [t.get('content', '') for t in meta_tags if t.get('content')]
 
         # BODY: 20minutos suele usar .article__body o .entry-content
         body_container = (soup.find('div', class_=re.compile(r'(article__body|entry-content|article-body|cuerpo|contenido)'))
@@ -121,7 +119,7 @@ class VeinteMinutosScraper(NewsScraperBase):
             body_parts.append(t)
         body = ' '.join(body_parts)[:6000]
 
-        # Los tags explícitos se entregan sin enriquecer; la etapa `tags` los procesa.
+        # Las etiquetas originales se entregan sin procesar.
 
         # IMAGE
         image = self.image.extract_image(soup, [

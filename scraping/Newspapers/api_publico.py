@@ -145,7 +145,7 @@ class PublicoScraper(NewsScraperBase):
 
             image['credits'] = self.image.format_credits(caption_text, caption_author)
 
-        # Los tags explícitos se entregan sin enriquecer; la etapa `tags` los procesa.
+        # Las etiquetas originales se entregan sin procesar.
 
         return {
             'title': title,

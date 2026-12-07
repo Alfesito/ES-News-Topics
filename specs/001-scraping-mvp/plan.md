@@ -67,7 +67,8 @@ Este módulo aplicará las reglas comunes:
 - URL canónica obligatoria;
 - título, subtítulo, cuerpo y autor con contenido útil;
 - valores compatibles para campos opcionales ausentes;
-- etiquetas explícitas normalizadas y sin duplicados;
+- etiquetas explícitas conservadas sin normalización, filtrado ni duplicados
+  eliminados;
 - ninguna inferencia de etiquetas en este MVP.
 
 Las reglas de una fuente no podrán relajar las reglas comunes de validez.
@@ -129,7 +130,7 @@ Campos:
 - `id`: identificador existente del artículo.
 - `newspaper`: periódico de origen.
 - `date`: fecha UTC de detección de esa versión.
-- `tags`: lista de strings normalizados.
+- `tags`: lista de strings con etiquetas originales.
 - `title`: título.
 - `subtitle`: subtítulo.
 - `url`: URL canónica.
@@ -466,7 +467,8 @@ pérdida de datos.
 - **RF-3:** campos opcionales ausentes y presentes; tipos y nombres
   conservados; metadatos existentes conservados.
 - **RF-4:** mayúsculas, tildes, espacios, duplicados, etiquetas vacías y
-  ausencia total de etiquetas; no se crean etiquetas nuevas.
+  ausencia total de etiquetas; no se crean etiquetas nuevas; no se normalizan,
+  filtran ni deduplican etiquetas originales.
 - **RF-5:** fallo de transporte, respuesta inválida, cambio de estructura,
   resultados válidos antes de fallar y varias fuentes fallidas.
 - **RF-6:** fallo parcial sin borrado; fuente sin resultados válidos; histórico

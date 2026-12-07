@@ -172,10 +172,10 @@ tarea.
   - Hecho cuando: se conservan registros dentro del límite inclusivo y se
     excluyen versiones anteriores a siete días.
 
-- [ ] **T033 — Generar la selección de últimas 24 horas** (≤ 1 h)
+- [ ] **T033 — Generar la selección de últimas 72 horas** (≤ 1 h)
   - RF: RF-9, RF-10.
   - Hecho cuando: se incluyen noticias y versiones dentro del límite inclusivo
-    de 24 horas y se excluyen las anteriores.
+    de 72 horas y se excluyen las anteriores.
 
 - [ ] **T034 — Proteger la escritura de resultados** (≤ 1 h)
   - RF: RF-6, RF-7, RF-12.
@@ -197,7 +197,7 @@ tarea.
 - [ ] **T037 — Añadir recuentos globales al resumen** (≤ 1 h)
   - RF: RF-6, RF-7, RF-9, RF-10.
   - Hecho cuando: el resumen muestra válidas, descartadas, nuevas, versiones,
-    histórico y últimas 24 horas.
+    histórico y últimas 72 horas.
 
 - [ ] **T038 — Definir el comando de ejecución completa** (≤ 1 h)
   - RF: RF-1, RF-5, RF-6, RF-7, RF-9, RF-10, RF-11.
@@ -254,7 +254,7 @@ tarea.
 - [ ] **T048 — Probar ventanas temporales** (≤ 1 h)
   - RF: RF-9, RF-10.
   - Hecho cuando: se prueban fechas dentro, fuera y exactamente en los límites
-    UTC de siete días y 24 horas.
+    UTC de siete días y 72 horas.
 
 - [ ] **T049 — Probar concurrencia controlada** (≤ 1 h)
   - RF: RF-6, RF-11.

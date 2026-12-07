@@ -92,7 +92,7 @@ El repositorio será responsable de:
 - indexar versiones por URL canónica;
 - aplicar deduplicación y versionado;
 - eliminar únicamente versiones fuera de la ventana de siete días;
-- generar la selección de últimas 24 horas;
+- generar la selección de últimas 72 horas;
 - conservar los datos anteriores si la ejecución es incompleta o falla;
 - publicar ambos resultados solo cuando la actualización sea válida.
 
@@ -111,7 +111,7 @@ Este módulo construirá un resumen en español con:
 - nuevas noticias;
 - nuevas versiones;
 - total del histórico;
-- total de las últimas 24 horas.
+- total de las últimas 72 horas.
 
 El resumen será independiente de la persistencia: un fallo al mostrarlo no
 deberá deshacer resultados ya guardados.
@@ -176,7 +176,7 @@ otros metadatos compatibles, se conservarán.
 }
 ```
 
-El ejemplo no introduce campos nuevos. La salida de últimas 24 horas usa el
+El ejemplo no introduce campos nuevos. La salida de últimas 72 horas usa el
 mismo modelo y contiene únicamente registros cuya `date` esté dentro de la
 ventana correspondiente.
 
@@ -243,13 +243,13 @@ función actualizar_historico(registros_anteriores, resultados_por_fuente, ahora
         límite_inferior_inclusivo
     )
 
-    últimas_24_horas = filtrar(
+    últimas_72_horas = filtrar(
         histórico,
-        date >= ahora_utc - 24 horas
-        y date <= ahora_utc
+        scraped_at >= ahora_utc - 72 horas
+        y scraped_at <= ahora_utc
     )
 
-    devolver histórico, últimas_24_horas, estados, resumen
+    devolver histórico, últimas_72_horas, estados, resumen
 ```
 
 Si una fuente es parcial o falla, el algoritmo no elimina registros antiguos
@@ -271,7 +271,7 @@ devuelve un resultado fatal sin reemplazar los datos válidos.
 
 - Ejecuta las diez fuentes del MVP.
 - Conserva resultados válidos aunque una fuente falle.
-- Actualiza el histórico de siete días y la selección de 24 horas.
+- Actualiza el histórico de siete días y la selección de 72 horas.
 - Emite el resumen final.
 
 **Cubre:** RF-1, RF-5, RF-6, RF-7, RF-9, RF-10 y RF-11.
@@ -313,7 +313,7 @@ Estado: COMPLETADA | PARCIAL | FALLIDA
 Fuentes: completadas=N, parciales=N, fallidas=N
 Noticias: válidas=N, descartadas=N, nuevas=N, versiones=N
 Histórico: N
-Últimas 24 horas: N
+Últimas 72 horas: N
 ```
 
 Para cada fallo se indicará la fuente y el motivo conocido. Para cada descarte
@@ -399,7 +399,7 @@ resultados válidos y contradice RF-5 y RF-6.
 ### 6.5. Fechas UTC y límites inclusivos
 
 **Decisión:** usar UTC para detección, versionado y ventanas; incluir los
-registros que coincidan exactamente con el límite inferior de siete días o 24
+registros que coincidan exactamente con el límite inferior de siete días o 72
 horas.
 
 **Justificación:** evita diferencias entre ejecuciones y entornos con distintas
@@ -491,7 +491,7 @@ pérdida de datos.
   una misma ejecución.
 - **RF-9:** registros dentro, fuera y exactamente en el límite de siete días;
   versiones antiguas y nuevas de una misma URL.
-- **RF-10:** registros dentro, fuera y exactamente en el límite de 24 horas;
+- **RF-10:** registros dentro, fuera y exactamente en el límite de 72 horas;
   noticia nueva frente a versión actualizada.
 - **RF-11:** ejecución completa, fuente individual, ejecución concurrente y
   equivalencia entre ejecución manual y programada.

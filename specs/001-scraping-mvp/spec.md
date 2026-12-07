@@ -27,7 +27,8 @@ notificar los resultados sin impedir la extracción de las demás fuentes.
   detectada. Las fechas se interpretan en UTC.
 - Se conserva un histórico activo de siete días.
 - Se produce una selección independiente con las noticias detectadas en las
-  últimas 24 horas.
+  últimas 72 horas. El nombre `noticias_24h.json` se mantiene por
+  compatibilidad; el nombre no cambia la ventana.
 - El formato, los campos y los tipos del JSON existente deben mantenerse
   compatibles con sus consumidores actuales.
 
@@ -194,17 +195,18 @@ cuya fecha de detección esté dentro de los últimos siete días.
 - **Si** una noticia solo tiene versiones fuera de la ventana, **el sistema
   deberá** excluirla del histórico activo.
 
-### RF-10 — Selección de las últimas 24 horas
+### RF-10 — Selección de las últimas 72 horas
 
 El sistema deberá producir una selección independiente de las noticias y
-versiones detectadas durante las últimas 24 horas.
+versiones detectadas durante las últimas 72 horas. El archivo sigue llamándose
+`noticias_24h.json` por compatibilidad; el nombre no cambia la ventana.
 
 **Criterios de aceptación (EARS):**
 
 - **Cuando** se actualicen los datos, **el sistema deberá** incluir las noticias
-  y nuevas versiones cuya fecha de detección esté dentro de las últimas 24
+  y nuevas versiones cuya fecha de detección esté dentro de las últimas 72
   horas.
-- **Si** una noticia no tiene una detección dentro de las últimas 24 horas,
+- **Si** una noticia no tiene una detección dentro de las últimas 72 horas,
   **el sistema deberá** excluirla de esa selección.
 - **El sistema no deberá** calcular importancia, ranking ni tendencias como
   parte de este MVP.
@@ -288,7 +290,7 @@ El sistema deberá conservar la compatibilidad con el formato JSON existente.
 - El cuerpo cambia solo por espacios, HTML, publicidad o contenido dinámico.
 - Existen etiquetas duplicadas, vacías o con diferencias de formato.
 - La fecha de una noticia falta, es inválida o está en el futuro.
-- Una versión coincide exactamente con el límite de 24 horas o siete días.
+- Una versión coincide exactamente con el límite de 72 horas o siete días.
 - Una noticia tiene versiones dentro y fuera de la ventana histórica.
 - Una actualización falla durante la persistencia.
 - Una ejecución manual coincide con una ejecución programada.
@@ -330,7 +332,7 @@ El sistema deberá conservar la compatibilidad con el formato JSON existente.
 - Los cambios aislados de título, autor, imagen o etiquetas no modifican el
   registro anterior.
 - Las fechas de detección y las ventanas temporales usan UTC.
-- Se mantienen el histórico activo de siete días y la selección de 24 horas.
+- Se mantienen el histórico activo de siete días y la selección de 72 horas.
 - Se admiten ejecuciones bajo demanda y programadas.
 - Las ejecuciones concurrentes no eliminan datos válidos.
 - El resumen de resultados identifica estados, fallos y descartes.

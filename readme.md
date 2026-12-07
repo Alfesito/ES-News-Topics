@@ -43,7 +43,8 @@ python -m scraping.scraper_cron
 2. El scraping actualiza `news_json/noticias_completas.json`, histórico activo
    de siete días.
 3. El scraping actualiza `news_json/noticias_24h.json`, selección independiente
-   de noticias detectadas en las últimas 24 horas.
+   de noticias detectadas en las últimas 72 horas. El nombre `noticias_24h`
+   se conserva por compatibilidad.
 4. No se generan salidas de diagnóstico, tendencias, ni archivos de relaciones.
 
 ## Contrato de noticias
@@ -82,5 +83,7 @@ git diff --check
 - `docs/constitution.md`
 - `specs/001-scraping-mvp/spec.md`
 - `AGENTS.md`
+- `.opencode/skills/scraping-newspaper/SKILL.md`: skill para analizar webs de
+  periódicos y añadir scrapers para periódicos futuros.
 - [`elpanorama/AGENTS.md`](../elpanorama/AGENTS.md): instrucciones del frontend
   (si ambos repos están en carpetas hermanas).

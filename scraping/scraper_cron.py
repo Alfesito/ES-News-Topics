@@ -240,22 +240,27 @@ def scrape_all(
     with (output_dir / "noticias_completas.json").open("w", encoding="utf-8") as file:
         json.dump(recent_articles, file, ensure_ascii=False, indent=2)
 
-    cutoff_24h = ahora - timedelta(hours=24)
-    articles_24h: list[dict[str, Any]] = []
+    cutoff_72h = ahora - timedelta(hours=72)
+    articles_72h: list[dict[str, Any]] = []
     for art in recent_articles:
         try:
             art_date = datetime.fromisoformat(str(art["scraped_at"]).replace("Z", "+00:00"))
             if art_date.tzinfo is None:
                 art_date = art_date.replace(tzinfo=timezone.utc)
-            if art_date.astimezone(timezone.utc) >= cutoff_24h.astimezone(timezone.utc):
-                articles_24h.append(art)
+            art_date = art_date.astimezone(timezone.utc)
+            if (
+                art_date >= cutoff_72h.astimezone(timezone.utc)
+                and art_date <= ahora.astimezone(timezone.utc)
+            ):
+                articles_72h.append(art)
         except Exception:
             continue
 
+    # `noticias_24h` conserva su nombre por compatibilidad; la ventana es de 72 horas.
     with (output_dir / "noticias_24h.json").open("w", encoding="utf-8") as file:
-        json.dump(articles_24h, file, ensure_ascii=False, indent=2)
+        json.dump(articles_72h, file, ensure_ascii=False, indent=2)
 
-    print(f"\n⏰ ÚLTIMAS 24H: {len(articles_24h)} noticias")
+    print(f"\n⏰ ÚLTIMAS 72H: {len(articles_72h)} noticias")
     print(f"\n🎉 FINAL: {len(recent_articles)} noticias (7 días)")
     return recent_articles
 

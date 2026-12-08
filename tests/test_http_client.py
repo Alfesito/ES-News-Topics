@@ -155,6 +155,98 @@ class ClienteHTTPTests(unittest.TestCase):
             self.assertEqual(opciones["headers"][nombre], valor)
 
 
+class Reintentos403Tests(unittest.TestCase):
+    @staticmethod
+    def respuesta(status_code):
+        respuesta = requests.Response()
+        respuesta.status_code = status_code
+        return respuesta
+
+    @mock.patch("scraping.Http_Client.http_client.uniform", return_value=0)
+    @mock.patch("scraping.Http_Client.http_client.time.sleep")
+    @mock.patch("scraping.Http_Client.http_client.obtener_con_curl")
+    def test_reintenta_solo_403_hasta_recuperar_otro_resultado(
+        self, obtener_curl, sleep, _uniform
+    ):
+        obtener_curl.side_effect = [
+            self.respuesta(403),
+            self.respuesta(403),
+            self.respuesta(403),
+            self.respuesta(200),
+        ]
+        cliente = NewsHTTPClient(usar_curl=True)
+
+        respuesta = cliente.get("https://ejemplo.test/")
+
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertEqual(obtener_curl.call_count, 4)
+        self.assertEqual(sleep.call_args_list.count(mock.call(2)), 3)
+        self.assertIn(mock.call(0), sleep.call_args_list)
+
+    @mock.patch("scraping.Http_Client.http_client.time.sleep")
+    @mock.patch("scraping.Http_Client.http_client.obtener_con_curl")
+    def test_403_permite_8_reintentos_adicionales_y_espera_2_segundos(
+        self, obtener_curl, sleep
+    ):
+        obtener_curl.side_effect = [self.respuesta(403) for _ in range(9)]
+        cliente = NewsHTTPClient(usar_curl=True)
+
+        respuesta = cliente.get("https://ejemplo.test/")
+
+        self.assertEqual(respuesta.status_code, 403)
+        self.assertEqual(obtener_curl.call_count, 9)
+        self.assertEqual(sleep.call_args_list.count(mock.call(2)), 8)
+
+    @mock.patch("scraping.Http_Client.http_client.time.sleep")
+    @mock.patch("scraping.Http_Client.http_client.obtener_con_curl")
+    def test_no_reintenta_otros_codigos_http(self, obtener_curl, sleep):
+        for status_code in (200, 400, 401, 404, 429, 500, 503):
+            with self.subTest(status_code=status_code):
+                obtener_curl.reset_mock()
+                sleep.reset_mock()
+                obtener_curl.side_effect = None
+                obtener_curl.return_value = self.respuesta(status_code)
+                cliente = NewsHTTPClient(usar_curl=True)
+
+                respuesta = cliente.get("https://ejemplo.test/")
+
+                self.assertEqual(respuesta.status_code, status_code)
+                self.assertEqual(obtener_curl.call_count, 1)
+                self.assertNotIn(mock.call(2), sleep.call_args_list)
+
+    @mock.patch("scraping.Http_Client.http_client.time.sleep")
+    @mock.patch("scraping.Http_Client.http_client.obtener_con_curl")
+    def test_no_reintenta_excepciones_de_transporte_ni_otros_errores(
+        self, obtener_curl, sleep
+    ):
+        obtener_curl.side_effect = requests.ConnectionError("sin conexión")
+        cliente = NewsHTTPClient(usar_curl=True)
+
+        with self.assertRaises(requests.ConnectionError):
+            cliente.get("https://ejemplo.test/")
+
+        obtener_curl.assert_called_once()
+        self.assertNotIn(mock.call(2), sleep.call_args_list)
+
+    @mock.patch("scraping.Http_Client.http_client.time.sleep")
+    @mock.patch("scraping.Http_Client.http_client.requests.get")
+    def test_reintentos_403_tambien_cubren_transporte_requests(
+        self, requests_get, sleep
+    ):
+        requests_get.side_effect = [
+            self.respuesta(403),
+            self.respuesta(403),
+            self.respuesta(200),
+        ]
+        cliente = NewsHTTPClient(usar_curl=False)
+
+        respuesta = cliente.get("https://ejemplo.test/")
+
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertEqual(requests_get.call_count, 3)
+        self.assertEqual(sleep.call_args_list.count(mock.call(2)), 2)
+
+
 class CurlClientTests(unittest.TestCase):
     @mock.patch("scraping.Http_Client.curl_client.subprocess.run")
     def test_curl_http2_comprimido_redirecciones_cabeceras_y_respuesta(

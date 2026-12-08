@@ -13,6 +13,10 @@ from .user_agents import (
 )
 
 
+REINTENTOS_403 = 8
+ESPERA_REINTENTO_403 = 2
+
+
 # Cabeceras de navegación comunes para todas las peticiones de los periódicos.
 CABECERAS_NAVEGADOR = {
     "User-Agent": AGENTE_USUARIO_NAVEGADOR,
@@ -38,7 +42,7 @@ class NewsHTTPClient:
 
     def get(self, url, headers=None, ua_category: str = None,
             mutate_ua_prefix: bool = False, allow_bots: bool = False, **kwargs):
-        """Realiza una GET con cabeceras de sesión web y sin reintentos automáticos."""
+        """Realiza una GET; reintenta solo HTTP 403 hasta 8 veces con espera de 2 s."""
 
         cabeceras_llamador = CaseInsensitiveDict(headers or {})
         cabeceras = CaseInsensitiveDict(CABECERAS_NAVEGADOR)
@@ -72,9 +76,30 @@ class NewsHTTPClient:
         time.sleep(uniform(0, 0.5))
 
         tiempo_espera = kwargs.pop("timeout", self.timeout)
+        reintentos_403 = 0
+
+        while True:
+            respuesta = self._realizar_peticion(
+                url=url,
+                cabeceras=cabeceras,
+                tiempo_espera=tiempo_espera,
+                kwargs=kwargs,
+            )
+
+            if respuesta.status_code != 403:
+                return respuesta
+            if reintentos_403 >= REINTENTOS_403:
+                return respuesta
+
+            reintentos_403 += 1
+            time.sleep(ESPERA_REINTENTO_403)
+
+    def _realizar_peticion(self, url, cabeceras, tiempo_espera, kwargs):
+        """Ejecuta una sola petición; el reintento selectivo se gestiona en `get`."""
+        kwargs_llamada = kwargs.copy()
 
         if self.usar_curl:
-            kwargs_restantes = kwargs.copy()
+            kwargs_restantes = kwargs_llamada.copy()
             opciones_curl = {}
             for clave in ("params", "allow_redirects", "verify"):
                 if clave in kwargs_restantes:
@@ -88,12 +113,12 @@ class NewsHTTPClient:
                     **opciones_curl,
                 )
 
-            kwargs = kwargs_restantes | opciones_curl
+            kwargs_llamada = kwargs_restantes | opciones_curl
 
-        kwargs.setdefault("allow_redirects", True)
+        kwargs_llamada.setdefault("allow_redirects", True)
         return requests.get(
             url,
             headers=cabeceras,
             timeout=tiempo_espera,
-            **kwargs,
+            **kwargs_llamada,
         )

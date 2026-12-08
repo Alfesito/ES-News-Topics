@@ -113,8 +113,14 @@ El fallo de una fuente no deberá impedir el procesamiento de las demás.
 - **Si** una fuente no responde, devuelve una respuesta inválida, cambia su
   estructura o no permite completar su extracción, **el sistema deberá**
   marcarla como fallida y continuar con las demás.
-- **Si** una llamada web falla, **el sistema deberá** marcar el intento como
-  fallido sin realizar reintentos automáticos.
+- **Si** una petición web recibe HTTP 403, **el sistema deberá** reintentar
+  esa petición hasta 8 veces adicionales, esperando 2 segundos antes de cada
+  reintento; si finalmente obtiene otro resultado, devolverlo de inmediato; si
+  no, devolver el último 403. El máximo es de 9 peticiones por URL.
+- **Si** una petición web no recibe HTTP 403 pero falla, o recibe otro código
+  HTTP, **el sistema deberá** marcar el intento como fallido sin realizar
+  reintentos automáticos. No se reintentarán errores de transporte, respuestas
+  inválidas ni excepciones distintas de una respuesta con estado 403.
 - **Si** una fuente proporciona resultados válidos antes de fallar, **el sistema
   deberá** conservar esos resultados válidos y marcar la fuente como
   parcialmente fallida.
@@ -305,7 +311,9 @@ El sistema deberá conservar la compatibilidad con el formato JSON existente.
 - Calcular importancia, ranking o tendencias.
 - Procesar etiquetas, inferir etiquetas nuevas o establecer relaciones entre
   etiquetas.
-- Reintentar automáticamente llamadas web fallidas.
+- Reintentar automáticamente llamadas web fallidas por causas distintas de
+  HTTP 403. Las respuestas HTTP 403 admiten hasta 8 reintentos adicionales con
+  una espera de 2 segundos por petición, como se define en RF-5.
 - Añadir, renombrar o migrar campos del contrato JSON.
 - Crear una interfaz de usuario específica para visualizar los resultados.
 - Cambiar la estructura o el contrato de datos consumido por el frontend.

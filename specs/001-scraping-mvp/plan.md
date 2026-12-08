@@ -43,7 +43,9 @@ procesarlas.
 
 El transporte común gestionará llamadas web, respuestas vacías, respuestas
 inválidas y errores de comunicación. Cada llamada tendrá un límite operativo
-definido en la implementación. No habrá reintentos automáticos.
+definido en la implementación. Una respuesta HTTP 403 se reintentará hasta 8
+veces adicionales, con una espera de 2 segundos antes de cada reintento; no se
+reintentará ningún otro error, código HTTP, respuesta inválida ni excepción.
 
 Todas las peticiones incorporarán cabeceras de navegación compatibles,
 incluido un User-Agent de Chrome actualizado, `Accept`, `Accept-Language`,
@@ -418,16 +420,21 @@ proceso.
 
 **Cubre:** RF-8, RF-9, RF-10.
 
-### 6.6. Sin reintentos automáticos
+### 6.6. Reintentos limitados únicamente por HTTP 403
 
-**Decisión:** una llamada fallida se registra como fallida y la fuente continúa
-según los resultados válidos ya obtenidos.
+**Decisión:** una respuesta HTTP 403 se reintenta hasta 8 veces adicionales por
+petición, con una espera de 2 segundos antes de cada reintento. Cualquier otro
+resultado devuelve inmediatamente; agotar los reintentos devuelve el último
+403. Una llamada fallida no bloquea los resultados válidos ya obtenidos ni la
+continuación de la fuente.
 
-**Justificación:** es el comportamiento explícito de RF-5 y evita tiempos
-impredecibles y carga adicional sobre terceros.
+**Justificación:** es el comportamiento explícito de RF-5 y permite superar
+rechazos anti-bot intermitentes sin multiplicar reintentos sobre errores de
+transporte, respuestas inválidas, excepciones ni otros códigos HTTP.
 
-**Alternativa descartada:** reintentos automáticos. Cambiarían el contrato de
-error y no están autorizados por la especificación.
+**Alternativa descartada:** reintentos automáticos generales. Añadirían carga y
+tiempos impredecibles sobre terceros; los reintentos restantes no están
+autorizados por la especificación.
 
 **Cubre:** RF-5, RF-6 y RF-7.
 
@@ -488,7 +495,10 @@ pérdida de datos.
   filtran ni deduplican etiquetas originales; se conserva toda tipografía
   española y puntuación original.
 - **RF-5:** fallo de transporte, respuesta inválida, cambio de estructura,
-  resultados válidos antes de fallar y varias fuentes fallidas.
+  resultados válidos antes de fallar y varias fuentes fallidas. Un HTTP 403 se
+  reintenta hasta 8 veces con espera de 2 segundos y sale inmediatamente ante
+  cualquier otro resultado; ningún otro error se reintenta; se agota el máximo;
+  pruebas fallidas y pruebas que recuperan un 200.
 - **RF-6:** fallo parcial sin borrado; fuente sin resultados válidos; histórico
   ilegible; error de persistencia; datos anteriores intactos.
 - **RF-7:** resumen completo, parcial y fallido; motivos y contadores; fallo del

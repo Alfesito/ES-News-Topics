@@ -1,3 +1,5 @@
+import requests
+
 from scraping.Scraper.Base_Scraper import NewsScraperBase
 
 class ElPaisScraper(NewsScraperBase):
@@ -40,10 +42,15 @@ class ElPaisScraper(NewsScraperBase):
                         date_raw = date_spans[-1].get('datetime') or date_spans[-1].text.strip()
                 
                 datetime_str = self.date.normalizedatetime(date_raw)
-                article_details = self.scrape_article_details(link)
+                try:
+                    article_details = self.scrape_article_details(link)
+                except requests.RequestException as error:
+                    print(f"⚠️ El País: artículo omitido por un error HTTP: {link} ({error})")
+                    continue
+
                 final_title = article_details.get('title', list_title) or list_title
                 article_id = self.idgen.generate_id_from_url(link) if link else self.idgen.generateshortid('ElPais', datetime_str, final_title)
-                
+
                 ordered_article = self.article.create_ordered_article(
                     'El País', article_id, datetime_str, article_details.get('tags', []),
                     final_title, article_details.get('subtitle', ''), link, article_details.get('author', author),

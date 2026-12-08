@@ -159,7 +159,8 @@ def obtener_con_curl(
     """Realiza una petición GET con Curl HTTP/2, compresión y redirecciones.
 
     Devuelve una respuesta compatible con ``requests.Response``. No realiza
-    reintentos automáticos. Los errores de transporte se informan en español.
+    reintentos propios; `NewsHTTPClient` gestiona el reintento selectivo por
+    HTTP 403. Los errores de transporte se informan en español.
     """
     url = _url_con_params(url, params)
 

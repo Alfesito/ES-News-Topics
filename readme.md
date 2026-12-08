@@ -17,7 +17,7 @@ repositorio.
   de noticias base.
 - `scraping/Utils/Article_Utils.py`: construcción del artículo con contrato
   compatible.
-- `news_json/`: datos JSON versionados que sirven de salida.
+- `data/`: datos JSON versionados que sirven de salida.
 
 ## Puesta en marcha
 
@@ -40,9 +40,9 @@ python -m scraping.scraper_cron
 ## Flujo de datos
 
 1. `scraping/scraper_cron.py` extrae noticias sin procesamiento adicional.
-2. El scraping actualiza `news_json/noticias_completas.json`, histórico activo
+2. El scraping actualiza `data/noticias_completas.json`, histórico activo
    de siete días.
-3. El scraping actualiza `news_json/noticias_72h.json`, selección independiente
+3. El scraping actualiza `data/noticias_72h.json`, selección independiente
    de noticias detectadas en las últimas 72 horas.
 4. No se generan salidas de diagnóstico, tendencias, ni archivos de relaciones.
 
@@ -68,7 +68,7 @@ El modelo de artículo incluye `id`, `newspaper`, `date`, `tags`, `title`,
   pueden escribir sobre los JSON versionados y dependen de terceros.
 - Las páginas de periódicos cambian con frecuencia; cuando un scraper falle,
   contrasta HTML/fixtures y limita el cambio a ese medio.
-- Los JSON de `news_json/` son datos de aplicación, no archivos temporales.
+- Los JSON de `data/` son datos de aplicación, no archivos temporales.
 - Las pruebas locales son deterministas y sin red.
 
 ```bash

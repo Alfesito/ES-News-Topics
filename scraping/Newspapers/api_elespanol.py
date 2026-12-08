@@ -1,10 +1,57 @@
 from scraping.Scraper.Base_Scraper import NewsScraperBase
 from urllib.parse import urljoin
+import json
 import re
+
+
+def _nombres_autor_json_ld(valor):
+    """Extrae nombres explícitos de autor de un valor JSON-LD."""
+    if isinstance(valor, str):
+        return [valor.strip()] if valor.strip() else []
+    if isinstance(valor, dict):
+        nombre = valor.get('name') or valor.get('author') or valor.get('creator')
+        return _nombres_autor_json_ld(nombre)
+    if isinstance(valor, list):
+        nombres = []
+        for elemento in valor:
+            nombres.extend(_nombres_autor_json_ld(elemento))
+        return nombres
+    return []
+
+
+def _autor_json_ld(soup):
+    """Obtiene autor real de metadatos JSON-LD, si existe."""
+    for script in soup.find_all('script', type='application/ld+json'):
+        try:
+            datos = json.loads(script.string or script.get_text() or '')
+        except (json.JSONDecodeError, TypeError):
+            continue
+
+        cola = [datos]
+        while cola:
+            elemento = cola.pop(0)
+            if isinstance(elemento, list):
+                cola.extend(elemento)
+                continue
+            if not isinstance(elemento, dict):
+                continue
+
+            nombres = _nombres_autor_json_ld(elemento.get('author'))
+            if not nombres:
+                nombres = _nombres_autor_json_ld(elemento.get('creator'))
+            if nombres:
+                return ', '.join(nombres)
+
+            grafo = elemento.get('@graph')
+            if isinstance(grafo, list):
+                cola.extend(grafo)
+
+    return ''
+
 
 class ElEspanolScraper(NewsScraperBase):
     def __init__(self):
-        super().__init__('elespanol.com')
+        super().__init__('El Español')
 
     def _scrape_list_articles(self, soup, base_url):
         results = []
@@ -19,10 +66,11 @@ class ElEspanolScraper(NewsScraperBase):
             title = self.text.cleantext(a_tag.get('title') or a_tag.text)
             if not title or len(title) < 8:
                 continue
-            link = a_tag.get('href', '')
-            if link.startswith('/'):
-                link = urljoin('https://www.elespanol.com', link)
-            elif not link.startswith('http'):
+            enlace = (a_tag.get('href') or '').strip()
+            if not enlace or enlace.startswith(("#", "javascript:", "mailto:")):
+                continue
+            link = urljoin(base_url, enlace)
+            if not link.startswith(('http://', 'https://')):
                 continue
 
             # fecha
@@ -30,18 +78,21 @@ class ElEspanolScraper(NewsScraperBase):
             date_raw = time_tag.get('datetime') if time_tag else ''
             datetimestr = self.date.normalizedatetime(date_raw)
 
-            details = self.scrape_article_details(link)
-            final_title = details.get('title', title) or title
+            try:
+                details = self.scrape_article_details(link)
+                final_title = details.get('title', title) or title
 
-            articleid = self.idgen.generate_id_from_url(link) if link else self.idgen.generateshortid('ElEspanol', datetimestr, final_title)
+                articleid = self.idgen.generate_id_from_url(link) if link else self.idgen.generateshortid('ElEspanol', datetimestr, final_title)
 
-            ordered = self.article.create_ordered_article(
-                'El Español', articleid, datetimestr, details.get('tags', []),
-                final_title, details.get('subtitle', ''), link, details.get('author', ''),
-                details.get('image', {'url': '', 'credits': ''}),
-                details.get('body', '')
-            )
-            results.append(ordered)
+                ordered = self.article.create_ordered_article(
+                    'El Español', articleid, datetimestr, details.get('tags', []),
+                    final_title, details.get('subtitle', ''), link, details.get('author', ''),
+                    details.get('image', {'url': '', 'credits': ''}),
+                    details.get('body', '')
+                )
+                results.append(ordered)
+            except Exception as error:
+                print(f"⚠️ El Español: artículo omitido por un error ({type(error).__name__}): {link} ({error})")
         return results
 
     def _scrape_article_details(self, soup):
@@ -49,19 +100,48 @@ class ElEspanolScraper(NewsScraperBase):
         title_elem = soup.find(['h1', 'h2'])
         title = self.text.cleantext(title_elem) if title_elem else ''
 
-        # SUBTITLE
-        subtitle_elem = (soup.select_one('p.subtitulo') or soup.select_one('p.lead') or soup.find('h2'))
+        # SUBTITLE / bajada
+        subtitle_elem = (
+            soup.select_one('p.subtitulo') or
+            soup.select_one('p.lead') or
+            soup.select_one('.subtitle') or
+            soup.select_one('.subtitulo') or
+            soup.select_one('.bajada') or
+            soup.select_one('.lead') or
+            soup.select_one('.standfirst') or
+            soup.select_one('.summary') or
+            soup.select_one('.deck') or
+            soup.select_one('.main__apertura-subtitle') or
+            soup.select_one('.main__apertura-subtext') or
+            soup.select_one('h2.subtitle') or
+            soup.select_one('h2.subtitulo') or
+            soup.find('h2')
+        )
         subtitle = self.text.cleantext(subtitle_elem) if subtitle_elem else ''
 
         # AUTHOR
         author = ''
-        auth = soup.select_one('a[rel="author"], .author, .autor, .byline')
+        auth = (
+            soup.select_one('a[rel="author"]') or
+            soup.select_one('.data-name a') or
+            soup.select_one('.data-name') or
+            soup.select_one('.art__author') or
+            soup.select_one('.author_name') or
+            soup.select_one('.author-name') or
+            soup.select_one('.article-author') or
+            soup.select_one('.article__author') or
+            soup.select_one('.byline') or
+            soup.select_one('.autor') or
+            soup.select_one('.author')
+        )
         if auth:
             author = self.text.cleantext(auth)
         else:
             meta_author = soup.find('meta', attrs={'name': 'author'})
             if meta_author:
                 author = meta_author.get('content', '').strip()
+            if not author:
+                author = _autor_json_ld(soup)
 
         # Limpiar el author si contiene "Publicada" o "Publicado"
         if author:
@@ -90,7 +170,7 @@ class ElEspanolScraper(NewsScraperBase):
         if body_container:
             paragraphs = body_container.find_all('p')
         else:
-            paragraphs = soup.find_all('p')[:30]
+            paragraphs = soup.find_all('p')
 
         body_parts = []
         for p in paragraphs:
@@ -109,10 +189,8 @@ class ElEspanolScraper(NewsScraperBase):
             low = t.lower()
             if 'publicidad' in low or 'anuncio' in low:
                 continue
-            if len(t) < 30:
-                continue
             body_parts.append(t)
-        body = ' '.join(body_parts)[:5000]
+        body = ' '.join(body_parts)
 
         # Las etiquetas originales se entregan sin procesar.
 
@@ -134,10 +212,10 @@ class ElEspanolScraper(NewsScraperBase):
             if fig:
                 if fig.select_one('img, picture'):
                     description = fig.select_one('.article-media__caption-description')
-                    author = fig.select_one('.article-media__caption-author')
+                    imagen_autora = fig.select_one('.article-media__caption-author')
                     provider = fig.select_one('.article-media__caption-provider')
                     caption_text = self.text.cleantext(description) if description else ''
-                    caption_author = self.text.cleantext(author) if author else ''
+                    caption_author = self.text.cleantext(imagen_autora) if imagen_autora else ''
                     caption_provider = self.text.cleantext(provider) if provider else ''
 
             if not fig:

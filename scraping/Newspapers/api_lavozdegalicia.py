@@ -4,7 +4,7 @@ import re
 
 class LaVozDeGaliciaScraper(NewsScraperBase):
     def __init__(self):
-        super().__init__('lavozdegalicia.es')
+        super().__init__('La Voz De Galicia')
 
     def _scrape_list_articles(self, soup, base_url):
         results = []
@@ -18,10 +18,11 @@ class LaVozDeGaliciaScraper(NewsScraperBase):
             title = self.text.cleantext(a_tag.get('title') or a_tag.text)
             if not title or len(title) < 8:
                 continue
-            link = a_tag.get('href', '')
-            if link.startswith('/'):
-                link = urljoin('https://www.lavozdegalicia.es', link)
-            elif not link.startswith('http'):
+            enlace = (a_tag.get('href') or '').strip()
+            if not enlace or enlace.startswith(("#", "javascript:", "mailto:")):
+                continue
+            link = urljoin(base_url, enlace)
+            if not link.startswith(('http://', 'https://')):
                 continue
 
             list_author = ''
@@ -33,19 +34,22 @@ class LaVozDeGaliciaScraper(NewsScraperBase):
             date_raw = time_tag.get('datetime') if time_tag else ''
             datetimestr = self.date.normalizedatetime(date_raw)
 
-            details = self.scrape_article_details(link)
-            final_title = details.get('title', title) or title
-            final_author = details.get('author', list_author) or list_author
+            try:
+                details = self.scrape_article_details(link)
+                final_title = details.get('title', title) or title
+                final_author = details.get('author', list_author) or list_author
 
-            articleid = self.idgen.generate_id_from_url(link) if link else self.idgen.generateshortid('LaVozDeGalicia', datetimestr, final_title)
+                articleid = self.idgen.generate_id_from_url(link) if link else self.idgen.generateshortid('LaVozDeGalicia', datetimestr, final_title)
 
-            ordered = self.article.create_ordered_article(
-                'La Voz de Galicia', articleid, datetimestr, details.get('tags', []),
-                final_title, details.get('subtitle', ''), link, final_author,
-                details.get('image', {'url': '', 'credits': ''}),
-                details.get('body', '')
-            )
-            results.append(ordered)
+                ordered = self.article.create_ordered_article(
+                    'La Voz De Galicia', articleid, datetimestr, details.get('tags', []),
+                    final_title, details.get('subtitle', ''), link, final_author,
+                    details.get('image', {'url': '', 'credits': ''}),
+                    details.get('body', '')
+                )
+                results.append(ordered)
+            except Exception as error:
+                print(f"⚠️ La Voz De Galicia: artículo omitido por un error ({type(error).__name__}): {link} ({error})")
         return results[:25]
 
     def _scrape_article_details(self, soup):
@@ -53,13 +57,31 @@ class LaVozDeGaliciaScraper(NewsScraperBase):
         title_elem = soup.find(['h1', 'h2'])
         title = self.text.cleantext(title_elem) if title_elem else ''
 
-        # SUBTITLE
-        subtitle_elem = (soup.select_one('.subtitle, p.lead') or soup.find('h2'))
+        # SUBTITLE / bajada
+        subtitle_elem = (
+            soup.select_one('.subtitle.t-bld') or
+            soup.select_one('.subtitle') or
+            soup.select_one('.subtitulo') or
+            soup.select_one('.bajada') or
+            soup.select_one('p.lead') or
+            soup.select_one('.lead') or
+            soup.select_one('h3.subtitle') or
+            soup.select_one('h2.subtitle') or
+            soup.select_one('h2.subtitulo')
+        )
         subtitle = self.text.cleantext(subtitle_elem) if subtitle_elem else ''
 
         # AUTHOR
         author = ''
-        auth = soup.select_one('a[rel="author"], .author, .autor, .byline, .firma a')
+        auth = (
+            soup.select_one('a[rel="author"]') or
+            soup.select_one('.a-min-author') or
+            soup.select_one('.author_name') or
+            soup.select_one('.autor') or
+            soup.select_one('.byline') or
+            soup.select_one('.firma a') or
+            soup.select_one('.author')
+        )
         if auth:
             author = self.text.cleantext(auth)
         else:
@@ -76,16 +98,24 @@ class LaVozDeGaliciaScraper(NewsScraperBase):
             meta_tags = soup.find_all('meta', attrs={'property': 'article:tag'})
             tags = [t.get('content', '') for t in meta_tags if t.get('content')]
 
-        # BODY: fallbacks robustos para La Voz de Galicia
-        body_container = (soup.find('div', class_=re.compile(r'(article-body|article__body|cuerpo|articulo|content|article-body__content|articleText)'))
-                          or soup.find('article') or soup.find('main'))
+        # BODY: contenedor principal `article.root`, con respaldos robustos.
+        candidatos_cuerpo = [
+            soup.select_one('article.root.container'),
+            soup.select_one('article.root'),
+            soup.find('div', class_=re.compile(r'(article-body|article__body|cuerpo|articulo|content|article-body__content|articleText)')),
+            soup.find('article'),
+            soup.find('main'),
+        ]
+        body_container = next(
+            (contenedor for contenedor in candidatos_cuerpo if contenedor and contenedor.find('p')),
+            soup.find('article') or soup.find('main'),
+        )
         paragraphs = []
         if body_container:
-            # Priorizar párrafos con clase o role específica y luego cualquier <p>
-            paragraphs = body_container.find_all('p', class_=re.compile(r'(paragraph|p|texto|article-paragraph)')) or body_container.find_all('p')
-            paragraphs = paragraphs[:30]
+            # Priorizar párrafos con clase o role específica y luego cualquier <p>.
+            paragraphs = body_container.find_all('p', class_=re.compile(r'(txt|paragraph|texto|article-paragraph)')) or body_container.find_all('p')
         else:
-            paragraphs = soup.find_all('p')[:30]
+            paragraphs = soup.find_all('p')
 
         body_parts = []
         for p in paragraphs:
@@ -93,14 +123,11 @@ class LaVozDeGaliciaScraper(NewsScraperBase):
             if not t:
                 continue
             low = t.lower()
-            # evitar eliminar párrafos largos que mencionen 'publicidad' en contexto legítimo
+            # Evitar avisos breves de publicidad o anuncios; no filtrar párrafos largos.
             if (len(t) < 40) and ('publicidad' in low or 'anuncio' in low):
                 continue
-            # aceptar párrafos por número de palabras para evitar falsos negativos
-            if len(t.split()) < 6:
-                continue
             body_parts.append(t)
-        body = ' '.join(body_parts)[:5000]
+        body = ' '.join(body_parts)
 
         # Las etiquetas originales se entregan sin procesar.
 

@@ -19,10 +19,11 @@ class LaVanguardiaScraper(NewsScraperBase):
             title = self.text.cleantext(a_tag.get('title') or a_tag.text)
             if not title or len(title) < 8:
                 continue
-            link = a_tag.get('href', '')
-            if link.startswith('/'):
-                link = urljoin('https://www.lavanguardia.com', link)
-            elif not link.startswith('http'):
+            enlace = (a_tag.get('href') or '').strip()
+            if not enlace or enlace.startswith(("#", "javascript:", "mailto:")):
+                continue
+            link = urljoin(base_url, enlace)
+            if not link.startswith(('http://', 'https://')):
                 continue
 
             # autor en card
@@ -35,19 +36,22 @@ class LaVanguardiaScraper(NewsScraperBase):
             date_raw = time_tag.get('datetime') if time_tag else ''
             datetimestr = self.date.normalizedatetime(date_raw)
 
-            details = self.scrape_article_details(link)
-            final_title = details.get('title', title) or title
-            final_author = details.get('author', list_author) or list_author
+            try:
+                details = self.scrape_article_details(link)
+                final_title = details.get('title', title) or title
+                final_author = details.get('author', list_author) or list_author
 
-            articleid = self.idgen.generate_id_from_url(link) if link else self.idgen.generateshortid('LaVanguardia', datetimestr, final_title)
+                articleid = self.idgen.generate_id_from_url(link) if link else self.idgen.generateshortid('LaVanguardia', datetimestr, final_title)
 
-            ordered = self.article.create_ordered_article(
-                'La Vanguardia', articleid, datetimestr, details.get('tags', []),
-                final_title, details.get('subtitle', ''), link, final_author,
-                details.get('image', {'url': '', 'credits': ''}),
-                details.get('body', '')
-            )
-            results.append(ordered)
+                ordered = self.article.create_ordered_article(
+                    'La Vanguardia', articleid, datetimestr, details.get('tags', []),
+                    final_title, details.get('subtitle', ''), link, final_author,
+                    details.get('image', {'url': '', 'credits': ''}),
+                    details.get('body', '')
+                )
+                results.append(ordered)
+            except Exception as error:
+                print(f"⚠️ La Vanguardia: artículo omitido por un error ({type(error).__name__}): {link} ({error})")
         return results[:25]
 
     def _scrape_article_details(self, soup):
@@ -55,13 +59,30 @@ class LaVanguardiaScraper(NewsScraperBase):
         title_elem = soup.find('h1')
         title = self.text.cleantext(title_elem) if title_elem else ''
 
-        # SUBTITLE
-        subtitle_elem = (soup.select_one('p.lead') or soup.select_one('h2.subtitulo') or soup.find('h2'))
+        # SUBTITLE / bajada
+        subtitle_elem = (
+            soup.select_one('p.lead') or
+            soup.select_one('.lead') or
+            soup.select_one('.subtitle') or
+            soup.select_one('.subtitulo') or
+            soup.select_one('.bajada') or
+            soup.select_one('.summary') or
+            soup.select_one('.deck') or
+            soup.select_one('.standfirst') or
+            soup.select_one('.article-subtitle') or
+            soup.select_one('.article-subtitulo') or
+            soup.select_one('.article__subtitle') or
+            soup.select_one('.bc-acciona__lead') or
+            soup.select_one('.supra-title') or
+            soup.select_one('h2.subtitulo') or
+            soup.select_one('h2.subtitle') or
+            soup.select_one('h2.lead')
+        )
         subtitle = self.text.cleantext(subtitle_elem) if subtitle_elem else ''
 
-        # AUTHOR: buscar a[rel=author] o .byline o meta[name=author]
+        # AUTHOR: clases habituales y meta[name=author]
         author = ''
-        auth = soup.select_one('a[rel="author"], .byline a, .byline, .autor, .nota__autor a')
+        auth = soup.select_one('a[rel="author"], .author_name, .byline a, .byline, .autor, .nota__autor a, .author')
         if auth:
             author = self.text.cleantext(auth)
         else:
@@ -87,18 +108,25 @@ class LaVanguardiaScraper(NewsScraperBase):
             meta_tags = soup.find_all('meta', attrs={'property': 'article:tag'})
             tags = [t.get('content', '') for t in meta_tags if t.get('content')]
 
-        # BODY: buscar contenedores habituales y el bloque específico de La Vanguardia
-        body_container = (soup.find('div', class_='article-modules') or
-                          soup.find('div', itemprop='articleBody') or
-                          soup.find('div', class_=re.compile(r'(article-modules|article-body|cuerpo|content|entry|contenido)')) or
-                          soup.find('article') or soup.find('main'))
+        # BODY: contenedor principal actual `.article_story`, con respaldos.
+        candidatos_cuerpo = [
+            soup.find('div', class_='article_story'),
+            soup.find('div', class_='article-modules'),
+            soup.find('div', itemprop='articleBody'),
+            soup.find('div', class_=re.compile(r'(article-modules|article-body|cuerpo|content|entry|contenido)')),
+            soup.find('article'),
+            soup.find('main'),
+        ]
+        body_container = next(
+            (contenedor for contenedor in candidatos_cuerpo if contenedor and contenedor.find('p')),
+            soup.find('article') or soup.find('main'),
+        )
         paragraphs = []
         if body_container:
-            # Priorizar párrafos con clase 'paragraph' dentro del módulo, si no hay, tomar cualquier <p>
+            # Priorizar párrafos con clase 'paragraph'; si no hay, tomar cualquier <p>.
             paragraphs = body_container.find_all('p', class_=re.compile(r'paragraph')) or body_container.find_all('p')
-            paragraphs = paragraphs[:30]
         else:
-            paragraphs = soup.find_all('p')[:30]
+            paragraphs = soup.find_all('p')
 
         body_parts = []
         for p in paragraphs:
@@ -108,11 +136,8 @@ class LaVanguardiaScraper(NewsScraperBase):
             low = t.lower()
             if 'publicidad' in low or 'anuncio' in low:
                 continue
-            # aceptar párrafos más cortos (umbral 30) y conservar el ritmo original
-            if len(t) < 30:
-                continue
             body_parts.append(t)
-        body = ' '.join(body_parts)[:5000]
+        body = ' '.join(body_parts)
 
         # Las etiquetas originales se entregan sin procesar.
 

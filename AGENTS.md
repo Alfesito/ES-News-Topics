@@ -35,7 +35,7 @@ reglas, detente y pide confirmación explícita.
 
 ```text
 scraping/       extracción de artículos
-news_json/      noticias persistidas y versionadas
+data/         noticias persistidas y versionadas
 tests/          pruebas deterministas sin red
 specs/          especificaciones del producto
 ```
@@ -51,8 +51,8 @@ specs/          especificaciones del producto
 - Para el MVP definido en `specs/001-scraping-mvp/spec.md`, ABC forma parte de
   las diez fuentes incluidas.
 
-El orquestador escribe `news_json/noticias_completas.json` y
-`news_json/noticias_72h.json`. La salida `noticias_72h` contiene la selección
+El orquestador escribe `data/noticias_completas.json` y
+`data/noticias_72h.json`. La salida `noticias_72h` contiene la selección
 de las últimas 72 horas. No lo ejecutes durante una validación normal.
 
 No añadir lógica de procesamiento, tendencias, ranking, diccionario, inferencia,

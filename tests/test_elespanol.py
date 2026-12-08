@@ -7,6 +7,52 @@ from scraping.Utils.Image_Utils import ImageUtils
 
 
 class ElEspanolTests(unittest.TestCase):
+    def test_credito_de_imagen_no_sobrescribe_autor_del_articulo(self):
+        html = """
+        <html><body><article>
+          <h1>Título real de la noticia</h1>
+          <a rel="author">Alberto Cheli</a>
+          <section class="article-media">
+            <img src="imagen.jpg" alt="Imagen">
+            <div class="article-media__caption">
+              <span class="article-media__caption-description">Pie de foto</span>
+              <span class="article-media__caption-author">Reuters</span>
+              <span class="article-media__caption-provider">Agencia</span>
+            </div>
+          </section>
+        </article></body></html>
+        """
+        scraper = ElEspanolScraper()
+
+        detalles = scraper._scrape_article_details(BeautifulSoup(html, "html.parser"))
+
+        self.assertEqual(detalles["author"], "Alberto Cheli")
+        self.assertNotEqual(detalles["author"], "Reuters")
+        self.assertIn("Reuters", detalles["image"]["credits"])
+
+    def test_usa_subtitulo_amp_y_autor_json_ld_cuando_no_hay_marca_html(self):
+        html = """
+        <html><head>
+          <script type="application/ld+json">
+            {
+              "@type": "AdvertiserContentArticle",
+              "headline": "Título real",
+              "author": [{"@type": "Person", "name": "Estibaliz Urcelay"}]
+            }
+          </script>
+        </head><body><article>
+          <h1>Título real</h1>
+          <h2 class="main__apertura-subtitle">Bajada real en formato AMP</h2>
+          <p class="section__text">Párrafo del cuerpo con contenido suficiente.</p>
+        </article></body></html>
+        """
+        scraper = ElEspanolScraper()
+
+        detalles = scraper._scrape_article_details(BeautifulSoup(html, "html.parser"))
+
+        self.assertEqual(detalles["subtitle"], "Bajada real en formato AMP")
+        self.assertEqual(detalles["author"], "Estibaliz Urcelay")
+
     def test_extrae_imagen_principal_y_creditos_sin_foto_de_autor(self):
         html = """
         <html><head>

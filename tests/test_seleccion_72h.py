@@ -37,7 +37,7 @@ class Seleccion72HorasTests(unittest.TestCase):
             scrape_all(
                 scrapers={"Medio": FuenteConNoticiaNueva},
                 urls={"Medio": ["https://ejemplo.test"]},
-                news_json_dir=salida,
+                data_dir=salida,
                 ahora=None,
                 sleep_seconds=0,
             )
@@ -67,7 +67,7 @@ class Seleccion72HorasTests(unittest.TestCase):
             scrape_all(
                 scrapers={},
                 urls={},
-                news_json_dir=salida,
+                data_dir=salida,
                 ahora=ahora,
                 sleep_seconds=0,
             )

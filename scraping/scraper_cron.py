@@ -26,7 +26,7 @@ from scraping.Newspapers.api_lavozdegalicia import LaVozDeGaliciaScraper
 from scraping.Newspapers.api_publico import PublicoScraper
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-NEWS_JSON_DIR = PROJECT_ROOT / "data"
+DATA_DIR = PROJECT_ROOT / "data"
 
 SCRAPERS = {
     "El Diario": ElDiarioScraper,
@@ -223,6 +223,7 @@ def _scrape_scrapers(
     urls_base: dict[str, list[str]],
     urls: dict[str, list[str]] | None,
     sleep_seconds: float,
+    contadores_descartadas: dict[str, int] | None = None,
 ) -> list[dict[str, Any]]:
     all_articles: list[dict[str, Any]] = []
     for domain, scraper_class in scrapers.items():
@@ -243,22 +244,33 @@ def _scrape_scrapers(
                         details = scraper.scrape_article_details(url)
                         date_str = scraper.date.normalizedatetime()
                         article_id = scraper.idgen.generate_id_from_url(url)
-                        results = [
-                            scraper.article.create_ordered_article(
-                                scraper.name,
-                                article_id,
-                                date_str,
-                                details.get("tags", []),
-                                details.get("title", ""),
-                                details.get("subtitle", ""),
-                                url,
-                                details.get("author", "Redacción"),
-                                details.get("image", {"url": "", "credits": ""}),
-                                details.get("body", ""),
-                            )
-                        ]
+                        articulo_individual = scraper.article.create_ordered_article(
+                            scraper.name,
+                            article_id,
+                            date_str,
+                            details.get("tags", []),
+                            details.get("title", ""),
+                            details.get("subtitle", ""),
+                            url,
+                            details.get("author", ""),
+                            details.get("image", {"url": "", "credits": ""}),
+                            details.get("body", ""),
+                        )
+                        if _noticia_valida(articulo_individual):
+                            results = [articulo_individual]
+                        else:
+                            print("     ❌ Fallback artículo individual no válido")
+                            if contadores_descartadas is not None:
+                                contadores_descartadas["fallback"] = (
+                                    contadores_descartadas.get("fallback", 0) + 1
+                                )
+                            continue
                     except Exception:
                         print("     ❌ Fallback artículo individual falló")
+                        if contadores_descartadas is not None:
+                            contadores_descartadas["fallback"] = (
+                                contadores_descartadas.get("fallback", 0) + 1
+                            )
                         continue
 
                 for art in results:
@@ -279,12 +291,12 @@ def _scrape_scrapers(
 def scrape_all(
     scrapers: dict[str, type] | None = None,
     urls: dict[str, list[str]] | None = None,
-    news_json_dir: Path | None = None,
+    data_dir: Path | None = None,
     ahora: datetime | None = None,
     sleep_seconds: float = 2.0,
 ) -> list[dict[str, Any]]:
     """Scrapea, persiste noticias base y devuelve histórico reciente."""
-    output_dir = news_json_dir or NEWS_JSON_DIR
+    output_dir = data_dir or DATA_DIR
     output_dir.mkdir(parents=True, exist_ok=True)
     ahora_proporcionado = ahora
     ahora = _a_utc(ahora or datetime.now(timezone.utc))
@@ -296,9 +308,18 @@ def scrape_all(
         base_urls = {}
 
     print("🚀 INICIO SCRAPING (unificado, solo extracción)")
-    articulos_extraidos = _scrape_scrapers(scrapers, base_urls, urls, sleep_seconds)
+    contadores_descartadas: dict[str, int] = {"fallback": 0}
+    articulos_extraidos = _scrape_scrapers(
+        scrapers,
+        base_urls,
+        urls,
+        sleep_seconds,
+        contadores_descartadas=contadores_descartadas,
+    )
     all_articles = [art for art in articulos_extraidos if _noticia_valida(art)]
-    numero_descartadas = len(articulos_extraidos) - len(all_articles)
+    numero_descartadas = (
+        len(articulos_extraidos) - len(all_articles) + contadores_descartadas["fallback"]
+    )
     print(f"\n📊 BRUTO: {len(articulos_extraidos)} artículos")
     print(f"⚠️ Descartadas por no ser válidas: {numero_descartadas}")
 

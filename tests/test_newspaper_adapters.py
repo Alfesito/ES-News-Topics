@@ -54,12 +54,12 @@ ADAPTADORES = {
         "url_lista": "https://www.elespanol.com/",
         "newspaper": "El Español",
     },
-    "La Voz de Galicia": {
+    "La Voz De Galicia": {
         "modulo": "scraping.Newspapers.api_lavozdegalicia",
         "clase": "LaVozDeGaliciaScraper",
         "slug": "lavoz",
         "url_lista": "https://www.lavozdegalicia.es/",
-        "newspaper": "La Voz de Galicia",
+        "newspaper": "La Voz De Galicia",
     },
     "El Mundo": {
         "modulo": "scraping.Newspapers.api_elmundo",

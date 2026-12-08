@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from scraping.scraper_cron import scrape_all
+from scraping.Newspapers.api_elpais import ElPaisScraper
 
 
 def noticia(identificador: str, **cambios) -> dict:
@@ -36,7 +37,7 @@ def ejecutar_con_historico(historico: list[dict], salida: Path) -> tuple[list[di
     scrape_all(
         scrapers={},
         urls={},
-        news_json_dir=salida,
+        data_dir=salida,
         ahora=datetime.now(timezone.utc),
         sleep_seconds=0,
     )
@@ -86,7 +87,7 @@ class NoticiasValidasTests(unittest.TestCase):
             scrape_all(
                 scrapers={"Medio": FuenteMixta},
                 urls={"Medio": ["https://ejemplo.test"]},
-                news_json_dir=salida,
+                data_dir=salida,
                 ahora=None,
                 sleep_seconds=0,
             )
@@ -113,7 +114,7 @@ class NoticiasValidasTests(unittest.TestCase):
                 scrape_all(
                     scrapers={"Medio": FuenteMixta},
                     urls={"Medio": ["https://ejemplo.test"]},
-                    news_json_dir=salida,
+                    data_dir=salida,
                     sleep_seconds=0,
                 )
             # El aviso no impide conservar las noticias válidas.
@@ -130,6 +131,32 @@ class NoticiasValidasTests(unittest.TestCase):
         self.assertIn("Revisa la salida del scraping", avisos[0])
         self.assertEqual([articulo["id"] for articulo in completas], ["abierta"])
 
+    def test_workflow_avisa_si_fallback_de_seccion_no_produce_noticia_valida(self):
+        class FuenteVacia(ElPaisScraper):
+            def scrape_list_page(self, url):
+                return []
+
+            def scrape_article_details(self, url):
+                return {}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            salida = Path(tmp)
+            (salida / "noticias_completas.json").write_text("[]", encoding="utf-8")
+            salida_terminal = StringIO()
+            with redirect_stdout(salida_terminal):
+                scrape_all(
+                    scrapers={"Medio": FuenteVacia},
+                    urls={"Medio": ["https://ejemplo.test/internacional/"]},
+                    data_dir=salida,
+                    sleep_seconds=0,
+                )
+
+        mensajes = salida_terminal.getvalue().splitlines()
+        self.assertIn("⚠️ Descartadas por no ser válidas: 1", mensajes)
+        avisos = [m for m in mensajes if m.startswith("::warning title=Noticias no válidas::")]
+        self.assertEqual(len(avisos), 1)
+        self.assertIn("Se han descartado 1 noticias no válidas", avisos[0])
+
     def test_workflow_no_avisa_si_todas_las_noticias_son_validas(self):
         class FuenteValida:
             def scrape_list_page(self, url):
@@ -143,7 +170,7 @@ class NoticiasValidasTests(unittest.TestCase):
                 scrape_all(
                     scrapers={"Medio": FuenteValida},
                     urls={"Medio": ["https://ejemplo.test"]},
-                    news_json_dir=salida,
+                    data_dir=salida,
                     sleep_seconds=0,
                 )
 

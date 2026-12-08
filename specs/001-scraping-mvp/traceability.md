@@ -24,5 +24,5 @@ proveedores LLM.
 - ABC forma parte del registro activo y de las pruebas de extracción.
 - No se añaden dependencias innecesarias: `requirements.txt` conserva
   `requests`, `beautifulsoup4` y no incluye `unidecode`.
-- La validación no ejecuta scraping real ni escribe en `news_json/`.
+- La validación no ejecuta scraping real ni escribe en `data/`.
 - Las pruebas usan fixtures locales y directorios temporales.

@@ -51,6 +51,7 @@ URLS = {
         "https://elpais.com",
         "https://elpais.com/internacional/",
         "https://elpais.com/espana/",
+        "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
     ],
     "La Razón": [
         "https://www.larazon.es",

@@ -25,7 +25,7 @@ class ElPaisScraper(NewsScraperBase):
                     continue
                 
                 if link.startswith('/'):
-                    link = 'https://elpais.com' + link
+                    link = 'https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada' + link
                 
                 metadata_div = article.find('div', recursive=False)
                 author = ''

@@ -178,9 +178,8 @@ class ElMundoScraper(NewsScraperBase):
         """
         Descarga el HTML de un artículo y devuelve el dict de _scrape_article_details.
         """
-        import requests
         from bs4 import BeautifulSoup
-        resp = requests.get(url, timeout=10)
+        resp = self.http.get(url, timeout=10)
         resp.raise_for_status()
         soup = BeautifulSoup(resp.text, 'html.parser')
         return self._scrape_article_details(soup)

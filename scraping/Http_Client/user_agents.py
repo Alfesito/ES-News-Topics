@@ -13,9 +13,17 @@ Diseñado para usarse desde `NewsHTTPClient`. Añade cobertura amplia para prueb
 from random import choice
 import itertools
 
+# User-Agent de navegador usado por defecto en las sesiones web.
+AGENTE_USUARIO_NAVEGADOR = (
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) '
+    'AppleWebKit/537.36 (KHTML, like Gecko) '
+    'Chrome/131.0.0.0 Safari/537.36'
+)
+
 # Desktop: Chrome, Firefox, Safari, Edge, Opera, Vivaldi, Brave
 _DESKTOP = [
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+    AGENTE_USUARIO_NAVEGADOR,
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
     'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36',
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0',

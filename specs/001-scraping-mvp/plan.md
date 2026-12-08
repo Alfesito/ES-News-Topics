@@ -45,6 +45,13 @@ El transporte común gestionará llamadas web, respuestas vacías, respuestas
 inválidas y errores de comunicación. Cada llamada tendrá un límite operativo
 definido en la implementación. No habrá reintentos automáticos.
 
+Todas las peticiones incorporarán cabeceras de navegación compatibles,
+incluido un User-Agent de Chrome actualizado, `Accept`, `Accept-Language`,
+`Upgrade-Insecure-Requests` y `Sec-Fetch-*`. Las respuestas seguirán
+redirecciones y se descomprimen; el transporte usa HTTP/2 con `curl` cuando
+está disponible, con respaldo al transporte HTTP disponible. Las cabeceras
+explícitas de cada llamada prevalecen sobre los valores predeterminados.
+
 **Cubre:** RF-1, RF-5 y RF-6.
 
 ### 2.3. Coordinador de ejecución

@@ -26,7 +26,7 @@ from scraping.Newspapers.api_lavozdegalicia import LaVozDeGaliciaScraper
 from scraping.Newspapers.api_publico import PublicoScraper
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-NEWS_JSON_DIR = PROJECT_ROOT / "news_json"
+NEWS_JSON_DIR = PROJECT_ROOT / "data"
 
 SCRAPERS = {
     "El Diario": ElDiarioScraper,

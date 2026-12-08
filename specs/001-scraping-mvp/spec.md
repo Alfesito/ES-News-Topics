@@ -159,6 +159,9 @@ ejecución.
   motivo conocido del fallo.
 - **Cuando** se descarten noticias, **el sistema deberá** indicar la fuente,
   el número de noticias descartadas y el motivo de descarte.
+- **Si** hay noticias no válidas, **el sistema deberá** emitir un aviso visible
+  en el workflow con el número de noticias descartadas, sin impedir conservar
+  las noticias válidas ni fallar el workflow.
 - **Si** una fuente no obtiene ninguna noticia válida, **el sistema deberá**
   notificarlo expresamente.
 - **El sistema no deberá** impedir la conservación de resultados válidos por

@@ -298,8 +298,16 @@ def scrape_all(
     print("🚀 INICIO SCRAPING (unificado, solo extracción)")
     articulos_extraidos = _scrape_scrapers(scrapers, base_urls, urls, sleep_seconds)
     all_articles = [art for art in articulos_extraidos if _noticia_valida(art)]
+    numero_descartadas = len(articulos_extraidos) - len(all_articles)
     print(f"\n📊 BRUTO: {len(articulos_extraidos)} artículos")
-    print(f"⚠️ Descartadas por no ser válidas: {len(articulos_extraidos) - len(all_articles)}")
+    print(f"⚠️ Descartadas por no ser válidas: {numero_descartadas}")
+
+    if numero_descartadas:
+        print(
+            "::warning title=Noticias no válidas::"
+            f"Se han descartado {numero_descartadas} noticias no válidas. "
+            "Revisa la salida del scraping para conocer las causas."
+        )
 
     historico_anterior = load_article_history(output_dir / "noticias_completas.json")
     old_articles = [art for art in historico_anterior if _noticia_valida(art)]

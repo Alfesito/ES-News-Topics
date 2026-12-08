@@ -183,8 +183,6 @@ Añadir a `URLS` el mismo nombre con secciones reales:
 ```python
 "Nombre del periódico": [
     "https://www.ejemplo.es",
-    "https://www.ejemplo.es/espana/",
-    "https://www.ejemplo.es/internacional/",
 ],
 ```
 

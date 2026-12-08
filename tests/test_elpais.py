@@ -7,6 +7,40 @@ from scraping.Newspapers.api_elpais import ElPaisScraper
 
 
 class ElPaisAislamientoTests(unittest.TestCase):
+    def test_extrae_titulo_y_bajada_del_html_actual_y_conserva_legacy(self):
+        from bs4 import BeautifulSoup
+
+        scraper = ElPaisScraper()
+        actual = BeautifulSoup(
+            """
+            <html><body><main>
+              <h1 class="a_t">Título actual</h1>
+              <p class="a_st">Bajada actual con contenido</p>
+              <div class="a_c" data-dtm-region="articulo_cuerpo">
+                <p>Párrafo del cuerpo con contenido suficiente.</p>
+              </div>
+            </main></body></html>
+            """,
+            "html.parser",
+        )
+        legacy = BeautifulSoup(
+            """
+            <html><body>
+              <h1 class="at">Título anterior</h1>
+              <p class="ast">Bajada anterior</p>
+            </body></html>
+            """,
+            "html.parser",
+        )
+
+        detalles_actuales = scraper._scrape_article_details(actual)
+        detalles_legacy = scraper._scrape_article_details(legacy)
+
+        self.assertEqual(detalles_actuales["title"], "Título actual")
+        self.assertEqual(detalles_actuales["subtitle"], "Bajada actual con contenido")
+        self.assertEqual(detalles_legacy["title"], "Título anterior")
+        self.assertEqual(detalles_legacy["subtitle"], "Bajada anterior")
+
     def test_articulo_http_bloqueado_no_descarta_articulos_accesibles(self):
         html = """
         <html><body><main><section>

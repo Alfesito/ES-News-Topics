@@ -63,12 +63,12 @@ class ElPaisScraper(NewsScraperBase):
     
     def _scrape_article_details(self, soup):
         """TU CÓDIGO ORIGINAL scrape_article_details EXACTO"""
-        # TITLE: h1.at
-        title_h1 = soup.find('h1', class_='at')
+        # TITLE: clases actuales `a_t` y anteriores `at`
+        title_h1 = soup.find('h1', class_='a_t') or soup.find('h1', class_='at')
         title = self.text.cleantext(title_h1) if title_h1 else ''
-        
-        # SUBTITLE: p.ast
-        subtitle_p = soup.find('p', class_='ast')
+
+        # SUBTITLE / bajada: clases actuales `a_st` y anteriores `ast`
+        subtitle_p = soup.find('p', class_='a_st') or soup.find('p', class_='ast')
         subtitle = self.text.cleantext(subtitle_p) if subtitle_p else ''
         
         # AUTHOR: extraer de la zona de firma (a_md_a_n) o fallback general

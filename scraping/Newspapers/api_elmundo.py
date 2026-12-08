@@ -78,7 +78,9 @@ class ElMundoScraper(NewsScraperBase):
             )
             results.append(article_data)
 
-        return results[:25]
+        # Las tarjetas de lista no contienen el cuerpo; completar los artículos
+        # con sus detalles antes de entregarlos al validador común.
+        return [self.enrich_article(articulo) for articulo in results[:25]]
 
     def _scrape_article_details(self, soup):
         """Extrae subtítulo, autor y datos de imagen (url, credits, alt, description).

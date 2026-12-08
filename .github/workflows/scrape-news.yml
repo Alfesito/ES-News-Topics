@@ -2,7 +2,7 @@ name: 📰 Scrape Noticias Update
 
 on:
   schedule:
-    - cron: '0 * * * *'      # Cada hora
+    - cron: '23 * * * *'  
   workflow_dispatch:        # Botón manual
 
 jobs:

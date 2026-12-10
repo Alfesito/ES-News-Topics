@@ -51,7 +51,7 @@ specs/          especificaciones del producto
 - Para el MVP definido en `specs/001-scraping-mvp/spec.md`, ABC forma parte de
   las diez fuentes incluidas.
 
-El orquestador escribe `data/noticias_completas.json` y
+El orquestador escribe `data/noticias_24h.json` y
 `data/noticias_72h.json`. La salida `noticias_72h` contiene la selección
 de las últimas 72 horas. No lo ejecutes durante una validación normal.
 

@@ -167,10 +167,10 @@ tarea.
   - Hecho cuando: los resultados válidos parciales se añaden y la ausencia de
     resultados no elimina datos anteriores.
 
-- [ ] **T032 — Aplicar la ventana histórica de siete días** (≤ 1 h)
+- [ ] **T032 — Aplicar la ventana histórica de 24 horas** (≤ 1 h)
   - RF: RF-6, RF-9.
   - Hecho cuando: se conservan registros dentro del límite inclusivo y se
-    excluyen versiones anteriores a siete días.
+    excluyen versiones anteriores a 24 horas.
 
 - [ ] **T033 — Generar la selección de últimas 72 horas** (≤ 1 h)
   - RF: RF-9, RF-10.
@@ -254,7 +254,7 @@ tarea.
 - [ ] **T048 — Probar ventanas temporales** (≤ 1 h)
   - RF: RF-9, RF-10.
   - Hecho cuando: se prueban fechas dentro, fuera y exactamente en los límites
-    UTC de siete días y 72 horas.
+    UTC de 24 horas y 72 horas.
 
 - [ ] **T049 — Probar concurrencia controlada** (≤ 1 h)
   - RF: RF-6, RF-11.

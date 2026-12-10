@@ -100,7 +100,7 @@ El repositorio será responsable de:
 - validar que su estructura sea recuperable;
 - indexar versiones por URL canónica;
 - aplicar deduplicación y versionado;
-- eliminar únicamente versiones fuera de la ventana de siete días;
+- eliminar únicamente versiones fuera de la ventana de 24 horas;
 - generar la selección de últimas 72 horas;
 - conservar los datos anteriores si la ejecución es incompleta o falla;
 - publicar ambos resultados solo cuando la actualización sea válida.
@@ -201,7 +201,7 @@ ventana correspondiente.
 - Un cambio en cuerpo, subtítulo o ambos crea una nueva versión.
 - Cambios únicamente en título, autor, imagen, etiquetas u otros campos no
   determinantes se ignoran.
-- Las versiones se conservan hasta que su fecha de detección supera siete días.
+- Las versiones se conservan hasta que su fecha de detección supera 24 horas.
 - Dos URLs distintas no se fusionan automáticamente.
 - Las noticias duplicadas dentro de la misma ejecución se resuelven con las
   mismas reglas.
@@ -211,7 +211,7 @@ ventana correspondiente.
 ### 4.2. Pseudocódigo
 
 ```text
-función actualizar_historico(registros_anteriores, resultados_por_fuente, ahora_utc):
+función actualizar_historico(registros_anteriores, resultados_por_fuente, ahora_utc, historico_72h_anterior):
     validar_estructura(registros_anteriores)
     histórico = copiar(registros_anteriores)
     estados = []
@@ -246,19 +246,20 @@ función actualizar_historico(registros_anteriores, resultados_por_fuente, ahora
 
             registrar_cambio_no_determinante(noticia)
 
-    histórico = conservar_solo_versiones_desde(
+    histórico_24h = conservar_solo_versiones_desde(
         histórico,
-        ahora_utc - 7 días,
+        ahora_utc - 24 horas,
         límite_inferior_inclusivo
     )
+    histórico_72h = historico_72h_anterior + histórico
 
     últimas_72_horas = filtrar(
-        histórico,
+        histórico_72h,
         scraped_at >= ahora_utc - 72 horas
         y scraped_at <= ahora_utc
     )
 
-    devolver histórico, últimas_72_horas, estados, resumen
+    devolver histórico_24h, últimas_72_horas, estados, resumen
 ```
 
 Si una fuente es parcial o falla, el algoritmo no elimina registros antiguos
@@ -280,7 +281,7 @@ devuelve un resultado fatal sin reemplazar los datos válidos.
 
 - Ejecuta las diez fuentes del MVP.
 - Conserva resultados válidos aunque una fuente falle.
-- Actualiza el histórico de siete días y la selección de 72 horas.
+- Actualiza el histórico de 24 horas y la selección independiente de 72 horas.
 - Emite el resumen final.
 
 **Cubre:** RF-1, RF-5, RF-6, RF-7, RF-9, RF-10 y RF-11.
@@ -387,7 +388,7 @@ constitución y evita una dependencia o servicio adicional.
 
 **Alternativa descartada:** introducir una base de datos para resolver
 versionado. Añadiría complejidad, migración y un nuevo contrato sin ser
-necesario para la ventana de siete días.
+necesario para la ventana de 24 horas.
 
 **Cubre:** RF-3, RF-6, RF-8, RF-9, RF-10 y RF-12; principios 1 y 5.
 
@@ -408,7 +409,7 @@ resultados válidos y contradice RF-5 y RF-6.
 ### 6.5. Fechas UTC y límites inclusivos
 
 **Decisión:** usar UTC para detección, versionado y ventanas; incluir los
-registros que coincidan exactamente con el límite inferior de siete días o 72
+registros que coincidan exactamente con el límite inferior de 24 horas o 72
 horas.
 
 **Justificación:** evita diferencias entre ejecuciones y entornos con distintas
@@ -506,7 +507,7 @@ pérdida de datos.
 - **RF-8:** misma URL sin cambios; cambio de cuerpo; cambio de subtítulo; cambio
   de ambos; cambios solo en título, autor, imagen o etiquetas; duplicados en
   una misma ejecución.
-- **RF-9:** registros dentro, fuera y exactamente en el límite de siete días;
+- **RF-9:** registros dentro, fuera y exactamente en el límite de 24 horas;
   versiones antiguas y nuevas de una misma URL.
 - **RF-10:** registros dentro, fuera y exactamente en el límite de 72 horas;
   noticia nueva frente a versión actualizada.

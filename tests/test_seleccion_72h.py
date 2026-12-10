@@ -32,7 +32,7 @@ class Seleccion72HorasTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             salida = Path(tmp)
-            (salida / "noticias_completas.json").write_text("[]", encoding="utf-8")
+            (salida / "noticias_24h.json").write_text("[]", encoding="utf-8")
 
             scrape_all(
                 scrapers={"Medio": FuenteConNoticiaNueva},
@@ -59,7 +59,7 @@ class Seleccion72HorasTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             salida = Path(tmp)
-            (salida / "noticias_completas.json").write_text(
+            (salida / "noticias_24h.json").write_text(
                 json.dumps(historico, ensure_ascii=False),
                 encoding="utf-8",
             )

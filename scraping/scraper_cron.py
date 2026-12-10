@@ -330,7 +330,7 @@ def scrape_all(
             "Revisa la salida del scraping para conocer las causas."
         )
 
-    historico_anterior = load_article_history(output_dir / "noticias_completas.json")
+    historico_anterior = load_article_history(output_dir / "noticias_24h.json")
     old_articles = [art for art in historico_anterior if _noticia_valida(art)]
     print(f"📂 Histórico: {len(old_articles)} artículos")
     print(f"⚠️ Histórico inválido descartado: {len(historico_anterior) - len(old_articles)}")
@@ -340,25 +340,32 @@ def scrape_all(
     print(f"➕ Nuevos únicos: {len(new_articles)}")
 
     combined = old_articles + new_articles
-    cutoff_date = ahora - timedelta(days=7)
+    cutoff_date = ahora - timedelta(hours=24)
     recent_articles: list[dict[str, Any]] = []
     deleted = 0
     for art in combined:
         try:
-            art_date = datetime.fromisoformat(str(art["scraped_at"]).replace("Z", "+00:00"))
-            if art_date.tzinfo is None:
-                art_date = art_date.replace(tzinfo=timezone.utc)
-            if art_date.astimezone(timezone.utc) >= cutoff_date.astimezone(timezone.utc):
-                recent_articles.append(art)
-            else:
-                deleted += 1
+            art_date = _a_utc(
+                datetime.fromisoformat(str(art["scraped_at"]).replace("Z", "+00:00"))
+            )
         except Exception:
-            recent_articles.append(art)
+            deleted += 1
+            continue
 
-    print(f"🗑️ Eliminados: {deleted} (>7 días)")
+        if art_date >= cutoff_date:
+            recent_articles.append(art)
+        else:
+            deleted += 1
+
+    print(f"🗑️ Eliminados: {deleted} (fuera de 24 horas o fecha inválida)")
     recent_articles.sort(key=lambda x: x.get("scraped_at", ""), reverse=True)
 
-    with (output_dir / "noticias_completas.json").open("w", encoding="utf-8") as file:
+    historico_72h_anterior = load_article_history(output_dir / "noticias_72h.json")
+    combined_72h = combined + [
+        art for art in historico_72h_anterior if _noticia_valida(art)
+    ]
+
+    with (output_dir / "noticias_24h.json").open("w", encoding="utf-8") as file:
         json.dump(recent_articles, file, ensure_ascii=False, indent=2)
 
     ahora_seleccion = _a_utc(
@@ -366,21 +373,30 @@ def scrape_all(
     )
     cutoff_72h = ahora_seleccion - timedelta(hours=72)
     articles_72h: list[dict[str, Any]] = []
-    for art in recent_articles:
+    claves_registros_72h = set()
+    for art in combined_72h:
         try:
             art_date = datetime.fromisoformat(str(art["scraped_at"]).replace("Z", "+00:00"))
             art_date = _a_utc(art_date)
-            if art_date >= cutoff_72h and art_date <= ahora_seleccion:
-                articles_72h.append(art)
+            if art_date < cutoff_72h or art_date > ahora_seleccion:
+                continue
         except Exception:
             continue
+
+        clave_registro = json.dumps(art, ensure_ascii=False, sort_keys=True)
+        if clave_registro in claves_registros_72h:
+            continue
+        claves_registros_72h.add(clave_registro)
+        articles_72h.append(art)
+
+    articles_72h.sort(key=lambda x: x.get("scraped_at", ""), reverse=True)
 
     # Selección independiente de las noticias detectadas en las últimas 72 horas.
     with (output_dir / "noticias_72h.json").open("w", encoding="utf-8") as file:
         json.dump(articles_72h, file, ensure_ascii=False, indent=2)
 
     print(f"\n⏰ ÚLTIMAS 72H: {len(articles_72h)} noticias")
-    print(f"\n🎉 FINAL: {len(recent_articles)} noticias (7 días)")
+    print(f"\n🎉 FINAL: {len(recent_articles)} noticias (24 horas)")
     return recent_articles
 
 

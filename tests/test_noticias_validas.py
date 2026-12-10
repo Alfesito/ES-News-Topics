@@ -31,7 +31,7 @@ def noticia(identificador: str, **cambios) -> dict:
 
 
 def ejecutar_con_historico(historico: list[dict], salida: Path) -> tuple[list[dict], list[dict]]:
-    (salida / "noticias_completas.json").write_text(
+    (salida / "noticias_24h.json").write_text(
         json.dumps(historico, ensure_ascii=False), encoding="utf-8"
     )
     scrape_all(
@@ -41,7 +41,7 @@ def ejecutar_con_historico(historico: list[dict], salida: Path) -> tuple[list[di
         ahora=datetime.now(timezone.utc),
         sleep_seconds=0,
     )
-    completas = json.loads((salida / "noticias_completas.json").read_text(encoding="utf-8"))
+    completas = json.loads((salida / "noticias_24h.json").read_text(encoding="utf-8"))
     seleccion = json.loads((salida / "noticias_72h.json").read_text(encoding="utf-8"))
     return completas, seleccion
 
@@ -83,7 +83,7 @@ class NoticiasValidasTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             salida = Path(tmp)
-            (salida / "noticias_completas.json").write_text("[]", encoding="utf-8")
+            (salida / "noticias_24h.json").write_text("[]", encoding="utf-8")
             scrape_all(
                 scrapers={"Medio": FuenteMixta},
                 urls={"Medio": ["https://ejemplo.test"]},
@@ -91,7 +91,7 @@ class NoticiasValidasTests(unittest.TestCase):
                 ahora=None,
                 sleep_seconds=0,
             )
-            completas = json.loads((salida / "noticias_completas.json").read_text(encoding="utf-8"))
+            completas = json.loads((salida / "noticias_24h.json").read_text(encoding="utf-8"))
             seleccion = json.loads((salida / "noticias_72h.json").read_text(encoding="utf-8"))
 
         self.assertEqual([articulo["id"] for articulo in completas], ["abierta"])
@@ -108,7 +108,7 @@ class NoticiasValidasTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             salida = Path(tmp)
-            (salida / "noticias_completas.json").write_text("[]", encoding="utf-8")
+            (salida / "noticias_24h.json").write_text("[]", encoding="utf-8")
             salida_terminal = StringIO()
             with redirect_stdout(salida_terminal):
                 scrape_all(
@@ -118,7 +118,7 @@ class NoticiasValidasTests(unittest.TestCase):
                     sleep_seconds=0,
                 )
             # El aviso no impide conservar las noticias válidas.
-            completas = json.loads((salida / "noticias_completas.json").read_text(encoding="utf-8"))
+            completas = json.loads((salida / "noticias_24h.json").read_text(encoding="utf-8"))
 
         mensajes = salida_terminal.getvalue().splitlines()
         avisos = [
@@ -141,7 +141,7 @@ class NoticiasValidasTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             salida = Path(tmp)
-            (salida / "noticias_completas.json").write_text("[]", encoding="utf-8")
+            (salida / "noticias_24h.json").write_text("[]", encoding="utf-8")
             salida_terminal = StringIO()
             with redirect_stdout(salida_terminal):
                 scrape_all(
@@ -164,7 +164,7 @@ class NoticiasValidasTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             salida = Path(tmp)
-            (salida / "noticias_completas.json").write_text("[]", encoding="utf-8")
+            (salida / "noticias_24h.json").write_text("[]", encoding="utf-8")
             salida_terminal = StringIO()
             with redirect_stdout(salida_terminal):
                 scrape_all(

@@ -40,8 +40,8 @@ python -m scraping.scraper_cron
 ## Flujo de datos
 
 1. `scraping/scraper_cron.py` extrae noticias sin procesamiento adicional.
-2. El scraping actualiza `data/noticias_completas.json`, histórico activo
-   de siete días.
+2. El scraping actualiza `data/noticias_24h.json`, histórico activo
+   de 24 horas.
 3. El scraping actualiza `data/noticias_72h.json`, selección independiente
    de noticias detectadas en las últimas 72 horas.
 4. No se generan salidas de diagnóstico, tendencias, ni archivos de relaciones.

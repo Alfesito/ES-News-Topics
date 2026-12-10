@@ -28,6 +28,6 @@ jobs:
     - name: Commit JSON
       uses: stefanzweifel/git-auto-commit-action@v5
       with:
-        file_pattern: 'data/noticias_completas.json data/noticias_72h.json'
+        file_pattern: 'data/noticias_24h.json data/noticias_72h.json'
         commit_message: "📰 Update ${{ github.event.head_commit.timestamp }}"
         skip_fetch: true

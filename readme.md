@@ -1,9 +1,10 @@
 # ES-News-Scraping
 
 Recolector de noticias de medios españoles. Extrae información estructurada y
-persiste JSON versionado. No añade análisis ni procesamiento; el contrato
-incluye una lista `tags` de strings con las etiquetas originales, sin inferencia
-ni normalización en el scraper.
+persiste JSON versionado, además de una salida TOON derivada para
+`noticias_24h`. No añade análisis ni procesamiento; el contrato incluye una
+lista `tags` de strings con las etiquetas originales, sin inferencia ni
+normalización en el scraper.
 
 El frontend [El Panorama](https://alfesito.github.io/El-Panorama/) u otros
 consumidores leen los JSON publicados. El procesamiento posterior vive en otro
@@ -13,11 +14,11 @@ repositorio.
 
 - `scraping/`: scrapers específicos e infraestructura HTTP; solo extrae
   información de las webs.
-- `scraping/scraper_cron.py`: único orquestador de scraping; actualiza los JSON
-  de noticias base.
+- `scraping/scraper_cron.py`: único orquestador de scraping; actualiza las
+  salidas de noticias base.
 - `scraping/Utils/Article_Utils.py`: construcción del artículo con contrato
   compatible.
-- `data/`: datos JSON versionados que sirven de salida.
+- `data/`: datos JSON versionados y salida TOON adicional; el JSON es canónico.
 
 ## Puesta en marcha
 
@@ -41,9 +42,13 @@ python -m scraping.scraper_cron
 
 1. `scraping/scraper_cron.py` extrae noticias sin procesamiento adicional.
 2. El scraping actualiza `data/noticias_24h.json`, histórico activo
-   de 24 horas.
+   de 24 horas, y `data/noticias_24h.toon`, representación TOON sin pérdida
+   de la misma lista. `.toon` se regenera cada vez que se actualiza
+   `noticias_24h`. El formato TOON no cambia campos, tipos ni contenido;
+   `noticias_24h.json` permanece canónico.
 3. El scraping actualiza `data/noticias_72h.json`, selección independiente
-   de noticias detectadas en las últimas 72 horas.
+   de noticias detectadas en las últimas 72 horas. No se crea
+   `noticias_72h.toon`.
 4. No se generan salidas de diagnóstico, tendencias, ni archivos de relaciones.
 
 ## Contrato de noticias
@@ -59,6 +64,10 @@ El modelo de artículo incluye `id`, `newspaper`, `date`, `tags`, `title`,
 - `image` conserva forma actual `{ "url": "...", "credits": "..." }`.
 - `scraped_at`, no `scrapped_at`.
 - `hash`, identidad, versionado y campos no relacionados no cambian.
+- `data/noticias_24h.toon` usa **TOON** con encoding UTF-8. La verificación es
+  `toon_format.loads(toon_texto) == json_cargado`, conservando lista, objetos,
+  strings, espacios, saltos de línea, Unicode, `tags`, `subtitle`, `image` y
+  todos los metadatos. No se añaden, eliminan ni renombran campos.
 
 ## Trabajo seguro y reproducible
 

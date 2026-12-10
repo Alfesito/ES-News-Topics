@@ -15,10 +15,14 @@ verificables.
   aislado.
 - La persistencia conservará el contrato JSON actual y no introducirá una base
   de datos.
+- `data/noticias_24h.toon` se generará como salida adicional sin pérdida a
+  partir de la misma lista que `data/noticias_24h.json`; `.toon` no sustituye
+  ni modifica el JSON canónico ni los schemas existentes. No se crea
+  `noticias_72h.toon`.
 - Todas las fechas de control se tratarán en UTC.
 
-**Cubre:** RF-1, RF-5, RF-6, RF-7, RF-9, RF-11 y RF-12; principios 1, 3 y 5
-de la constitución.
+**Cubre:** RF-1, RF-5, RF-6, RF-7, RF-9, RF-11, RF-12 y RF-13; principios 1, 3
+y 5 de la constitución.
 
 ## 2. Estructura de módulos
 
@@ -92,7 +96,7 @@ Las reglas de una fuente no podrán relajar las reglas comunes de validez.
 
 **Cubre:** RF-2, RF-3 y RF-4.
 
-### 2.5. Repositorio de histórico JSON
+### 2.5. Repositorio de histórico JSON y salida TOON
 
 El repositorio será responsable de:
 
@@ -102,12 +106,13 @@ El repositorio será responsable de:
 - aplicar deduplicación y versionado;
 - eliminar únicamente versiones fuera de la ventana de 24 horas;
 - generar la selección de últimas 72 horas;
+- serializar las mismas noticias de 24 horas a JSON y TOON sin pérdida;
 - conservar los datos anteriores si la ejecución es incompleta o falla;
-- publicar ambos resultados solo cuando la actualización sea válida.
+- publicar los resultados solo cuando la actualización sea válida.
 
 El repositorio no hará llamadas web ni emitirá mensajes de interfaz.
 
-**Cubre:** RF-3, RF-6, RF-8, RF-9, RF-10 y RF-12.
+**Cubre:** RF-3, RF-6, RF-8, RF-9, RF-10, RF-12 y RF-13.
 
 ### 2.6. Resumen de ejecución
 
@@ -190,6 +195,30 @@ mismo modelo y contiene únicamente registros cuya `date` esté dentro de la
 ventana correspondiente.
 
 **Cubre:** RF-3, RF-4, RF-8, RF-9, RF-10 y RF-12.
+
+### 3.3. Salida TOON de noticias_24h
+
+- **Decisión de formato:** generar `data/noticias_24h.toon` a partir de la lista
+  idéntica pasada a `data/noticias_24h.json`; no aplicar ninguna transformación
+  de contenido ni de schema.
+- **Representación:** usar la implementación `toon-format`, versión fijada
+  `1.2.0`, módulo `toon_format`; `toon_format.dumps` genera TOON UTF-8 sin
+  salida parcial y `toon_format.loads(toon_format.dumps(datos)) == datos`
+  verifica round-trip. No se añade Streamlit, servicios ni salida TOON para
+  `noticias_72h`.
+- **Escritura:** preparar JSON y TOON en memoria antes de sustituir; escribir
+  cada archivo temporal en el mismo directorio y sustituirlo atómicamente;
+  ante un fallo restaurar las salidas anteriores de `noticias_24h`. La salida
+  `.json` conserva `ensure_ascii=False`, `indent=2`; `.toon` contiene LF,
+  Unicode, no añade BOM ni salto final. Cada ejecución sobrescribe `.toon`,
+  nunca lo acumula; una lista vacía produce `[]`.
+- **Publicación:** incluir `data/noticias_24h.toon` en `file_pattern` del
+  workflow junto con los JSON existentes.
+- **Validación:** pruebas temporales sin red sobre round-trip, schema,
+  Unicode, `tags`, `subtitle`, `image`, `body`, lista vacía, restauración ante
+  fallo y actualización conjunta.
+
+**Cubre:** RF-3, RF-4, RF-12 y RF-13.
 
 ## 4. Algoritmo de deduplicación y versionado
 
@@ -515,6 +544,9 @@ pérdida de datos.
   equivalencia entre ejecución manual y programada.
 - **RF-12:** comparación del contrato antes y después; campos, tipos, estructura
   y representación de una nueva versión.
+- **RF-13:** JSON + TOON con idéntica información; regeneración conjunta;
+  lista vacía; Unicode, `tags`, `subtitle`, `image`, `body`; no salida para
+  `noticias_72h`; restauración ante conversión o persistencia fallida.
 
 ### 7.3. Pruebas de CLI
 
@@ -533,15 +565,15 @@ No se considerará terminado el plan hasta que exista al menos una prueba
 determinista para cada RF y para cada decisión de persistencia que pueda
 provocar pérdida, duplicación o modificación incorrecta de datos.
 
-**Cubre:** RF-1 a RF-12; principios 2, 4 y 5 de la constitución.
+**Cubre:** RF-1 a RF-13; principios 2, 4 y 5 de la constitución.
 
 ## 8. Trazabilidad completa
 
 | Parte del plan | RF cubiertos |
 |---|---|
-| Estructura de módulos | RF-1 a RF-12 |
-| Modelo JSON y ejemplo | RF-2, RF-3, RF-4, RF-8, RF-9, RF-10, RF-12 |
-| Algoritmo de deduplicación y versionado | RF-2, RF-3, RF-4, RF-5, RF-6, RF-7, RF-8, RF-9, RF-10, RF-12 |
-| Contrato de CLI | RF-1, RF-5, RF-6, RF-7, RF-11, RF-12 |
-| Decisiones técnicas | RF-1, RF-2, RF-3, RF-5, RF-6, RF-7, RF-8, RF-9, RF-10, RF-11, RF-12 |
-| Estrategia de tests | RF-1 a RF-12 |
+| Estructura de módulos | RF-1 a RF-13 |
+| Modelo JSON, ejemplo y salida TOON | RF-2, RF-3, RF-4, RF-8, RF-9, RF-10, RF-12, RF-13 |
+| Algoritmo de deduplicación y versionado | RF-2, RF-3, RF-4, RF-5, RF-6, RF-7, RF-8, RF-9, RF-10, RF-12, RF-13 |
+| Contrato de CLI | RF-1, RF-5, RF-6, RF-7, RF-11, RF-12, RF-13 |
+| Decisiones técnicas | RF-1, RF-2, RF-3, RF-5, RF-6, RF-7, RF-8, RF-9, RF-10, RF-11, RF-12, RF-13 |
+| Estrategia de tests | RF-1 a RF-13 |

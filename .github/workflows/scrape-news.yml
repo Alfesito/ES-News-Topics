@@ -22,12 +22,12 @@ jobs:
         pip install --upgrade pip
         pip install -r requirements.txt
 
-    - name: 📰 Scrape → JSON (solo extracción)
+    - name: 📰 Scrape → JSON y TOON (solo extracción)
       run: python -m scraping.scraper_cron
 
-    - name: Commit JSON
+    - name: Commit JSON y TOON
       uses: stefanzweifel/git-auto-commit-action@v5
       with:
-        file_pattern: 'data/noticias_24h.json data/noticias_72h.json'
+        file_pattern: 'data/noticias_24h.json data/noticias_24h.toon data/noticias_72h.json'
         commit_message: "📰 Update ${{ github.event.head_commit.timestamp }}"
         skip_fetch: true

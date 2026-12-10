@@ -37,7 +37,7 @@ tarea.
     comparaciones temporales usan UTC.
 
 - [ ] **T007 — Preparar el aislamiento del entorno de tests** (≤ 1 h)
-  - RF: RF-1 a RF-12.
+  - RF: RF-1 a RF-13.
   - Hecho cuando: las pruebas pueden usar fixtures y persistencia temporal sin
     llamadas a periódicos, APIs externas, GitHub, Playwright o proveedores LLM.
 
@@ -267,12 +267,12 @@ tarea.
     `0`, `1`, `2` y `64`.
 
 - [ ] **T051 — Ejecutar la matriz de trazabilidad RF** (≤ 1 h)
-  - RF: RF-1 a RF-12.
+  - RF: RF-1 a RF-13.
   - Hecho cuando: cada RF tiene al menos una prueba determinista y un criterio
     de aceptación verificable.
 
 - [ ] **T052 — Validar documentación y límites del MVP** (≤ 1 h)
-  - RF: RF-1 a RF-12.
+  - RF: RF-1 a RF-13.
   - Hecho cuando: la documentación coincide con spec y plan, ABC forma parte
     del MVP, no se han añadido dependencias innecesarias y `git diff --check`
     no muestra errores.
@@ -304,3 +304,33 @@ tarea.
     pasan; `tags` no se `.lower()`, `.casefold()`, `.strip()`, `.rstrip()`,
     `.strip(...)`, `unidecode`, reemplaza, filtra, unifica, deduplica ni infiere;
     `get_text(..., strip=...)` usa `strip=False` en extracción de etiquetas.
+
+- [x] **T056 — Generar `noticias_24h.toon` sin pérdida** (≤ 1 h)
+  - RF: RF-12, RF-13.
+  - Hecho cuando: cada actualización de `data/noticias_24h.json` crea o
+    regenera `data/noticias_24h.toon` con la misma lista; `.json`, `.toon` y
+    `noticias_72h.json` existentes no pierden información; no se crea
+    `noticias_72h.toon`; no se añaden, eliminan ni renombran campos.
+  - Implementación: `scraping/scraper_cron.py`, dependencia `toon-format==1.2.0`.
+  - Verificación: `toon_format.loads(toon_texto) == json_cargado`.
+
+- [x] **T057 — Probar sincronización, esquema y recuperación TOON** (≤ 1 h)
+  - RF: RF-3, RF-4, RF-6, RF-12, RF-13.
+  - Hecho cuando: `tests/test_formato_toon.py` prueba lista vacía, Unicode,
+    espacios, saltos `\n`, `\r`, `\r\n`, `\t`, comillas, comas, dos puntos,
+    `[`, `]`, `{`, `}`, `#`, `-`, `[]`, `null`, `true`, `123`, `tags`
+    duplicados/vacíos/originales, `subtitle`, `image`, campos, contenido no
+    alterado, lista `[]`, restauración anterior y conversión fallida sin
+    pérdida; no hay red ni scraping real.
+
+- [x] **T058 — Publicar `.toon` y actualizar documentación** (≤ 1 h)
+  - RF: RF-12, RF-13.
+  - Hecho cuando: `.github/workflows/scrape-news.yml` incluye
+    `data/noticias_24h.toon` en `file_pattern`; `AGENTS.md`, `readme.md`,
+    `docs/constitution.md`, `specs/001-scraping-mvp/spec.md`,
+    `specs/001-scraping-mvp/plan.md`,
+    `specs/001-scraping-mvp/tasks.md`,
+    `specs/001-scraping-mvp/traceability.md` y
+    `.opencode/skills/scraping-newspaper/SKILL.md` reflejan la salida
+    adicional; `data/noticias_24h.toon` contiene la conversión sin pérdida del
+    snapshot actual `data/noticias_24h.json`.

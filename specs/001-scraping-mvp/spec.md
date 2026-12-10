@@ -250,6 +250,32 @@ El sistema deberá conservar la compatibilidad con el formato JSON existente.
 - **Cuando** se cree una nueva versión, **el sistema deberá** representarla
   usando el mismo contrato que una noticia normal.
 
+### RF-13 — Salida adicional TOON sin pérdida para noticias de 24 horas
+
+El sistema deberá producir, además de la salida JSON existente de noticias de
+24 horas, una representación **TOON** con la misma información. El JSON
+existente permanece y continúa siendo canónico; no se añade salida TOON para
+noticias de 72 horas ni se altera su contenido.
+
+**Criterios de aceptación (EARS):**
+
+- **Cuando** la salida JSON de noticias de 24 horas se cree o actualice, **el
+  sistema deberá** crear o actualizar simultáneamente una salida TOON de las
+  mismas noticias.
+- **Cuando** se compare el valor decodificado de la salida TOON con el valor
+  JSON correspondiente, **el sistema deberá** obtener la misma lista, objetos,
+  valores y metadatos, sin normalizar etiquetas, Unicode, espacios, saltos de
+  línea ni contenido editorial.
+- **El sistema no deberá** añadir, eliminar, renombrar ni cambiar el tipo de
+  ningún campo; `subtitle`, `image`, `tags`, `hash`, `scraped_at` y el resto
+  del contrato vigente se conservan.
+- **Si** la conversión o la persistencia no puede completarse, **el sistema
+  no deberá** dejar silenciosamente una salida TOON obsoleta presentándola
+  como actualizada; las salidas anteriores se conservan o se restauran ante un
+  fallo.
+- **El sistema no deberá** procesar, inferir, traducir, deduplicar, filtrar ni
+  enriquecer noticias únicamente para producir la salida TOON.
+
 ## Requisitos no funcionales
 
 - **RNF-1 — Escalabilidad funcional:** la incorporación futura de nuevos
@@ -347,6 +373,8 @@ El sistema deberá conservar la compatibilidad con el formato JSON existente.
 - Las ejecuciones concurrentes no eliminan datos válidos.
 - El resumen de resultados identifica estados, fallos y descartes.
 - Se mantiene la compatibilidad del formato JSON existente.
+- `noticias_24h` tiene una salida adicional TOON sin pérdida, sincronizada con
+  `noticias_24h.json` en cada actualización; `noticias_72h.json` no cambia.
 - Existen pruebas deterministas para cada requisito funcional y para los casos
   límite relevantes.
 

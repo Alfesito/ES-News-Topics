@@ -51,12 +51,17 @@ specs/          especificaciones del producto
 - Para el MVP definido en `specs/001-scraping-mvp/spec.md`, ABC forma parte de
   las diez fuentes incluidas.
 
-El orquestador escribe `data/noticias_24h.json` y
-`data/noticias_72h.json`. La salida `noticias_72h` contiene la selección
+El orquestador escribe `data/noticias_24h.json`, `data/noticias_24h.toon`
+y `data/noticias_72h.json`. `noticias_24h.json` conserva el contrato JSON
+canónico. `noticias_24h.toon` es una salida adicional en formato TOON, sin
+pérdida de información, derivada de la misma lista; se regenera siempre que se
+actualiza `noticias_24h`. La salida `noticias_72h` contiene la selección
 de las últimas 72 horas. No lo ejecutes durante una validación normal.
 
 No añadir lógica de procesamiento, tendencias, ranking, diccionario, inferencia,
-ni integraciones con otros repositorios. No importar Streamlit.
+ni integraciones con otros repositorios. La serialización TOON no cambia
+campos, tipos ni contenido. No se crea `noticias_72h.toon`. No importar
+Streamlit.
 
 ## 4. Contrato de datos
 
@@ -72,6 +77,8 @@ mínimo: `id`, `newspaper`, `date`, `tags`, `title`, `subtitle`, `url`,
 - `subtitle` es el nombre actual; no cambiarlo unilateralmente a `subtitles`.
 - `image` es actualmente `{ "url": "...", "credits": "..." }`.
 - No añadir, eliminar o renombrar campos sin revisar `elpanorama` y los JSON.
+- La salida `data/noticias_24h.toon` es derivada del mismo JSON y no introduce
+  campos nuevos; los JSON existentes no se convierten ni se renombran.
 - El productor y el frontend tienen una diferencia conocida en `subtitle` /
   `subtitles` e `image`; cualquier corrección requiere migración compatible.
 - Preserva datos existentes salvo que la petición solicite modificarlos.

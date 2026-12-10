@@ -9,10 +9,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+
+import toon_format
 
 from scraping.Newspapers.api_20minutos import VeinteMinutosScraper
 from scraping.Newspapers.api_abc import ABCScraper
@@ -218,6 +221,98 @@ def _noticia_valida(articulo: Any) -> bool:
     return True
 
 
+def _serializar_toon(noticias: list[dict[str, Any]]) -> str:
+    """Convierte noticias a TOON y comprueba que la información no se pierde."""
+    try:
+        contenido = toon_format.dumps(noticias)
+        restaurado = toon_format.loads(contenido)
+    except Exception as error:
+        raise ValueError(
+            "No se pudo convertir noticias_24h a TOON sin pérdida"
+        ) from error
+
+    if restaurado != noticias:
+        raise ValueError("La conversión TOON no conserva toda la información")
+
+    return contenido
+
+
+def _escribir_atomico(ruta: Path, contenido: bytes) -> None:
+    """Escribe un archivo en el mismo directorio y lo sustituye atómicamente."""
+    temporal = ruta.with_name(
+        f".{ruta.name}.{os.getpid()}.{time.time_ns()}.tmp"
+    )
+    try:
+        with temporal.open("xb") as archivo:
+            archivo.write(contenido)
+        os.replace(temporal, ruta)
+    except Exception as error:
+        raise OSError(f"No se pudo escribir el archivo {ruta}") from error
+    finally:
+        try:
+            temporal.unlink(missing_ok=True)
+        except OSError:
+            pass
+
+
+def _leer_bytes_si_existe(ruta: Path) -> bytes | None:
+    """Devuelve el contenido previo para poder restaurarlo ante un fallo."""
+    try:
+        return ruta.read_bytes()
+    except FileNotFoundError:
+        return None
+
+
+def _restaurar(ruta: Path, contenido: bytes | None) -> None:
+    """Restaura una salida anterior o elimina una salida recién creada."""
+    if contenido is None:
+        ruta.unlink(missing_ok=True)
+    else:
+        _escribir_atomico(ruta, contenido)
+
+
+def _escribir_json_y_toon_24h(
+    output_dir: Path,
+    noticias: list[dict[str, Any]],
+) -> None:
+    """Actualiza conjuntamente las salidas JSON y TOON de noticias_24h."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    ruta_json = output_dir / "noticias_24h.json"
+    ruta_toon = output_dir / "noticias_24h.toon"
+
+    contenido_json = json.dumps(
+        noticias,
+        ensure_ascii=False,
+        indent=2,
+    ).encode("utf-8")
+    contenido_toon = _serializar_toon(noticias).encode("utf-8")
+
+    anterior_json = _leer_bytes_si_existe(ruta_json)
+    anterior_toon = _leer_bytes_si_existe(ruta_toon)
+
+    try:
+        _escribir_atomico(ruta_json, contenido_json)
+        _escribir_atomico(ruta_toon, contenido_toon)
+    except Exception as error:
+        fallos_restauracion: list[str] = []
+        for ruta, contenido in (
+            (ruta_json, anterior_json),
+            (ruta_toon, anterior_toon),
+        ):
+            try:
+                _restaurar(ruta, contenido)
+            except Exception as restauracion_error:
+                fallos_restauracion.append(f"{ruta}: {restauracion_error}")
+
+        if fallos_restauracion:
+            detalle = "; ".join(fallos_restauracion)
+            raise RuntimeError(
+                "No se pudo actualizar noticias_24h y no se pudo restaurar "
+                f"toda la salida anterior: {detalle}"
+            ) from error
+        raise
+
+
 def _scrape_scrapers(
     scrapers: dict[str, type],
     urls_base: dict[str, list[str]],
@@ -365,8 +460,7 @@ def scrape_all(
         art for art in historico_72h_anterior if _noticia_valida(art)
     ]
 
-    with (output_dir / "noticias_24h.json").open("w", encoding="utf-8") as file:
-        json.dump(recent_articles, file, ensure_ascii=False, indent=2)
+    _escribir_json_y_toon_24h(output_dir, recent_articles)
 
     ahora_seleccion = _a_utc(
         ahora_proporcionado or datetime.now(timezone.utc)

@@ -13,8 +13,9 @@ una fuente. No usar para procesar tags, tendencias, ranking, diccionario,
 proximidad ni enriquecimiento; esas partes viven fuera del scraping.
 
 El idioma de código, documentación, logs y errores es español. No añadir
-dependencias, servicios, capas ni campos. No registrar secretos, cookies,
-cabeceras privadas ni contenido sensible.
+dependencias, servicios, capas ni campos para adaptadores de periódicos; la
+salida TOON adicional `noticias_24h.toon`, ya integrada, usa `toon-format`.
+No registrar secretos, cookies, cabeceras privadas ni contenido sensible.
 
 ## Requisitos iniciales
 
@@ -64,6 +65,11 @@ Condiciones:
 - `subtitle`, `image`, `body`, `tags`, `author`, `title`, `date`, `url`, `id`,
   `newspaper`, `hash`, `scraped_at`, metadatos no relacionados no se alteran
   salvo que sea el campo que se está extrayendo.
+- `data/noticias_24h.toon` es una salida derivada TOON sin pérdida de la misma
+  lista que `data/noticias_24h.json`; no es una entrada del scraper, no se
+  normaliza su contenido y no se cambia `subtitle`, `image` ni `tags`. Cada
+  actualización de `noticias_24h` regenera `.toon`; `noticias_72h` no genera
+  `.toon`. El JSON sigue siendo canónico.
 - No añadir noise artificial `General`, `Noticias`, ni otra etiqueta inventada.
 
 ## Conservar tildes y tipografía española
@@ -270,7 +276,9 @@ salvo que el usuario lo pida.
 
 - [ ] Spec/plan actualizados si cambia comportamiento aprobado.
 - [ ] Contrato intacto.
-- [ ] Scraping solo extrae; no procesamiento.
+- [ ] Scraping solo extrae; no procesamiento adicional.
+- [ ] `noticias_24h.json` + `noticias_24h.toon` sincronizados si se actualiza
+      `noticias_24h`; `.toon` round-trip sin pérdida; `noticias_72h` intacto.
 - [ ] `tags` original, lista de strings.
 - [ ] Tildes + tipografía española.
 - [ ] No `unidecode`, no conversión ASCII, no `.lower`, no `.strip`, no
